@@ -146,17 +146,38 @@ def _gate2_and_promote(trial_id, name, src, results, gate1_row, clients, notify)
     return out
 
 
-def resume_pending(clients=None, notify=_notify, checkpoint=None) -> list[dict]:
+def _verified_gate1_pass(row: dict, log: Path) -> bool:
+    """A queued row is genuine only if its source hashes to the gate-1 record's sha AND the
+    real gate log holds a passed attempt for that sha. Gate 1 always writes the log, so a
+    queue row without one was not produced by gate 1 (MISTAKES #19: a test once leaked a
+    fake row into the real queue)."""
+    sha = (row.get("gate1_row") or {}).get("source_sha")
+    if not sha or check_source(row.get("src", "")).source_sha != sha or not log.exists():
+        return False
+    return any(r.get("source_sha") == sha and r.get("passed") is True
+               for r in map(json.loads, (l for l in log.read_text().splitlines() if l.strip())))
+
+
+def resume_pending(clients=None, notify=_notify, checkpoint=None, gate_log: Path | None = None) -> list[dict]:
     """Continue gate-1 passes that were waiting for the drill checkpoint."""
     if checkpoint is None:
         from research.agent.drill import checkpoint_met
         checkpoint = checkpoint_met
     if not PENDING.exists() or not checkpoint():
         return []
+    log = gate_log if gate_log is not None else GATE_LOG
     rows = [json.loads(l) for l in PENDING.read_text().splitlines() if l.strip()]
     outs = []
     for row in rows:
         if row["done"]:
+            continue
+        if not _verified_gate1_pass(row, log):
+            out = {"trial_id": row.get("trial_id"), "strategy": row.get("strategy"), "status": "unverified_pending_row"}
+            _record(out)
+            notify(f"Stage B: queued strategy {row.get('strategy')!r} has no matching gate-1 pass in the gate log; "
+                   f"skipped and marked done. Check research/agent/state/pending.jsonl.")
+            outs.append(out)
+            row["done"] = True
             continue
         outs.append(_gate2_and_promote(row["trial_id"], row["strategy"], row["src"], row["results"],
                                        row["gate1_row"], clients, notify))

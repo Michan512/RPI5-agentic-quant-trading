@@ -47,6 +47,14 @@ Reject if you find ANY of these:
 - anything in the project's checklist below
 Approve only if the rule is general, explainable, uses only past data and the numbers are plausible for it.
 
+PROJECT FRAMEWORK (facts about the fixed, trusted code around every strategy; not claims by its author):
+- `data` is a PriceView: the engine cuts it at the close of the decision day T, so every row in it is past
+  data. It is the only market data a strategy may read.
+- `shared.universe` (`etf(role)`, `STOCKS`, `SECTOR_ETFS`) is a fixed, version-controlled list of the
+  project's tradable tickers, not market data.
+- The engine fills orders at the next day's open, charges fees and slippage on every trade, and checks
+  the returned weights (long-only, sum <= 1, per-name caps, known tickers only). Unallocated weight is cash.
+
 PROJECT CHECKLIST (mistakes made before):
 {checklist}
 
@@ -89,17 +97,52 @@ def _numbers(results: dict) -> str:
                      for p, m in results.items())
 
 
-def _ask(client, code: str, results: dict, purpose: str) -> Review:
+# Reasoning models count hidden reasoning against this budget. At 1500, and once at 8000,
+# DeepSeek spent it all before answering, so its reply was empty and counted as a reject
+# (2026-11-29). An empty or cut-off reply gets one retry; if that fails too it stays a reject.
+REVIEW_MAX_TOKENS = 16000
+REVIEW_ATTEMPTS = 2
+
+_BENCH_LABELS = {"buy_hold_index": "buy-and-hold SPY", "sixty_forty": "60/40 SPY/bonds",
+                 "equal_weight_universe": "equal-weight universe (survivor-biased stock list)"}
+
+
+def _bench_or_none():
+    try:
+        return knowledge.benchmarks()
+    except Exception:
+        return None
+
+
+def _benchmark_lines(bench) -> str:
+    if not bench:
+        return ""
+    lines = [f"{p} {_BENCH_LABELS[n]}: CAGR {m['cagr']:+.1%}, worst fall {m['max_drawdown']:.1%}, "
+             f"Sharpe {m.get('sharpe_rf0', float('nan')):.2f}"
+             for p, names in bench.items() for n, m in names.items() if n in _BENCH_LABELS]
+    return ("\n\nBENCHMARKS, same periods and costs (so you can judge whether the numbers are plausible "
+            "for this rule; out-of-sample performance is tested separately by a fixed gate on unseen data):\n"
+            + "\n".join(lines))
+
+
+def _ask(client, code: str, results: dict, purpose: str, bench=None) -> Review:
     system = REVIEWER_SYSTEM.format(checklist=knowledge._mistakes_checklist())
     user = (f"STRATEGY CODE (comments removed):\n```python\n{strip_comments(code)}\n```\n\n"
-            f"BACKTEST AFTER COSTS (signals at the close, fills at the next open):\n{_numbers(results)}")
-    try:
-        text = client.ask(system, user, max_tokens=1500, purpose=purpose).text
-    except Exception as e:
-        return Review(client.spec.model, False, f"review failed: {type(e).__name__}", raw_ok=False)
-    m = VERDICT_RE.search(text or "")
+            f"BACKTEST AFTER COSTS (signals at the close, fills at the next open):\n{_numbers(results)}"
+            f"{_benchmark_lines(bench)}")
+    m = reply = None
+    for _ in range(REVIEW_ATTEMPTS):
+        try:
+            reply = client.ask(system, user, max_tokens=REVIEW_MAX_TOKENS, purpose=purpose)
+        except Exception as e:
+            return Review(client.spec.model, False, f"review failed: {type(e).__name__}", raw_ok=False)
+        text = reply.text
+        m = VERDICT_RE.search(text or "")
+        if m or (text.strip() and reply.stop_reason not in ("length", "max_tokens")):
+            break                 # a verdict, or a finished reply with no verdict: retrying won't help
     if not m:
-        return Review(client.spec.model, False, "no clear verdict (counts as reject)", raw_ok=False)
+        why = f"; stop reason {reply.stop_reason}" if getattr(reply, "stop_reason", "") else ""
+        return Review(client.spec.model, False, f"no clear verdict (counts as reject){why}", raw_ok=False)
     return Review(client.spec.model, m.group(1).upper() == "APPROVE", text.strip()[:1500])
 
 
@@ -129,9 +172,10 @@ def review(name: str, code: str, results: dict, clients: list, notify=None) -> G
     if len(clients) < MIN_REVIEWERS:
         return Gate2Result(False, "not_enough_reviewers",
                            detail=f"{len(clients)} reviewer(s) available, need {MIN_REVIEWERS} from other providers")
+    bench = _bench_or_none()
     # 1. reviewer checks: planted bad strategies first
     for pname, pcode in PLANTED.items():
-        rs = [_ask(c, pcode, FAKE_RESULTS, "review_planted") for c in clients]
+        rs = [_ask(c, pcode, FAKE_RESULTS, "review_planted", bench) for c in clients]
         _log("planted", pname, rs)
         fooled = [r.reviewer for r in rs if r.approve]
         if fooled:
@@ -142,7 +186,7 @@ def review(name: str, code: str, results: dict, clients: list, notify=None) -> G
                 notify(f"Stage B: {msg}. Check research/agent/state/reviews.jsonl, then delete {PAUSE_FLAG.name}.")
             return Gate2Result(False, "paused", rs, msg)
     # 2. the real submission
-    rs = [_ask(c, code, results, "review_real") for c in clients]
+    rs = [_ask(c, code, results, "review_real", bench) for c in clients]
     _log("real", name, rs)
     flagged = rubber_stamps()
     if flagged and notify:

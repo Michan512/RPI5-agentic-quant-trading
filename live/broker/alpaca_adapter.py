@@ -16,16 +16,28 @@ from __future__ import annotations
 from live.broker.base import Account, BrokerTimeout, DuplicateOrder, OrderRejected
 
 
-class AlpacaPaperBroker:
-    def __init__(self, api_key: str, secret_key: str):
-        from alpaca.trading.client import TradingClient
+PAPER_URL = "https://paper-api.alpaca.markets"
 
+
+def endpoint_url(client) -> str:
+    """The client's base URL as text. alpaca-py stores it as a str-enum (BaseURL), whose
+    str() on Python 3.11+ is the member NAME ('BaseURL.TRADING_PAPER'), not the URL, so
+    read .value when there is one (found on the Pi, 2026-11-29)."""
+    base = getattr(client, "_base_url", "")
+    return str(getattr(base, "value", base)).rstrip("/")
+
+
+class AlpacaPaperBroker:
+    def __init__(self, api_key: str, secret_key: str, client=None):
         if not api_key or not secret_key:
             raise RuntimeError("Alpaca paper keys missing")
-        self._client = TradingClient(api_key=api_key, secret_key=secret_key, paper=True)
-        base = str(getattr(self._client, "_base_url", ""))
-        if "paper" not in base:
-            raise RuntimeError(f"refusing to run: client is not on the paper endpoint ({base!r})")
+        if client is None:
+            from alpaca.trading.client import TradingClient
+            client = TradingClient(api_key=api_key, secret_key=secret_key, paper=True)
+        self._client = client
+        url = endpoint_url(self._client)
+        if url != PAPER_URL:
+            raise RuntimeError(f"refusing to run: client is not on the paper endpoint ({url!r})")
 
     def account(self) -> Account:
         a = self._call(self._client.get_account)

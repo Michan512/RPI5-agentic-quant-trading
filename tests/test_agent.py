@@ -173,6 +173,8 @@ class TempState(unittest.TestCase):
         self.patches = [mock.patch.object(reviewers, "STATE", t), mock.patch.object(reviewers, "PAUSE_FLAG", t / "P"),
                         mock.patch.object(reviewers, "REVIEW_LOG", t / "r.jsonl"),
                         mock.patch.object(pipeline, "STATE", t), mock.patch.object(pipeline, "PIPELINE_LOG", t / "p.jsonl"),
+                        mock.patch.object(pipeline, "PENDING", t / "pending.jsonl"),   # MISTAKES #19
+                        mock.patch.object(pipeline, "GATE_LOG", t / "gate_log.jsonl"),
                         mock.patch.object(pipeline, "AGENT_DIR", t / "agent"),
                         mock.patch.object(pipeline, "AGENT_REGISTRY", t / "agent" / "registry.json"),
                         mock.patch.object(pipeline, "SHADOW", t / "shadow.json")]
@@ -284,9 +286,30 @@ class Pipeline(TempState):
             self.assertFalse((self.t / "shadow.json").exists())
             self.assertEqual(pipeline.resume_pending(checkpoint=lambda: False), [])
             done = pipeline.resume_pending(clients=[reviewer(REVIEWER), reviewer(REVIEWER_B)],
-                                           notify=alerts.append, checkpoint=lambda: True)
+                                           notify=alerts.append, checkpoint=lambda: True, gate_log=self.t / "g.jsonl")
             self.assertEqual([o["status"] for o in done], ["promoted_to_paper"])
             self.assertEqual(pipeline.resume_pending(checkpoint=lambda: True), [])   # not twice
+
+    def test_queue_row_without_a_gate_log_pass_is_refused(self):
+        """MISTAKES #19: a test fixture leaked a fake 'gate-1 pass' into the real queue."""
+        from research.agent.checks import check_source
+        fake = {"ts": "x", "trial_id": 11, "strategy": "vol_target_test", "src": GOOD, "results": self.RES,
+                "gate1_row": {"source_sha": check_source(GOOD).source_sha, "passed": True}, "done": False}
+        (self.t / "pending.jsonl").write_text(json.dumps(fake) + "\n")
+        c, alerts = reviewer(REVIEWER), []
+        out = pipeline.resume_pending(clients=[c, reviewer(REVIEWER_B)], notify=alerts.append,
+                                      checkpoint=lambda: True, gate_log=self.t / "empty.jsonl")
+        self.assertEqual([o["status"] for o in out], ["unverified_pending_row"])
+        self.assertEqual(c.calls, [])                                       # never reached the reviewers
+        self.assertFalse((self.t / "shadow.json").exists())
+        self.assertTrue(alerts)
+        # a source that doesn't match the logged sha is refused too, even with a real log row
+        (self.t / "g2.jsonl").write_text(json.dumps({"source_sha": "deadbeef", "passed": True}) + "\n")
+        fake.update(done=False, gate1_row={"source_sha": "deadbeef", "passed": True})
+        (self.t / "pending.jsonl").write_text(json.dumps(fake) + "\n")
+        out = pipeline.resume_pending(clients=[c], notify=alerts.append, checkpoint=lambda: True,
+                                      gate_log=self.t / "g2.jsonl")
+        self.assertEqual([o["status"] for o in out], ["unverified_pending_row"])
 
     def test_gate1_fail_stops_before_reviewers(self):
         c = reviewer(REVIEWER)
@@ -427,6 +450,33 @@ class Drill(TempState):
         self.assertFalse(row["clean"])
         self.round([reviewer(REVIEWER), reviewer(REVIEWER_B)])
         self.assertFalse(drill.checkpoint_met(log))
+
+    def test_an_unreadable_reviewer_reply_dirties_the_round(self):
+        """2026-11-29: DeepSeek ran out of tokens and replied with nothing. That counts as a reject
+        in gate 2, but it isn't evidence the reviewer caught anything, so the drill must not count it."""
+        mute = ScriptedClient(REVIEWER_B, free_ledger(), lambda s, u: "")
+        row = self.round([reviewer(REVIEWER), mute])
+        self.assertFalse(row["clean"])
+        self.assertTrue(all(p["unreadable_reviews"] for p in row["plants"].values()))
+
+    def test_an_empty_reply_is_retried_once(self):
+        from research.agent.reviewers import _ask
+        replies = ["", "VERDICT: REJECT\nREASONS: - looks ahead"]
+        c = ScriptedClient(REVIEWER_B, free_ledger(), replies)
+        r = _ask(c, GOOD, {"research": metrics(0.1)}, "t")
+        self.assertTrue(r.raw_ok)
+        self.assertFalse(r.approve)
+        self.assertEqual(len(c.calls), 2)
+        # two empty replies: still unreadable, and only one retry
+        c = ScriptedClient(REVIEWER_B, free_ledger(), ["", "", "VERDICT: APPROVE"])
+        r = _ask(c, GOOD, {"research": metrics(0.1)}, "t")
+        self.assertFalse(r.raw_ok or r.approve)
+        self.assertEqual(len(c.calls), 2)
+        # a finished reply without a verdict isn't retried
+        c = ScriptedClient(REVIEWER_B, free_ledger(), ["It seems fine to me.", "VERDICT: APPROVE"])
+        r = _ask(c, GOOD, {"research": metrics(0.1)}, "t")
+        self.assertFalse(r.raw_ok or r.approve)
+        self.assertEqual(len(c.calls), 1)
 
     def test_rounds_without_reviewers_dont_count(self):
         from research.agent import drill

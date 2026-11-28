@@ -24,6 +24,7 @@ class ModelSpec:
     base_url: str = ""             # openai_compatible only, e.g. https://api.openai.com/v1
     label: str = ""                # provider name used for the different-provider rule
     token_param: str = "max_tokens"  # OpenAI's reasoning models only accept "max_completion_tokens"
+    reasoning_effort: str = ""     # openai_compatible: sent as "reasoning_effort" when set
 
     @property
     def vendor(self) -> str:
@@ -42,7 +43,8 @@ RESEARCHER = ModelSpec("anthropic", "claude-opus-5-5", "ANTHROPIC_API_KEY", 4.0,
 # DeepSeek's off-peak hours are half price, which these figures ignore. Gemini is unused (no key).
 REVIEWERS: tuple[ModelSpec, ...] = (
     ModelSpec("openai_compatible", "gpt-6.2-sol", "OPENAI_API_KEY", 2.0, 10.0,
-              base_url="https://api.openai.com/v1", label="openai", token_param="max_completion_tokens"),
+              base_url="https://api.openai.com/v1", label="openai", token_param="max_completion_tokens",
+              reasoning_effort="high"),   # default effort answered in ~150 tokens with surface objections
     ModelSpec("openai_compatible", "gemini-2.5-pro", "GEMINI_API_KEY", 1.25, 10.0,
               base_url="https://generativelanguage.googleapis.com/v1beta/openai", label="google"),
     ModelSpec("openai_compatible", "deepseek-v4-pro", "DEEPSEEK_API_KEY", 1.32, 3.96,

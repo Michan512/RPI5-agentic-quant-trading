@@ -119,5 +119,26 @@ class MarketHours(unittest.TestCase):
         self.assertFalse(market_is_open(datetime(2026, 11, 26, 11, 0, tzinfo=ny)))    # Thanksgiving
 
 
+class PaperEndpointGuard(unittest.TestCase):
+    """Found on the Pi 2026-11-29: alpaca-py keeps the base URL as a str-enum whose str() is the
+    member name, so the old substring check refused the real paper endpoint."""
+
+    def test_paper_enum_accepted_live_and_missing_refused(self):
+        import enum
+        from live.broker.alpaca_adapter import AlpacaPaperBroker
+
+        class BaseURL(str, enum.Enum):                       # same shape as alpaca.common.enums.BaseURL
+            TRADING_PAPER = "https://paper-api.alpaca.markets"
+            TRADING_LIVE = "https://api.alpaca.markets"
+
+        AlpacaPaperBroker("k", "s", client=SimpleNamespace(_base_url=BaseURL.TRADING_PAPER))
+        AlpacaPaperBroker("k", "s", client=SimpleNamespace(_base_url="https://paper-api.alpaca.markets/"))
+        for bad in (BaseURL.TRADING_LIVE, "https://api.alpaca.markets", "", "https://paper-api.alpaca.markets.evil"):
+            with self.assertRaises(RuntimeError):
+                AlpacaPaperBroker("k", "s", client=SimpleNamespace(_base_url=bad))
+        with self.assertRaises(RuntimeError):
+            AlpacaPaperBroker("k", "s", client=SimpleNamespace())
+
+
 if __name__ == "__main__":
     unittest.main()

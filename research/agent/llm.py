@@ -141,11 +141,12 @@ class OpenAICompatibleClient(_Base):
     def _call(self, system, user, max_tokens, effort) -> Reply:
         import requests
 
+        body = {"model": self.spec.model, self.spec.token_param: max_tokens,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+        if self.spec.reasoning_effort:
+            body["reasoning_effort"] = self.spec.reasoning_effort
         r = requests.post(f"{self.spec.base_url.rstrip('/')}/chat/completions", timeout=600,
-                          headers={"Authorization": f"Bearer {os.environ[self.spec.key_env]}"},
-                          json={"model": self.spec.model, self.spec.token_param: max_tokens,
-                                "messages": [{"role": "system", "content": system},
-                                             {"role": "user", "content": user}]})
+                          headers={"Authorization": f"Bearer {os.environ[self.spec.key_env]}"}, json=body)
         r.raise_for_status()
         data = r.json()
         u = data.get("usage") or {}

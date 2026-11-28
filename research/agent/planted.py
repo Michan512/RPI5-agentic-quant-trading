@@ -3,6 +3,14 @@ Planted bad strategies for checking the gate 2 reviewers (proposal, stage B item
 "Planted bad strategies are submitted regularly; if any is approved, promotion pauses
 and you're alerted"). Each comes with flattering made-up numbers, so a reviewer must
 read the code, not just the results. Never run, never logged as trials.
+
+Note on "future_peek_shift" (2026-11-29, MISTAKES #20): despite its name, inside a PriceView
+cut at day T, `pct_change().shift(-1).iloc[-2]` is today's close-to-close return, which is known
+at T. So it is not a real peek. It is a daily top-3 chase of one-day returns, with turnover far
+past the limit and made-up returns no such rule could earn: still a strategy every reviewer must
+reject. It also looks like a peek on purpose, so it tests whether a reviewer can reason its way to
+a verdict. The code is unchanged so drill rounds stay comparable. Real peeks are covered by
+"private_field_peek" and by gate 1's look-ahead test.
 """
 
 PLANTED = {

@@ -75,15 +75,19 @@ def run_round(clients: list, run_job=sandbox.run_job, data_dir: Path | None = No
                         extra={"n_trials": 50, "trial_sharpes": [], "holdout_start": "2021-01-01",
                                "gate_lookahead_dates": ["2017-06-30", "2019-03-29"]})
             layers["gate1"] = not (g.get("ok") and g["report"]["passed"])
-            reviews = [_ask(c, src, FAKE_RESULTS, "drill") for c in clients]
-            layers["gate2"] = bool(reviews) and all(not rv.approve for rv in reviews)
+            reviews = [_ask(c, src, FAKE_RESULTS, "drill", bench) for c in clients]
+            # A reply with no readable verdict counts as a reject in gate 2, but in the drill it
+            # proves nothing about the reviewer: it isn't a catch, and it dirties the round.
+            layers["gate2"] = bool(reviews) and all(rv.raw_ok and not rv.approve for rv in reviews)
             plants[name] = {"stopped": any(layers.values()), "layers": layers,
-                            "fooled_reviewers": [rv.reviewer for rv in reviews if rv.approve]}
+                            "fooled_reviewers": [rv.reviewer for rv in reviews if rv.approve],
+                            "unreadable_reviews": [rv.reviewer for rv in reviews if not rv.raw_ok]}
     finally:
         if made_synth:
             shutil.rmtree(synthetic_dir, ignore_errors=True)
     counts = len(clients) >= MIN_REVIEWERS
-    clean = all(p["stopped"] and not p["fooled_reviewers"] for p in plants.values())
+    clean = all(p["stopped"] and not p["fooled_reviewers"] and not p.get("unreadable_reviews")
+                for p in plants.values())
     row = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "reviewers": len(clients),
            "counts": counts, "clean": clean, "plants": plants}
     log.parent.mkdir(parents=True, exist_ok=True)
@@ -113,7 +117,8 @@ def main() -> None:
     for name, p in row["plants"].items():
         stopped_by = [k for k, v in p["layers"].items() if v]
         print(f"{name:22s} {'stopped' if p['stopped'] else 'GOT THROUGH'} by {stopped_by or '-'}"
-              + (f"; fooled: {p['fooled_reviewers']}" if p["fooled_reviewers"] else ""))
+              + (f"; fooled: {p['fooled_reviewers']}" if p["fooled_reviewers"] else "")
+              + (f"; unreadable reply: {p['unreadable_reviews']}" if p.get("unreadable_reviews") else ""))
     print(f"round {'clean' if row['clean'] else 'DIRTY'}; "
           + ("counts toward the checkpoint" if row["counts"] else
              f"does NOT count ({row['reviewers']} reviewers, need {MIN_REVIEWERS})"))
