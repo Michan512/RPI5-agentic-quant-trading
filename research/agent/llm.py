@@ -145,7 +145,8 @@ class OpenAICompatibleClient(_Base):
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
         if self.spec.reasoning_effort:
             body["reasoning_effort"] = self.spec.reasoning_effort
-        r = requests.post(f"{self.spec.base_url.rstrip('/')}/chat/completions", timeout=600,
+        # 300 s: a reviewer stuck reasoning should fail fast into the retry, not hold a drill for 20 min
+        r = requests.post(f"{self.spec.base_url.rstrip('/')}/chat/completions", timeout=300,
                           headers={"Authorization": f"Bearer {os.environ[self.spec.key_env]}"}, json=body)
         r.raise_for_status()
         data = r.json()

@@ -47,7 +47,9 @@ REVIEWERS: tuple[ModelSpec, ...] = (
               reasoning_effort="high"),   # default effort answered in ~150 tokens with surface objections
     ModelSpec("openai_compatible", "gemini-2.5-pro", "GEMINI_API_KEY", 1.25, 10.0,
               base_url="https://generativelanguage.googleapis.com/v1beta/openai", label="google"),
-    ModelSpec("openai_compatible", "deepseek-v4-pro", "DEEPSEEK_API_KEY", 1.32, 3.96,
+    # deepseek-v4-pro was dropped 2026-11-29: on the future_peek_shift plant it repeatedly
+    # reasoned past 8-16k tokens or 10 minutes without answering (MISTAKES #20).
+    ModelSpec("openai_compatible", "deepseek-flash", "DEEPSEEK_API_KEY", 0.30, 1.20,
               base_url="https://api.deepseek.com/v1", label="deepseek"),
 )
 MIN_REVIEWERS = 2

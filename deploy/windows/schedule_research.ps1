@@ -30,8 +30,11 @@ $repo = (Resolve-Path "$PSScriptRoot\..\..").Path
 $wrapper = Join-Path $repo "deploy\windows\research_session.cmd"
 $log = Join-Path $repo "research\agent\state\scheduled_runs.log"
 
-schtasks /Create /F /TN "Quant research session" /SC MONTHLY /MO $Months /D $Day /ST $Time `
-    /TR "`"$wrapper`" $Ideas $BudgetUsd `"$Python`""
-if ($LASTEXITCODE -eq 0) {
+# The repo path has spaces, and PowerShell 5.1 mangles nested quotes passed to native programs,
+# so build schtasks' command line by hand (\" = a literal quote inside /TR) and pass it verbatim.
+$tr = "\`"$wrapper\`" $Ideas $BudgetUsd \`"$Python\`""
+$argLine = "/Create /F /TN `"Quant research session`" /SC MONTHLY /MO $Months /D $Day /ST $Time /TR `"$tr`""
+$p = Start-Process -FilePath schtasks.exe -ArgumentList $argLine -NoNewWindow -Wait -PassThru
+if ($p.ExitCode -eq 0) {
     Write-Host "Scheduled: every $Months month(s) on day $Day at $Time, $Ideas ideas, `$$BudgetUsd cap. Log: $log"
 }

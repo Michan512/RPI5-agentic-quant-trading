@@ -12,15 +12,15 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 - Biggest risk is overfitting, so: a locked holdout, every trial counted, deflated Sharpe, then a 6-month paper period before the first go-live.
 - Stages: **E** (published benchmarks, platform, paper trading on the Pi) → **D** (own research + gate 1) → **B** (autonomous agent). If nothing beats buy-and-hold out-of-sample after D, decide whether B is worth its cost before building it.
 
-## Where we are (2026-11-26)
+## Where we are (2026-11-29)
 
 | Stage | Exit checkpoint | Status |
 |---|---|---|
-| E | 4 weeks of unattended paper trading on the Pi; ledger = broker; Pi weights = backtest weights | **Pi set up over SSH (2026-11-28):** `~/trading` at `live-v1`, venv, prices, 52/52 Pi tests pass, fake-broker dry run OK. **Waiting for:** the owner's `.env` (Alpaca paper keys etc.) + the sudo install step. Forward-test clock not started. |
-| D | ≥10 logged trials + gate 1 rejects a planted peeker and a planted overfit | **Met.** 10 trials logged; the planted strategies are rejected for the right reasons. |
-| B | Planted bad strategies rejected by reviewer agents over 3 rounds | **Met (2026-11-29).** Reviewers gpt-6.2-sol + deepseek-v4-pro; 3 clean drill rounds, no reviewer fooled, $0.12. First real session: trials 11–13, $0.33; trial 13 cleared the screen. |
+| E | 4 weeks of unattended paper trading on the Pi; ledger = broker; Pi weights = backtest weights | **Pi ready at `live-v3`:** `.env` filled, 53/53 Pi tests, `check_broker` = Alpaca PAPER $5,000 / 0 positions, Alpaca dry run would buy $3,000 SPY. **Waiting for:** the owner's `bash deploy/install_pi.sh --enable` (sudo). The first real run is then Tue 8:45 am AEDT. |
+| D | ≥10 logged trials + gate 1 rejects a planted peeker and a planted overfit | **Met.** |
+| B | Planted bad strategies rejected by reviewer agents over 3 rounds | **Met (2026-11-29, after recalibration).** Reviewers gpt-6.2-sol (effort high) + deepseek-flash; 3 clean rounds with every reply readable; both approve 60/40. Autonomous mode is on: monthly task "Quant research session" (1st of the month 09:00, 10 ideas, $5). |
 
-- **Holdout (2024 onwards) is still sealed.** No strategy has taken gate 1. `--confirm` only when the owner asks.
+- **Holdout: one attempt used.** Trial 13 `vol_scaled_momentum_buffer` failed gate 1 (owner-delegated decision): 30.9%/yr vs SPY 17.3% and equal-weight 21.9%, but its worst fall was −23.8% vs SPY's −18.8%, and its deflated Sharpe was 0.937 < 0.95. That version is retired. Agent sessions now submit screen-passers automatically (owner's choice, 2026-11-29).
 - Round 2 (trials 6–10): **vol_target_15** and **sector_low_vol** met the pre-set round rule (beat 60/40 and 5%, worst fall ≤ SPY's, turnover ≤300%, in both periods). **But neither beat SPY in validation** (8.8% and 8.7% vs 12.1%), and gate 1 requires beating buy-and-hold on the holdout.
 - No strategy so far beats buy-and-hold SPY in both periods.
 
@@ -33,8 +33,11 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 
 Kept from the proposal: the LLM writes and improves the trading *rules*, and the Pi executes them. No live LLM trade calls; that protects the $5k limit. Frequency is limited only by owner-set limits (gate 1 turnover <=300%/yr, 30%/rebalance on the Pi).
 
-**To do, in order (updated 2026-11-28):**
-0. **Pi (owner, in your own terminal):** `ssh michan@100.119.249.68`, create `~/trading/.env` (deploy/README.md §2), then `cd ~/trading && bash deploy/install_pi.sh` (asks for the sudo password; installs the systemd units, timers off). Then I can run `live.check_broker` and the Alpaca dry run (after the US close), and `install_pi.sh --enable` starts the 4-week clock.
+**To do, in order (updated 2026-11-29):**
+00. **Owner:** on the Pi, `cd ~/trading && bash deploy/install_pi.sh --enable` (sudo) starts the 4-week clock. After Tue 8:45 am AEDT, check `journalctl -u trading-daily --since today`.
+01. The 5-idea session of 2026-11-29 was **stopped by Claude Code for low system memory** (1.0 of 15.8 GB free) after trial 14 (failed the screen, $0.37). Re-run it when memory allows: `python -m research.agent.session --ideas 5 --budget-usd 3` (keys loaded inline). Freeing memory: close apps, or `wsl --shutdown` when no job is running (Docker restarts on the next use).
+02. Commit today's uncommitted changes (DeepSeek → deepseek-flash, 300 s reviewer timeout, scheduler quoting fix, docs).
+0. ~~Pi `.env` + install~~ `.env` done, broker check + dry run done; only `--enable` is left (above).
 1. ~~Keys~~ **done**: Anthropic, OpenAI and DeepSeek are set as user-level variables. Claude Code's own process may hold stale values, so runs load them inline: `foreach ($n in 'ANTHROPIC_API_KEY','OPENAI_API_KEY','DEEPSEEK_API_KEY') { Set-Item "env:$n" ([Environment]::GetEnvironmentVariable($n,'User')) }`.
 2. ~~First real session~~ **done** (trials 11–13). ~~Drill checkpoint~~ **met**. **Owner decision:** whether trial 13 (`vol_scaled_momentum_buffer`) gets its one gate-1 attempt (thin margins, see the history). Gate 2 can now run, so a pass could reach the paper books.
 2b. Suggested check (~1 cent): run the reviewers on a known-honest strategy (e.g. vol_target_15). The drill only shows that they reject bad code, not that they'd pass good code.
@@ -46,6 +49,16 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot + healthchecks.io.
 
 ## History
+
+### 2026-11-29 (session 5, cont.): Pi connected, gate 2 recalibrated, first holdout attempt
+- **Owner delegated the open decisions** ("pick what fits the core idea"): trial 13 to gate 1; a reviewer sanity check first; autonomous mode (submit on, monthly).
+- **Pending-queue leak** (MISTAKES #19): a test fixture's fake gate-1 pass sat in the real queue. It was quarantined, tests now patch `PENDING`/`GATE_LOG`, and `resume_pending` re-verifies each row against the gate log.
+- **Gate 2 was a dead end** (MISTAKES #20): both reviewers rejected 60/40 and vol_target_15. The causes were DeepSeek's empty replies (reasoning used up the token budget), no benchmark numbers, and GPT reading the fixed ticker list as outside data. Fixes: a 16k budget plus one retry, benchmark lines, factual framework notes (the reject rules are unchanged), GPT `reasoning_effort=high`, 300 s timeout, and unreadable replies now dirty a drill round. deepseek-v4-pro still stalled on `future_peek_shift` (whose label was also wrong: not a real peek in a cut PriceView), so it was replaced by **deepseek-flash**. Result: 60/40 approved by both; vol_target_15 approved by DeepSeek and rejected by GPT for real NaN-fallback fragility; 3 clean drill rounds.
+- **Pi:** a `.env` template was created and the owner filled it. **Bug fixed:** the paper-endpoint guard refused the real paper endpoint (alpaca-py 0.45 stores a str-enum whose `str()` is the member name). It's now an exact URL comparison, with a test. Tags `live-v2` (shorter paper period) and `live-v3` (36ad2a2, the fix) were pushed. Pi on live-v3: 53 tests OK, Alpaca PAPER $5,000 / 0 positions, dry run plans $3,000 SPY.
+- **Trial 13 failed gate 1** (worst fall and deflated Sharpe; details above). Version retired.
+- Monthly scheduler registered (its quoting broke on the space in the repo path; fixed with a verbatim command line).
+- Session `20261128-162939` was stopped for low memory after trial 14 (failed the screen).
+- 136 tests pass (75 s; one earlier run stalled for 19 min, cause unknown, likely WSL Docker waking up).
 
 ### 2026-11-29 (session 5, cont.): reviewers, checkpoint, shorter paper period
 - OpenAI + DeepSeek keys set. Model ids confirmed from each account's `/models` list: **gpt-6.2-sol** ($2/$10 per M tokens) and **deepseek-v4-pro** ($1.32/$3.96). Prices are the highest third-party figures found and are unverified on the official pages. `research/agent/config.py` updated.
