@@ -63,6 +63,46 @@ VERDICT: APPROVE or VERDICT: REJECT
 REASONS: one to five short bullet points"""
 
 
+_FRAMEWORK = REVIEWER_SYSTEM[REVIEWER_SYSTEM.index("PROJECT FRAMEWORK"):REVIEWER_SYSTEM.index("Answer format")]
+
+# The research "desk meeting" (owner 2026-11-29): reviewers as colleagues BEFORE any backtest.
+# Separate from the gate-2 judge: critics see the hypothesis, never any results (so critique can't
+# tune an idea to validation numbers), and they have no veto. API calls are stateless, so a model
+# that critiqued an idea remembers nothing when it later judges the code blind in gate 2.
+CRITIC_SYSTEM = """You are a senior quant at a small fund. A colleague shows you a strategy idea and its code
+BEFORE it is backtested. Help make it better or talk them out of it. You see no results.
+
+THE BAR it must clear later, on data nobody has seen: after costs, beat buy-and-hold of the broad US index
+and 5% a year, with a worst fall no deeper than the index's, turnover under 300% a year, and (if it holds
+single stocks) beat a passive mix with the same stock share spread equally over the stocks.
+
+Look for:
+- look-ahead or memorised history; overfitting (precise constants, many knobs, no economic reason)
+- costs and turnover; crash behaviour versus the index (most past ideas earned well but fell deeper)
+- whether the economic reason is real for long-only, daily data, a small list of US stocks and ETFs
+- simpler or sturdier versions of the same idea
+Don't ask for extra parameters or tuning; fewer moving parts is better.
+
+""" + "{framework}{checklist_block}" + """
+Answer format, at most 250 words:
+OBJECTIONS: up to 5 short bullets (the most serious first)
+SUGGESTIONS: up to 5 concrete changes"""
+
+
+def critique(client, hypothesis: str, code: str) -> str:
+    """One colleague's critique of an untested idea; '' if the call fails (never blocks a session)."""
+    system = CRITIC_SYSTEM.format(framework=_FRAMEWORK,
+                                  checklist_block=f"PROJECT CHECKLIST (mistakes made before):\n{knowledge._mistakes_checklist()}\n")
+    user = f"HYPOTHESIS:\n{hypothesis}\n\nCODE:\n```python\n{code}\n```"
+    try:
+        text = client.ask(system, user, max_tokens=REVIEW_MAX_TOKENS, purpose="critique").text or ""
+    except Exception as e:
+        if type(e).__name__ == "BudgetExceeded":
+            raise
+        return ""
+    return text.strip()[:1500]
+
+
 @dataclass
 class Review:
     reviewer: str

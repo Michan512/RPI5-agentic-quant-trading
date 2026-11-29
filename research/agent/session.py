@@ -45,6 +45,7 @@ from shared.universe import STOCKS
 SESSIONS_DIR = Path(__file__).resolve().parent / "state" / "sessions"
 CODE_RE = re.compile(r"<code>\s*```(?:python)?\s*\n(.*?)```\s*</code>", re.S)
 HYP_RE = re.compile(r"<hypothesis>(.*?)</hypothesis>", re.S)
+RESP_RE = re.compile(r"<response>(.*?)</response>", re.S)
 
 
 @dataclass
@@ -57,6 +58,7 @@ class IdeaOutcome:
     reasons: list = field(default_factory=list)
     lesson: str = ""
     attempts: int = 0
+    desk_meeting: dict = field(default_factory=dict)   # critiques before testing + the response
 
 
 def parse_proposal(text: str) -> tuple[str, str]:
@@ -71,8 +73,9 @@ def _holds_stocks(src: str) -> bool:
 class Session:
     def __init__(self, researcher, budget: SessionBudget = DEFAULT_BUDGET, submit=None,
                  run_job=sandbox.run_job, data_dir: Path | None = None, log_trial=log_trial_record,
-                 session_id: str | None = None):
+                 session_id: str | None = None, critics=None):
         self.researcher, self.budget, self.submit = researcher, budget, submit
+        self.critics = list(critics or [])      # desk meeting: colleagues who critique before testing
         self.run_job, self.log_trial = run_job, log_trial
         self.data_dir = data_dir
         self.session_id = session_id or datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:4]
@@ -106,6 +109,8 @@ class Session:
                "Use a strategy name that hasn't been used.")
         reply = self.researcher.ask(brief, ask, max_tokens=self.budget.max_output_tokens, purpose="propose")
         o.hypothesis, src = parse_proposal(reply.text)
+        if src and self.critics:
+            reply, src = self._desk_meeting(brief, ask, reply, o, src)
         for attempt in range(self.budget.fix_attempts + 1):
             o.attempts = attempt + 1
             problems = self._check(src, o.hypothesis, taken)
@@ -129,22 +134,50 @@ class Session:
         chk = check_source(src)
         o.name = result["name"]
         results = result["results"]
-        o.passed_screen, o.reasons = screen(results, bench, _holds_stocks(src),
-                                            matched_mix_bar(result.get("avg_weights")))
-        o.lesson = self._lesson(brief, o, results, bench)
+        mix = matched_mix_bar(result.get("avg_weights"))
+        o.passed_screen, o.reasons = screen(results, bench, _holds_stocks(src), mix)
+        o.lesson = self._lesson(brief, o, results, bench, mix)
         o.trial_id = self.log_trial(
             name=o.name, class_path=f"agent:{self.session_id}:{chk.class_name}", idea=o.hypothesis[:300],
             params=result.get("params") or {}, source_sha=chk.source_sha, results=results,
             notes="stage B agent; screen = beat buy-and-hold and 5%/yr, fall no deeper, turnover <= 300%, "
                   "stock holders beat their matched passive mix, in both periods",
             extra={"earns_gate_attempt": o.passed_screen, "reasons": o.reasons, "session": self.session_id,
-                   "source": src},
+                   "source": src, **({"desk_meeting": o.desk_meeting} if o.desk_meeting else {})},
             hypothesis=o.hypothesis, lesson=o.lesson, author=f"agent:{RESEARCHER.model}")
         o.status = "logged"
         if o.passed_screen and self.submit:
             self.submit(o.trial_id, o.name, src, results, excess=result.get("excess_returns"))
             o.status = "submitted"
         return o
+
+    def _desk_meeting(self, brief: str, ask: str, reply, o: IdeaOutcome, src: str):
+        """One round (owner 2026-11-29): each critic reviews the untested idea, then the researcher
+        revises it or keeps it with a reason. Returns (reply, src) to carry on with."""
+        from research.agent.reviewers import critique
+
+        notes = [(c.spec.model, critique(c, o.hypothesis, src)) for c in self.critics]
+        notes = [(m, t) for m, t in notes if t]
+        if not notes:
+            return reply, src
+        o.desk_meeting = {"critiques": [{"reviewer": m, "text": t} for m, t in notes], "revised": False}
+        board = "\n\n".join(f"COLLEAGUE {i + 1}:\n{t}" for i, (_, t) in enumerate(notes))
+        text = (ask + "\n\nYOUR PROPOSAL:\n" + reply.text[:20000] +
+                "\n\nTwo colleagues reviewed it before any backtest (they haven't seen results either):\n\n"
+                + board + "\n\nRevise the idea and code to address the points you agree with, or keep it as it "
+                "is if the objections are wrong. Don't add parameters just to satisfy them. Reply in the same "
+                "format (<hypothesis> and <code>), plus <response>one or two sentences: what you changed and "
+                "why, or why you kept it</response>.")
+        new = self.researcher.ask(brief, text, max_tokens=self.budget.max_output_tokens, purpose="revise")
+        h2, src2 = parse_proposal(new.text)
+        m = RESP_RE.search(new.text or "")
+        o.desk_meeting["response"] = m.group(1).strip()[:600] if m else ""
+        if not src2:                                   # no usable revision: test the original
+            o.desk_meeting["response"] += " (revision had no code; original tested)"
+            return reply, src
+        o.desk_meeting["revised"] = src2.strip() != src.strip()
+        o.hypothesis = h2 or o.hypothesis
+        return new, src2
 
     def _check(self, src: str, hypothesis: str, taken: set) -> list[str]:
         if not src:
@@ -157,13 +190,16 @@ class Session:
             problems.append(f"strategy name {c.strategy_name!r} is already used; pick a new one")
         return problems
 
-    def _lesson(self, brief, o: IdeaOutcome, results, bench) -> str:
+    def _lesson(self, brief, o: IdeaOutcome, results, bench, mix=None) -> str:
         def f(m):
             return f"CAGR {m['cagr']:+.1%}, fall {m['max_drawdown']:.1%}, turnover {m['turnover_one_way_per_year']:.0%}"
         text = (f"Your idea: {o.hypothesis}\n\nResults: research {f(results['research'])}; validation "
                 f"{f(results['validation'])}.\nBuy-and-hold: research {f(bench['research']['buy_hold_index'])}; "
                 f"validation {f(bench['validation']['buy_hold_index'])}.\n"
-                f"Screen: {'PASSED' if o.passed_screen else 'failed: ' + '; '.join(o.reasons)}\n\n"
+                + (f"Passive mix with your average holdings (the 'did picking/timing add anything' control): "
+                   f"research CAGR {mix['research']['cagr']:+.1%}, validation {mix['validation']['cagr']:+.1%}.\n"
+                   if mix else "") +
+                f"Screen:{'PASSED' if o.passed_screen else 'failed: ' + '; '.join(o.reasons)}\n\n"
                 "In 2-3 plain sentences: what did this result teach about the hypothesis, and what should future "
                 "ideas do differently? Reply with the sentences only.")
         try:
@@ -186,6 +222,11 @@ class Session:
                 lines.append(f"  - hypothesis: {o.hypothesis[:300]}")
             if o.reasons:
                 lines.append(f"  - {'; '.join(o.reasons)[:400]}")
+            dm = o.desk_meeting
+            if dm:
+                for c in dm.get("critiques", []):
+                    lines.append(f"  - critique ({c['reviewer']}): {' '.join(c['text'].split())[:500]}")
+                lines.append(f"  - {'revised' if dm.get('revised') else 'kept'}: {dm.get('response', '')[:400]}")
             if o.lesson:
                 lines.append(f"  - lesson: {o.lesson[:400]}")
         (SESSIONS_DIR / f"{self.session_id}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -205,12 +246,15 @@ def main(argv=None) -> None:
         raise SystemExit("sandbox image missing: python -m research.agent.sandbox build")
     budget = SessionBudget(usd=args.budget_usd, hours=args.hours, iterations=args.ideas)
     sid = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    researcher = make_client(RESEARCHER, SpendLedger(budget.usd, session_id=sid))
+    ledger = SpendLedger(budget.usd, session_id=sid)        # one cap for researcher + critics
+    researcher = make_client(RESEARCHER, ledger)
+    from research.agent.reviewers import available_reviewers
+    critics = available_reviewers(ledger)
     submit = None
     if not args.no_submit:
         from research.agent.pipeline import submit as submit_fn
         submit = submit_fn
-    s = Session(researcher, budget, submit=submit, session_id=sid)
+    s = Session(researcher, budget, submit=submit, session_id=sid, critics=critics)
     outs = s.run()
     summary = (f"Stage B session {sid}: {len([o for o in outs if o.trial_id])} trials, "
                f"{len([o for o in outs if o.status == 'submitted'])} submitted to the gates, "

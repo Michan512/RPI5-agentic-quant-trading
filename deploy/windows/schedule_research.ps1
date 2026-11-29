@@ -10,6 +10,8 @@ monthly cap in research/agent/config.py still applies on top.
 Run it yourself in PowerShell from the repo root (no admin needed for your own user):
     powershell -ExecutionPolicy Bypass -File deploy\windows\schedule_research.ps1
     powershell -ExecutionPolicy Bypass -File deploy\windows\schedule_research.ps1 -Months 1 -Ideas 10 -BudgetUsd 5
+    powershell -ExecutionPolicy Bypass -File deploy\windows\schedule_research.ps1 -Weeks 2 -Ideas 10 -BudgetUsd 5
+      (fortnightly, owner's choice 2026-11-29; -DayOfWeek SAT by default)
 Remove it:
     schtasks /Delete /TN "Quant research session" /F
 
@@ -19,6 +21,8 @@ logged on, so it can reach WSL.
 #>
 param(
     [int]$Months = 3,            # 1 = monthly, 3 = quarterly
+    [int]$Weeks = 0,             # >0 = every N weeks instead (2 = fortnightly); overrides -Months
+    [string]$DayOfWeek = "SAT",
     [int]$Ideas = 10,
     [double]$BudgetUsd = 5,
     [int]$Day = 1,
@@ -33,7 +37,12 @@ $log = Join-Path $repo "research\agent\state\scheduled_runs.log"
 # The repo path has spaces, and PowerShell 5.1 mangles nested quotes passed to native programs,
 # so build schtasks' command line by hand (\" = a literal quote inside /TR) and pass it verbatim.
 $tr = "\`"$wrapper\`" $Ideas $BudgetUsd \`"$Python\`""
-$argLine = "/Create /F /TN `"Quant research session`" /SC MONTHLY /MO $Months /D $Day /ST $Time /TR `"$tr`""
+if ($Weeks -gt 0) {
+    $sched = "/SC WEEKLY /MO $Weeks /D $DayOfWeek"; $every = "every $Weeks week(s) on $DayOfWeek"
+} else {
+    $sched = "/SC MONTHLY /MO $Months /D $Day"; $every = "every $Months month(s) on day $Day"
+}
+$argLine = "/Create /F /TN `"Quant research session`" $sched /ST $Time /TR `"$tr`""
 $p = Start-Process -FilePath schtasks.exe -ArgumentList $argLine -NoNewWindow -Wait -PassThru
 if ($p.ExitCode -eq 0) {
     # A laptop may be off, asleep or on battery at the start time: run as soon as possible
@@ -44,5 +53,5 @@ if ($p.ExitCode -eq 0) {
     $s.StopIfGoingOnBatteries = $false
     $s.ExecutionTimeLimit = "PT14H"
     Set-ScheduledTask -TaskName "Quant research session" -Settings $s | Out-Null
-    Write-Host "Scheduled: every $Months month(s) on day $Day at $Time, $Ideas ideas, `$$BudgetUsd cap. Log: $log"
+    Write-Host "Scheduled: $every at $Time, $Ideas ideas, `$$BudgetUsd cap. Log: $log"
 }

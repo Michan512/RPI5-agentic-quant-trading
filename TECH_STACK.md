@@ -152,6 +152,7 @@ Status (2026-11-29): all three stages are built. The Pi paper-trades on Alpaca f
   - Reviewer models from *other* providers that never see the author's pitch, checked every round with planted bad strategies.
   - Hard dollar caps per session and per month.
 - **The loop closes without a human, but never without evidence:** a strategy that passes gates 1 and 2 paper-trades on the Pi; when its paper record passes gate 3, the Pi promotes it itself at half size, with automatic rollback if live results drift. A rolled-back strategy can't be re-promoted (a bug the tests caught). Promotion waits for a checkpoint drill: planted bad strategies must be stopped by every layer for 3 rounds in a row.
+- **A desk meeting, so the models actually talk:** before any backtest, the two reviewer models critique the idea and code as colleagues (they never see results, so they can't push it towards past numbers). The researcher then revises or rebuts. In the first run, every idea was revised; one critic misread the goal and the researcher corrected it. Cost: about $0.40 an idea all-in.
 - **Why custom instead of RD-Agent itself:** RD-Agent mines factors across hundreds of Chinese stocks and judges with its own backtest. This project needs rules over 49 ETFs and stocks, judged by a fixed engine the agent can't touch.
 
 ---

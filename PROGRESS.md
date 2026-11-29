@@ -51,6 +51,14 @@ Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot + h
 
 ## History
 
+### 2026-11-29 (session 5, cont.): desk meeting + fortnightly research
+- Owner asked why the result is "just SPY" when the idea is 3 LLMs acting like quants. Answer: SPY is the default until something beats it; the build had one thinker and two end-of-line vetoes, run monthly. Owner chose (with measured cost estimates) **fortnightly sessions + a 1-round desk meeting**. Unchanged: the drawdown rule, and no live LLM trading.
+- **Desk meeting** (`session._desk_meeting`, `reviewers.CRITIC_SYSTEM`/`critique`): before any backtest, GPT and DeepSeek critique the hypothesis and code (no results shown). Claude revises or keeps it with a reason; only the tested version is a trial. The transcript goes in the trial's `extra.desk_meeting` and the session report. One spend ledger covers researcher + critics. Gate 2 stays blind (stateless API calls).
+- **Lessons now see the matched-mix control** (the agent had complained it was never reported).
+- **Schedule:** `schedule_research.ps1 -Weeks 2` → every 2 weeks, Saturday 09:00, 10 ideas, $5 cap. First run Sat 5 Dec.
+- **First desk-meeting session** `20261129-092905`: 3 trials (20–22), $1.20, i.e. **$0.40/idea** (propose $0.22, revise $0.15, critics $0.02, lesson $0.01). Expect about **$4 per 10-idea session, about $8.70/month, about $104/yr** (above the earlier $79 estimate, because proposals grew with the longer brief). Critiques were substantive; Claude revised all 3, accepting some points and rebutting others.
+- **T22 `rate_regime_style_tilt_12m`** (growth/value tilt from 12-month Treasury momentum; uses the new IWF/IWD) passed the screen by 0.3–0.6 points and **failed gate 1**: holdout 14.3%/yr vs SPY 17.5%, deflated Sharpe 0.78, worst fall −19.4% vs −18.8%, failed doubled costs and shifted start. Holdout attempts used: 3 (two momentum, one rate/style). Nothing promoted.
+
 ### 2026-11-29 (session 5, cont.): Pi switched to live-v4
 - Tagged `live-v4` = 8d228c9 and switched the Pi by hand: prices fetched first with the new universe (50 files), then checkout, 56/56 Pi tests, Alpaca PAPER $5,000 / 0 positions, dry run buys $3,000 SPY, AUD/USD recorded (0.6636). Timers unchanged: first real run Tue 1 Dec 8:45 am AEDT.
 - **Deploy bug found:** `install_pi.sh` does `chmod +x deploy/update_pi.sh`, which git on the Pi saw as a local change, so `git checkout` refused the new tag. The Sunday auto-update would have failed the same way. Fixed on the Pi with `git config core.fileMode false`; the deploy scripts are also staged as executable in git (`git update-index --chmod=+x`). **Owner: commit that** (no new tag needed; systemd runs the script through bash).

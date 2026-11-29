@@ -155,6 +155,46 @@ class SessionLoop(unittest.TestCase):
         self.assertEqual(o.status, "gave_up")
         self.assertEqual(logged, [])
 
+    def desk_session(self, researcher_replies, critic_text="OBJECTIONS:\n- falls with the index\nSUGGESTIONS:\n- add a trend filter"):
+        weak = {"research": metrics(0.04), "validation": metrics(0.03)}
+        client = ScriptedClient(RESEARCHER, free_ledger(), researcher_replies)
+        critics = [ScriptedClient(REVIEWER, free_ledger(), lambda s, u: critic_text),
+                   ScriptedClient(REVIEWER_B, free_ledger(), lambda s, u: critic_text)]
+        logged = []
+        s = Session(client, SessionBudget(iterations=1), data_dir=Path("."),
+                    run_job=fake_run_job({"vol_target_test": weak}),
+                    log_trial=lambda **kw: logged.append(kw) or 1, critics=critics)
+        with mock.patch.object(Session, "_report"):
+            (o,) = s.run()
+        return o, logged, client, critics
+
+    def test_desk_meeting_revision_is_what_gets_tested_and_logged(self):
+        revised = GOOD.replace("target: float = 0.15", "target: float = 0.12")
+        o, logged, client, critics = self.desk_session(
+            [proposal(GOOD), proposal(revised) + "\n<response>Lowered the target to cut crash exposure.</response>",
+             "Lesson."])
+        self.assertEqual(len(logged), 1)                                    # the revision isn't a separate trial
+        self.assertIn("0.12", logged[0]["extra"]["source"])                 # the revised code was tested
+        dm = logged[0]["extra"]["desk_meeting"]
+        self.assertTrue(dm["revised"])
+        self.assertEqual(len(dm["critiques"]), 2)
+        self.assertIn("crash exposure", dm["response"])
+        self.assertIn("add a trend filter", client.calls[1][1])             # the researcher read the critiques
+        for c in critics:                                                   # critics saw hypothesis + code, no results
+            self.assertIn("HYPOTHESIS", c.calls[0][1])
+            self.assertNotIn("CAGR", c.calls[0][1])
+
+    def test_a_revision_without_code_keeps_the_original(self):
+        o, logged, _, _ = self.desk_session(
+            [proposal(GOOD), "<response>The objections don't apply; keeping it.</response>", "Lesson."])
+        self.assertEqual(logged[0]["extra"]["source"].strip(), GOOD.strip())
+        self.assertFalse(logged[0]["extra"]["desk_meeting"]["revised"])
+
+    def test_silent_critics_mean_no_meeting(self):
+        o, logged, client, _ = self.desk_session([proposal(GOOD), "Lesson."], critic_text="")
+        self.assertNotIn("desk_meeting", logged[0]["extra"])
+        self.assertEqual(len(client.calls), 2)                              # propose + lesson only
+
     def test_budget_stops_the_session(self):
         client = ScriptedClient(RESEARCHER, SpendLedger(0.01, log=None), ["x"])
         s = Session(client, SessionBudget(iterations=3), data_dir=Path("."), run_job=fake_run_job({}))
