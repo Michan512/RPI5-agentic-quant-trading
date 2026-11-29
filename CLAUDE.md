@@ -83,6 +83,7 @@ python -m unittest discover -s tests -t .
 - Strategy = `shared.strategy.Strategy`: a PriceView cut at the close of T → target weights (long-only, sum ≤ 1, max 0.25 per stock, broad ETFs up to 1.0). Fills at the next open, costs always applied.
 - Never edit `research/data/splits.py` dates to fit a result. Only `research/gates/` may pass `include_holdout=True`.
 - Never run gate 1 with --confirm unless the owner asks: each strategy version gets one holdout attempt.
+- Owner rules (2026-11-29): at most 2 holdout attempts per idea family per calendar quarter (family = excess-over-SPY return correlation ≥0.65 on research+validation; `research/agent/state/attempts.jsonl`), and stock holders must beat their matched passive mix (`research/strategies/matched_mix.py`). Both settings are in `research/gates/thresholds.py`; don't loosen them without the owner.
 - Every candidate evaluation goes in the trial log (`research.trials.log.log_trial`); benchmarks don't.
 - New model versions are candidates only; `load_approved()` requires a manual `approve()`.
 - Every result must carry the survivorship-bias note (`shared.universe.SURVIVORSHIP_NOTE`).

@@ -35,7 +35,8 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 
 **To do, in order (updated 2026-11-29):**
 00. **Owner:** on the Pi, `cd ~/trading && bash deploy/install_pi.sh --enable` (sudo) starts the 4-week clock. After Tue 8:45 am AEDT, check `journalctl -u trading-daily --since today`.
-01. The 5-idea session of 2026-11-29 was **stopped by Claude Code for low system memory** (1.0 of 15.8 GB free) after trial 14 (failed the screen, $0.37). Re-run it when memory allows: `python -m research.agent.session --ideas 5 --budget-usd 3` (keys loaded inline). Freeing memory: close apps, or `wsl --shutdown` when no job is running (Docker restarts on the next use).
+01. ~~Re-run the session~~ **done** (trials 15–19). ~~Owner questions~~ **answered and built (2026-11-29):** 2 holdout attempts per idea family per quarter; a stock bar scaled by stock share (matched passive mix). **Open owner question:** a fixed mix (e.g. T16, 75% equal-weight stocks + 25% gold) *is* its own matched mix, so it can only tie. Should fixed allocations be exempt from the stock bar (they'd still need to beat SPY and 5%, with a shallower fall)? The risk is that the stock part is today's winners, so they'd pass on hindsight.
+00b. Pi live: timers on (checked 2026-11-29). First run Tue 1 Dec 8:45 am AEDT.
 02. Commit today's uncommitted changes (DeepSeek → deepseek-flash, 300 s reviewer timeout, scheduler quoting fix, docs).
 0. ~~Pi `.env` + install~~ `.env` done, broker check + dry run done; only `--enable` is left (above).
 1. ~~Keys~~ **done**: Anthropic, OpenAI and DeepSeek are set as user-level variables. Claude Code's own process may hold stale values, so runs load them inline: `foreach ($n in 'ANTHROPIC_API_KEY','OPENAI_API_KEY','DEEPSEEK_API_KEY') { Set-Item "env:$n" ([Environment]::GetEnvironmentVariable($n,'User')) }`.
@@ -49,6 +50,16 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot + healthchecks.io.
 
 ## History
+
+### 2026-11-29 (session 5, cont.): owner rules for the gates
+- **Family cap** (`research/gates/thresholds.py`: `FAMILY_MAX_ATTEMPTS_PER_QUARTER = 2`, `FAMILY_EXCESS_CORR = 0.65`): same family = daily returns in excess of SPY on research + validation correlate ≥0.65 with an earlier attempt that quarter. Calibrated on trials 11–19 (`research/agent/state/family_calibration.json`): momentum 13/15/17/18 at 0.69–0.93, timing 11/14/19 at 0.61–0.82, different ideas at most 0.63. Enforced in `pipeline.submit` (status `family_cap_reached` + alert; the refused trial stays logged). `state/attempts.jsonl` backfilled with T13 and T18, so **momentum is capped until 2027Q1**.
+- **Matched-mix stock bar** (`STOCK_BAR = "matched_mix"`, `research/strategies/matched_mix.py`): stock holders must beat a passive mix with their average stock share in equal-weight stocks plus their average other holdings. Applies to the screen (session + drill) and gate 1 (check renamed `stock_picker_beats_matched_mix`). The sandbox research job now also returns average weights and excess returns. Re-screen of 11–19: no verdict changed. T16 ties its own mix exactly, because it is a fixed mix (open owner question above).
+- Cleaned a leftover sandbox job folder from the killed session; the holdout-lock test now ignores the gitignored `research/agent/jobs/`. 140 tests pass.
+
+### 2026-11-29 (session 5, cont.): autonomous session 20261129-001658
+- 5 trials (15–19), $0.80. Residual momentum (T15), EW stocks + gold (T16), momentum tilt across all stocks (T17) and graded-trend defensive equity (T19, turnover 309%) failed the screen.
+- **T18 `momentum_buffer_gold_sleeve`** (top-5 12-1 momentum, keep while in the top 8, 85% stocks + 15% gold) passed the screen by 0.1 point over equal-weight in research and went to gate 1 automatically. **Failed:** holdout 33.6%/yr vs SPY 17.3% and equal-weight 21.9%, but worst fall −22.4% vs SPY's −18.8%, and deflated Sharpe 0.9487 < 0.95 (18 trials). It's the same failure as T13: momentum's returns are strong, but it falls deeper than the index in the 2024+ period.
+- Holdout attempts used: 2 (T13, T18), both momentum. Nothing has been promoted.
 
 ### 2026-11-29 (session 5, cont.): Pi connected, gate 2 recalibrated, first holdout attempt
 - **Owner delegated the open decisions** ("pick what fits the core idea"): trial 13 to gate 1; a reviewer sanity check first; autonomous mode (submit on, monthly).

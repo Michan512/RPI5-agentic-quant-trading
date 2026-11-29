@@ -38,7 +38,7 @@ from research.agent import knowledge, sandbox
 from research.agent.checks import check_source
 from research.agent.config import DEFAULT_BUDGET, RESEARCHER, SessionBudget
 from research.agent.llm import BudgetExceeded, SpendLedger, make_client
-from research.agent.rules import screen
+from research.agent.rules import matched_mix_bar, screen
 from research.trials.log import log_trial_record, read_trials
 from shared.universe import STOCKS
 
@@ -129,7 +129,8 @@ class Session:
         chk = check_source(src)
         o.name = result["name"]
         results = result["results"]
-        o.passed_screen, o.reasons = screen(results, bench, _holds_stocks(src))
+        o.passed_screen, o.reasons = screen(results, bench, _holds_stocks(src),
+                                            matched_mix_bar(result.get("avg_weights")))
         o.lesson = self._lesson(brief, o, results, bench)
         o.trial_id = self.log_trial(
             name=o.name, class_path=f"agent:{self.session_id}:{chk.class_name}", idea=o.hypothesis[:300],
@@ -141,7 +142,7 @@ class Session:
             hypothesis=o.hypothesis, lesson=o.lesson, author=f"agent:{RESEARCHER.model}")
         o.status = "logged"
         if o.passed_screen and self.submit:
-            self.submit(o.trial_id, o.name, src, results)
+            self.submit(o.trial_id, o.name, src, results, excess=result.get("excess_returns"))
             o.status = "submitted"
         return o
 

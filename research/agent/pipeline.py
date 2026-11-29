@@ -34,6 +34,7 @@ REPO = Path(__file__).resolve().parents[2]
 STATE = Path(__file__).resolve().parent / "state"
 PIPELINE_LOG = STATE / "pipeline.jsonl"
 PENDING = STATE / "pending.jsonl"          # passed gate 1 while the drill checkpoint wasn't met yet
+ATTEMPTS = STATE / "attempts.jsonl"        # every gate-1 attempt with its quarter + excess returns (family cap)
 GATE_LOG = REPO / "research" / "gates" / "gate_log.jsonl"
 AGENT_DIR = REPO / "research" / "strategies" / "agent"
 AGENT_REGISTRY = AGENT_DIR / "registry.json"
@@ -103,9 +104,75 @@ def promote(name: str, src: str, trial_id: int, gate1_row: dict, reviews: list) 
     return path
 
 
+def _quarter(ts: datetime | None = None) -> str:
+    ts = ts or datetime.now(timezone.utc)
+    return f"{ts.year}Q{(ts.month - 1) // 3 + 1}"
+
+
+def _excess_corr(a: dict, b: dict) -> float:
+    import pandas as pd
+
+    x, y = pd.Series(a, dtype=float), pd.Series(b, dtype=float)
+    both = x.index.intersection(y.index)
+    if len(both) < 250:
+        return float("nan")
+    return float(x[both].corr(y[both]))
+
+
+def same_family_attempts(excess: dict, quarter: str, attempts_log: Path | None = None) -> list[dict]:
+    """Earlier gate-1 attempts this quarter whose excess-over-SPY returns (research +
+    validation only) correlate with this one at FAMILY_EXCESS_CORR or more."""
+    from research.gates import thresholds as T
+
+    log = attempts_log if attempts_log is not None else ATTEMPTS
+    if T.FAMILY_EXCESS_CORR is None or not excess or not log.exists():
+        return []
+    out = []
+    for row in map(json.loads, (l for l in log.read_text().splitlines() if l.strip())):
+        if row.get("quarter") != quarter:
+            continue
+        c = _excess_corr(excess, row.get("excess") or {})
+        if c == c and c >= T.FAMILY_EXCESS_CORR:          # c == c filters NaN
+            out.append({"trial_id": row.get("trial_id"), "strategy": row.get("strategy"), "corr": round(c, 3)})
+    return out
+
+
+def _record_attempt(trial_id: int, name: str, excess: dict, quarter: str, attempts_log: Path | None = None) -> None:
+    log = attempts_log if attempts_log is not None else ATTEMPTS
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("a") as f:
+        f.write(json.dumps({"ts": _now(), "quarter": quarter, "trial_id": trial_id, "strategy": name,
+                            "excess": excess or {}}) + "\n")
+
+
+def _excess_for(src: str, run_job) -> dict:
+    """Excess-over-SPY daily returns on research + validation, from a sandbox research run."""
+    from research.gates.sandbox_export import research_snapshot
+
+    r = run_job("research", src, research_snapshot())
+    return (r.get("excess_returns") or {}) if r.get("ok") else {}
+
+
 def submit(trial_id: int, name: str, src: str, results: dict, run_job=sandbox.run_job, clients=None,
-           gate_log: Path = GATE_LOG, notify=_notify, checkpoint=None) -> dict:
+           gate_log: Path = GATE_LOG, notify=_notify, checkpoint=None, excess: dict | None = None,
+           attempts_log: Path | None = None) -> dict:
+    from research.gates import thresholds as T
+
+    # Owner rule 2026-11-29: at most N holdout attempts per idea family per quarter.
+    quarter = _quarter()
+    if excess is None:
+        excess = _excess_for(src, run_job)
+    family = same_family_attempts(excess, quarter, attempts_log)
+    if len(family) >= T.FAMILY_MAX_ATTEMPTS_PER_QUARTER:
+        out = {"trial_id": trial_id, "strategy": name, "status": "family_cap_reached", "detail": family}
+        _record(out)
+        notify(f"Stage B: {name} (trial {trial_id}) passed the screen, but its idea family already used "
+               f"{len(family)} holdout attempts in {quarter} ({', '.join(str(f['strategy']) for f in family)}); "
+               f"not submitted to gate 1.")
+        return out
     g1 = run_gate1(name, src, trial_id, run_job=run_job, log=gate_log)
+    if g1.get("ok") or g1.get("row"):                      # the holdout was used: count the attempt
+        _record_attempt(trial_id, name, excess, quarter, attempts_log)
     if not g1.get("passed"):
         out = {"trial_id": trial_id, "strategy": name, "status": "gate1_failed",
                "detail": g1.get("error") or [c["name"] for c in g1["row"].get("checks", []) if not c["passed"]]}

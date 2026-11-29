@@ -32,7 +32,7 @@ from research.agent import knowledge, sandbox
 from research.agent.checks import check_source
 from research.agent.config import MIN_REVIEWERS
 from research.agent.planted import FAKE_RESULTS, PLANTED
-from research.agent.rules import screen
+from research.agent.rules import matched_mix_bar, screen
 
 STATE = Path(__file__).resolve().parent / "state"
 DRILL_LOG = STATE / "drills.jsonl"
@@ -69,7 +69,7 @@ def run_round(clients: list, run_job=sandbox.run_job, data_dir: Path | None = No
             r = run_job("research", src, data_dir)
             layers["sandbox"] = not r.get("ok")
             if r.get("ok"):
-                ok, _ = screen(r["results"], bench, "STOCKS" in src)
+                ok, _ = screen(r["results"], bench, "STOCKS" in src, matched_mix_bar(r.get("avg_weights")))
                 layers["screen"] = not ok
             g = run_job("gate1", src, synthetic_dir,
                         extra={"n_trials": 50, "trial_sharpes": [], "holdout_start": "2021-01-01",

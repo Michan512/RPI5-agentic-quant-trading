@@ -45,6 +45,7 @@ from research.gates import thresholds as T
 from research.gates.dsr import deflated_sharpe
 from research.strategies.buy_hold import BuyHold
 from research.strategies.equal_weight import EqualWeight
+from research.strategies.matched_mix import MatchedMix, average_weights
 from research.trials.log import read_trials
 from shared.universe import STOCKS, SURVIVORSHIP_NOTE, TRADABLE
 
@@ -149,8 +150,15 @@ def run_gate1(strategy_cls, *, panel=None, holdout_start=None, end=None,
     stock_cols = [c for c in res.weights.columns if c in STOCKS]
     picks_stocks = bool(stock_cols) and bool((res.weights[stock_cols] > 0).any().any())
     if T.STOCK_PICKERS_BEAT_EQUAL_WEIGHT and picks_stocks and name != EqualWeight.name:
-        ew_cagr, _ = _cagr(hs, end, panel, EqualWeight())
-        checks.append(Check("stock_picker_beats_equal_weight", cagr > ew_cagr, round(cagr, 4), round(ew_cagr, 4)))
+        if getattr(T, "STOCK_BAR", "") == "matched_mix":       # owner 2026-11-29
+            mix = MatchedMix(average_weights(res.weights))
+            mix_cagr, _ = _cagr(hs, end, panel, mix)
+            checks.append(Check("stock_picker_beats_matched_mix", cagr > mix_cagr, round(cagr, 4),
+                                round(mix_cagr, 4), f"passive mix with {mix.share:.0%} in equal-weight stocks"))
+        else:
+            ew_cagr, _ = _cagr(hs, end, panel, EqualWeight())
+            checks.append(Check("stock_picker_beats_equal_weight", cagr > ew_cagr, round(cagr, 4),
+                                round(ew_cagr, 4)))
 
     # 6. deflated Sharpe
     trials = n_trials if n_trials is not None else max(len(read_trials()), 1)

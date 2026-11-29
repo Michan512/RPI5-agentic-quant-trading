@@ -71,11 +71,20 @@ def main() -> None:
             if fails:
                 _emit(nonce, {"ok": False, "stage": "look_ahead", "error": "; ".join(fails)[:2000]})
                 return
-            results = {}
+            from research.strategies.matched_mix import average_weights
+            from shared.universe import etf
+
+            results, avg, excess = {}, {}, {}
+            spy = panel["close"][etf("broad_index")].pct_change()
             for p, (s, e) in PERIODS.items():
-                results[p] = run_backtest(cls(), panel, s, e).metrics
+                r = run_backtest(cls(), panel, s, e)
+                results[p] = r.metrics
+                avg[p] = average_weights(r.weights)          # for the matched-mix bar
+                ex = (r.equity.pct_change() - spy.reindex(r.equity.index)).dropna()
+                excess.update({str(d.date()): round(float(v), 6) for d, v in ex.items()})
             _emit(nonce, {"ok": True, "name": cls.name, "rebalance": cls.rebalance, "params": cls().params(),
-                          "results": results, "seconds": round(time.time() - t0, 1)})
+                          "results": results, "avg_weights": avg, "excess_returns": excess,
+                          "seconds": round(time.time() - t0, 1)})
         elif job["mode"] == "gate1":
             from research.gates import gate1
 

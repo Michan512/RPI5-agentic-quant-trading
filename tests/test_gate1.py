@@ -78,7 +78,7 @@ class Gate1(unittest.TestCase):
             r = run(Momentum, Path(d) / "log.jsonl")
             failed = [(c.name, c.value, c.threshold) for c in r.checks if not c.passed]
             self.assertTrue(r.passed, failed)
-            self.assertIn("stock_picker_beats_equal_weight", checks(r))
+            self.assertIn("stock_picker_beats_matched_mix", checks(r))
 
     def test_do_nothing_fails(self):
         with tempfile.TemporaryDirectory() as d:

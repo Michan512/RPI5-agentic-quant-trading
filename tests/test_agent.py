@@ -6,6 +6,8 @@ skipped if the sandbox image isn't built).
 
 import inspect
 import json
+
+import pandas as pd
 import tempfile
 import unittest
 from pathlib import Path
@@ -116,7 +118,7 @@ class SessionLoop(unittest.TestCase):
         s = Session(client, SessionBudget(iterations=1, fix_attempts=2), data_dir=Path("."),
                     run_job=fake_run_job({"vol_target_test": strong}),
                     log_trial=lambda **kw: logged.append(kw) or 99,
-                    submit=lambda *a: submitted.append(a))
+                    submit=lambda *a, **k: submitted.append(a))
         with mock.patch.object(Session, "_report"):
             (o,) = s.run()
         self.assertEqual(o.attempts, 3)                         # import refused, crash, then fixed
@@ -135,7 +137,7 @@ class SessionLoop(unittest.TestCase):
         logged, submitted = [], []
         s = Session(client, SessionBudget(iterations=1), data_dir=Path("."),
                     run_job=fake_run_job({"vol_target_test": weak}),
-                    log_trial=lambda **kw: logged.append(kw) or 1, submit=lambda *a: submitted.append(a))
+                    log_trial=lambda **kw: logged.append(kw) or 1, submit=lambda *a, **k: submitted.append(a))
         with mock.patch.object(Session, "_report"):
             (o,) = s.run()
         self.assertEqual(len(logged), 1)
@@ -175,6 +177,7 @@ class TempState(unittest.TestCase):
                         mock.patch.object(pipeline, "STATE", t), mock.patch.object(pipeline, "PIPELINE_LOG", t / "p.jsonl"),
                         mock.patch.object(pipeline, "PENDING", t / "pending.jsonl"),   # MISTAKES #19
                         mock.patch.object(pipeline, "GATE_LOG", t / "gate_log.jsonl"),
+                        mock.patch.object(pipeline, "ATTEMPTS", t / "attempts.jsonl"),
                         mock.patch.object(pipeline, "AGENT_DIR", t / "agent"),
                         mock.patch.object(pipeline, "AGENT_REGISTRY", t / "agent" / "registry.json"),
                         mock.patch.object(pipeline, "SHADOW", t / "shadow.json")]
@@ -260,7 +263,7 @@ class Pipeline(TempState):
         log = self.t / "gate_log.jsonl"
         alerts = []
         with mock.patch("research.gates.sandbox_export.full_snapshot", return_value=self.t):
-            out = pipeline.submit(11, "vol_target_test", GOOD, self.RES, run_job=self.gate1_job(True),
+            out = pipeline.submit(11, "vol_target_test", GOOD, self.RES, excess={}, run_job=self.gate1_job(True),
                                   clients=[reviewer(REVIEWER), reviewer(REVIEWER_B)], gate_log=log, notify=alerts.append,
                                   checkpoint=lambda: True)
         self.assertEqual(out["status"], "promoted_to_paper")
@@ -272,14 +275,14 @@ class Pipeline(TempState):
         self.assertEqual(row["trial_id"], 11)
         # one attempt per exact source
         with mock.patch("research.gates.sandbox_export.full_snapshot", return_value=self.t):
-            again = pipeline.submit(12, "vol_target_test", GOOD, self.RES, run_job=self.gate1_job(True),
+            again = pipeline.submit(12, "vol_target_test", GOOD, self.RES, excess={}, run_job=self.gate1_job(True),
                                     clients=[], gate_log=log, notify=alerts.append, checkpoint=lambda: True)
         self.assertEqual(again["status"], "gate1_failed")
 
     def test_waits_for_the_drill_checkpoint_then_resumes(self):
         alerts = []
         with mock.patch("research.gates.sandbox_export.full_snapshot", return_value=self.t),                 mock.patch.object(pipeline, "PENDING", self.t / "pending.jsonl"):
-            out = pipeline.submit(11, "vol_target_test", GOOD, self.RES, run_job=self.gate1_job(True),
+            out = pipeline.submit(11, "vol_target_test", GOOD, self.RES, excess={}, run_job=self.gate1_job(True),
                                   clients=[reviewer(REVIEWER), reviewer(REVIEWER_B)], gate_log=self.t / "g.jsonl",
                                   notify=alerts.append, checkpoint=lambda: False)
             self.assertEqual(out["status"], "waiting_for_checkpoint")
@@ -314,11 +317,90 @@ class Pipeline(TempState):
     def test_gate1_fail_stops_before_reviewers(self):
         c = reviewer(REVIEWER)
         with mock.patch("research.gates.sandbox_export.full_snapshot", return_value=self.t):
-            out = pipeline.submit(11, "vol_target_test", GOOD, self.RES, run_job=self.gate1_job(False),
+            out = pipeline.submit(11, "vol_target_test", GOOD, self.RES, excess={}, run_job=self.gate1_job(False),
                                   clients=[c, reviewer(REVIEWER_B)], gate_log=self.t / "g.jsonl", notify=lambda m: None)
         self.assertEqual(out["status"], "gate1_failed")
         self.assertEqual(c.calls, [])
         self.assertFalse((self.t / "shadow.json").exists())
+
+
+class FamilyCap(TempState):
+    """Owner rule 2026-11-29: at most 2 holdout attempts per idea family per quarter."""
+    RES = {"research": metrics(0.12), "validation": metrics(0.15)}
+
+    def series(self, seed, mix=0.0, base=None):
+        import numpy as np
+        rng = np.random.default_rng(seed)
+        days = pd.bdate_range("2010-01-01", periods=600)
+        own = rng.normal(0, 0.01, len(days))
+        vals = own if base is None else mix * np.array(list(base.values())) + (1 - mix) * own
+        return {str(d.date()): float(v) for d, v in zip(days, vals)}
+
+    def job(self, mode, src, data_dir, extra=None, **kw):
+        return {"ok": True, "report": {"strategy": "x", "version": "v1", "passed": False,
+                                       "checks": [{"name": "beats_buy_and_hold", "passed": False}]}}
+
+    def submit(self, tid, excess, src_suffix=""):
+        src = GOOD.replace("target: float = 0.15", f"target: float = 0.15{tid}")   # a new version each time
+        return pipeline.submit(tid, "vol_target_test", src, self.RES, excess=excess,
+                               run_job=self.job, clients=[], gate_log=self.t / "g.jsonl",
+                               notify=lambda m: None, checkpoint=lambda: True)
+
+    def test_third_same_family_attempt_in_a_quarter_is_refused(self):
+        from research.gates import thresholds as T
+        a = self.series(1)
+        with mock.patch.object(T, "FAMILY_EXCESS_CORR", 0.7):
+            self.assertEqual(self.submit(1, a)["status"], "gate1_failed")
+            self.assertEqual(self.submit(2, self.series(2, 0.95, a), "\n# v2")["status"], "gate1_failed")
+            out = self.submit(3, self.series(3, 0.95, a), "\n# v3")
+            self.assertEqual(out["status"], "family_cap_reached")
+            self.assertEqual(len(out["detail"]), 2)
+            # an unrelated idea still gets its attempt
+            self.assertEqual(self.submit(4, self.series(4), "\n# other")["status"], "gate1_failed")
+        attempts = (self.t / "attempts.jsonl").read_text().splitlines()
+        self.assertEqual(len(attempts), 3)                                  # the refused one isn't counted
+
+    def test_a_new_quarter_resets_the_count(self):
+        from research.gates import thresholds as T
+        a = self.series(1)
+        old = json.dumps({"ts": "x", "quarter": "2001Q1", "trial_id": 9, "strategy": "old", "excess": a})
+        (self.t / "attempts.jsonl").write_text(old + "\n" + old + "\n")
+        with mock.patch.object(T, "FAMILY_EXCESS_CORR", 0.7):
+            self.assertEqual(self.submit(5, self.series(5, 0.95, a))["status"], "gate1_failed")
+
+
+class MatchedMixBar(unittest.TestCase):
+    def test_bar_scales_with_stock_share(self):
+        from research.strategies.matched_mix import MatchedMix, average_weights, stock_share
+        from shared.universe import STOCKS, etf
+        s0, s1 = list(STOCKS)[:2]
+        w = pd.DataFrame({s0: [0.5, 0.25], s1: [0.25, 0.5], etf("gold"): [0.25, 0.25]})
+        avg = average_weights(w)
+        self.assertAlmostEqual(stock_share(avg), 0.75)
+        mix = MatchedMix(avg)
+        self.assertAlmostEqual(mix.share, 0.75)
+        self.assertEqual(mix.others, {etf("gold"): 0.25})
+        idx = pd.bdate_range("2020-01-01", periods=5)
+        close = pd.DataFrame(100.0, index=idx, columns=list(STOCKS) + [etf("gold")])
+        from shared.strategy import PriceView
+        tw = mix.target_weights(PriceView({"close": close}, idx[-1]))
+        self.assertAlmostEqual(tw[etf("gold")], 0.25)
+        self.assertAlmostEqual(tw[list(STOCKS)].sum(), 0.75)
+        self.assertAlmostEqual(tw[s0], 0.75 / len(STOCKS))
+
+    def test_screen_uses_the_matched_mix_when_given(self):
+        from research.agent.rules import screen
+        bench = {p: {"buy_hold_index": metrics(0.10, dd=-0.5), "equal_weight_universe": metrics(0.20)}
+                 for p in ("research", "validation")}
+        res = {p: metrics(0.15, dd=-0.3) for p in ("research", "validation")}
+        ok_old, why = screen(res, bench, True)
+        self.assertFalse(ok_old)                                            # loses to 100% equal-weight
+        bar = {p: {"cagr": 0.14, "stock_share": 0.75} for p in ("research", "validation")}
+        self.assertTrue(screen(res, bench, True, bar)[0])                   # beats its 75/25 passive mix
+        bar = {p: {"cagr": 0.16, "stock_share": 0.75} for p in ("research", "validation")}
+        ok, why = screen(res, bench, True, bar)
+        self.assertFalse(ok)
+        self.assertIn("matched passive mix", why[0])
 
 
 @unittest.skipUnless(HAS_DOCKER, "sandbox image not built (python -m research.agent.sandbox build)")
