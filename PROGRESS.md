@@ -51,6 +51,13 @@ Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot + h
 
 ## History
 
+### 2026-11-29 (session 5, cont.): owner decisions, wider universe, owner checklist
+- Owner picked the recommended options: **no exemption** for fixed mixes from the matched-mix bar; **add ETFs**.
+- **12 ETFs added** (`shared/universe.py` roles; all with full history 2006 to 2026-11-27, data checks clean): IWM, IJH, IJS, IWD, IWF, RSP, QQQ, DVY, TIP, LQD, VGK, EWJ. Now 49 tradables. Benchmarks recomputed identical (past trials unaffected). The agent brief lists them automatically and now states the matched-mix stock bar.
+- `deploy/update_pi.sh` downloads prices for new symbols before testing a release. The Pi's current script (v3) doesn't, so **live-v4 is switched by hand** (fetch first). The Pi's freshness check needs a price for every tradable, so 12 more symbols means slightly more chance of a data-glitch skip day.
+- **Owner checklist doc** (Claude Docs): https://claude.ai/artifact/FbuuimPywigKQtdpGRACpx (healthchecks.io, Telegram, commit for live-v4, Pi hardening, Windows cleanup, after-Tuesday guide). Owner plans to finish it before Tue 1 Dec 8:45 am AEDT.
+- 144 tests pass.
+
 ### 2026-11-29 (session 5, cont.): gap review against the proposal, and fixes
 - **Owner to do:** (1) healthchecks.io + Telegram (`deploy/README.md` §0.3–0.4, 3 lines in the Pi `.env`); without them stage E isn't really "unattended". (2) Pi hardening: commit, then (after a `live-v*` tag or `git pull`) `cd ~/trading && sudo bash deploy/harden_pi.sh`. Its SSH step stops by design until a dedicated key is in `~/.ssh/authorized_keys`, which is **empty**: logins over Tailscale use Tailscale SSH, so LAN SSH still relies on passwords; the steps are in the script header. (3) Admin: disable the old "Trading - Buy/Sell" tasks; delete the old laptop `.env` and revoke its keys.
 - **Monthly task:** now fetches prices first, runs when available after a missed start, runs on battery, 14 h limit (`schedule_research.ps1`, re-registered). Prices refreshed to 2026-11-27.

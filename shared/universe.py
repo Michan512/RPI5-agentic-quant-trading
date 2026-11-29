@@ -34,6 +34,21 @@ ETF_ROLES: dict[str, str] = {
     "gold": "GLD",
     "real_estate": "VNQ",       # US REITs
     "commodities": "DBC",       # broad commodity futures
+    # Added 2026-11-29 (owner: "add more ETFs" so the agent has more honest material).
+    # Rule for adding: a broad, liquid fund trading since before 2006, so it covers the
+    # whole research period (from 2007) with no gaps and no survivorship bias.
+    "small_cap": "IWM",         # Russell 2000 (2000)
+    "mid_cap": "IJH",           # S&P MidCap 400 (2000)
+    "small_value": "IJS",       # S&P SmallCap 600 Value (2000)
+    "large_value": "IWD",       # Russell 1000 Value (2000)
+    "large_growth": "IWF",      # Russell 1000 Growth (2000)
+    "equal_weight_large": "RSP",  # S&P 500 equal-weight (2003): the bias-free cousin of equal-weighting
+    "nasdaq_100": "QQQ",        # Nasdaq-100 (1999)
+    "dividend": "DVY",          # US dividend payers (2003)
+    "tips": "TIP",              # inflation-protected Treasuries (2003)
+    "corp_bond": "LQD",         # investment-grade corporate bonds (2002)
+    "europe": "VGK",            # developed Europe (2005)
+    "japan": "EWJ",             # Japan (1996)
 }
 
 # US sector ETFs (Select Sector SPDRs, all since 1998). One sector is a concentrated

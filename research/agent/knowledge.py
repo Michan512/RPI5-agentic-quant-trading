@@ -73,7 +73,9 @@ reviewers and months of paper trading is run by a separate machine inside a fixe
 
 GOAL
 Find a rule that, after all costs, beats buy-and-hold of the broad US index ETF AND earns more than 5% a year,
-with a worst fall no deeper than buy-and-hold's. Simple, robust, economically motivated rules beat clever
+with a worst fall no deeper than buy-and-hold's. A rule that holds single stocks must also beat a passive
+mix with its own average stock share spread equally over STOCKS plus its average other holdings (the stock
+list is survivor-biased, so picking and timing must add something). Simple, robust, economically motivated rules beat clever
 curve-fits. Every backtest you run is counted, and the more you try, the higher the statistical bar for the
 final test (deflated Sharpe ratio), so propose ideas you actually believe in, not small parameter tweaks.
 

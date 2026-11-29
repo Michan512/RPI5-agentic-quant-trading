@@ -30,6 +30,10 @@ git worktree add --detach --quiet "$STAGE" "$latest"
 # Reuse the downloaded price files for the tests instead of downloading again.
 rm -rf "$STAGE/research/data/raw"
 ln -s "$REPO/research/data/raw" "$STAGE/research/data/raw"
+# A release may add symbols to the universe: download what the NEW version lists (incremental,
+# trusted code from the tagged release) before testing it. If this fails, the tests fail and the
+# update is refused, which is safe.
+(cd "$STAGE" && "$PY" -m research.data.fetcher > /dev/null) || echo "price download failed" >&2
 
 # shellcheck disable=SC2086
 if (cd "$STAGE" && "$PY" -m unittest $PI_TESTS); then

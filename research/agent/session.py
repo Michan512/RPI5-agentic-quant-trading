@@ -136,7 +136,7 @@ class Session:
             name=o.name, class_path=f"agent:{self.session_id}:{chk.class_name}", idea=o.hypothesis[:300],
             params=result.get("params") or {}, source_sha=chk.source_sha, results=results,
             notes="stage B agent; screen = beat buy-and-hold and 5%/yr, fall no deeper, turnover <= 300%, "
-                  "stock pickers beat equal-weight, in both periods",
+                  "stock holders beat their matched passive mix, in both periods",
             extra={"earns_gate_attempt": o.passed_screen, "reasons": o.reasons, "session": self.session_id,
                    "source": src},
             hypothesis=o.hypothesis, lesson=o.lesson, author=f"agent:{RESEARCHER.model}")
