@@ -51,6 +51,10 @@ Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot + h
 
 ## History
 
+### 2026-11-29 (session 5, cont.): Pi switched to live-v4
+- Tagged `live-v4` = 8d228c9 and switched the Pi by hand: prices fetched first with the new universe (50 files), then checkout, 56/56 Pi tests, Alpaca PAPER $5,000 / 0 positions, dry run buys $3,000 SPY, AUD/USD recorded (0.6636). Timers unchanged: first real run Tue 1 Dec 8:45 am AEDT.
+- **Deploy bug found:** `install_pi.sh` does `chmod +x deploy/update_pi.sh`, which git on the Pi saw as a local change, so `git checkout` refused the new tag. The Sunday auto-update would have failed the same way. Fixed on the Pi with `git config core.fileMode false`; the deploy scripts are also staged as executable in git (`git update-index --chmod=+x`). **Owner: commit that** (no new tag needed; systemd runs the script through bash).
+
 ### 2026-11-29 (session 5, cont.): owner decisions, wider universe, owner checklist
 - Owner picked the recommended options: **no exemption** for fixed mixes from the matched-mix bar; **add ETFs**.
 - **12 ETFs added** (`shared/universe.py` roles; all with full history 2006 to 2026-11-27, data checks clean): IWM, IJH, IJS, IWD, IWF, RSP, QQQ, DVY, TIP, LQD, VGK, EWJ. Now 49 tradables. Benchmarks recomputed identical (past trials unaffected). The agent brief lists them automatically and now states the matched-mix stock bar.
