@@ -24,6 +24,8 @@ class SimulatedCrash(BaseException):
 
 
 class FakeBroker:
+    is_paper = True            # real-money-only rules (bank-rate stop) never apply
+
     def __init__(self, cash: float = S.INITIAL_CASH):
         self.cash = float(cash)
         self.holdings: dict[str, float] = {}

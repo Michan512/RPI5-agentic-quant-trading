@@ -32,6 +32,12 @@ class RiskLimits:
     # strategy, or pause trading with an alert if there is none.
     drift_window_days: int = 91
     drift_limit: float = 0.03
+    # Proposal stop rule: "below the 5% bank rate after 6 months live -> stop and move the money
+    # back to savings". Real-money accounts only (never paper); trading pauses with a critical
+    # alert and the owner decides. Annualised gain = (equity - net deposits) / net deposits,
+    # compounded over the days since the first deposit (approximate with several deposits).
+    bank_rate: float = 0.05
+    bank_rate_review_days: int = 182
     # Cash kept back when sizing buys, so overnight gaps don't cause rejected orders.
     cash_buffer: float = 0.005
     # Alpaca's minimum order value; smaller differences are skipped.

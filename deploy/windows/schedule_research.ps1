@@ -36,5 +36,13 @@ $tr = "\`"$wrapper\`" $Ideas $BudgetUsd \`"$Python\`""
 $argLine = "/Create /F /TN `"Quant research session`" /SC MONTHLY /MO $Months /D $Day /ST $Time /TR `"$tr`""
 $p = Start-Process -FilePath schtasks.exe -ArgumentList $argLine -NoNewWindow -Wait -PassThru
 if ($p.ExitCode -eq 0) {
+    # A laptop may be off, asleep or on battery at the start time: run as soon as possible
+    # afterwards, on battery too, and allow up to 14 hours (sessions cap themselves at 12).
+    $s = (Get-ScheduledTask -TaskName "Quant research session").Settings
+    $s.StartWhenAvailable = $true
+    $s.DisallowStartIfOnBatteries = $false
+    $s.StopIfGoingOnBatteries = $false
+    $s.ExecutionTimeLimit = "PT14H"
+    Set-ScheduledTask -TaskName "Quant research session" -Settings $s | Out-Null
     Write-Host "Scheduled: every $Months month(s) on day $Day at $Time, $Ideas ideas, `$$BudgetUsd cap. Log: $log"
 }

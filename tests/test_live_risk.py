@@ -33,6 +33,43 @@ class Guards(unittest.TestCase):
         self.assertEqual(self.g(equity=4400.0, limits=limits, paused=True), "hard_stop")
         self.assertEqual(self.g(equity=4400.0, limits=limits, kill_switch=True), "kill")
 
+    def test_bank_rate_stop_real_money_only_after_six_months(self):
+        h = dict(equity=5100.0, equity_history=[5100.0])                      # +2% after 200 days
+        self.assertEqual(self.g(**h, live_money=True, days_live=200), "bank_rate_pause")
+        self.assertEqual(self.g(**h, live_money=False, days_live=200), "ok")  # paper: never
+        self.assertEqual(self.g(**h, live_money=True, days_live=150), "ok")   # before 6 months
+        good = dict(equity=5200.0, equity_history=[5200.0])                   # +4% in 200 days = 7.4%/yr
+        self.assertEqual(self.g(**good, live_money=True, days_live=200), "ok")
+
+    def test_engine_pauses_a_real_money_account_below_the_bank_rate(self):
+        engine, broker, ledger = make()
+        broker.is_paper = False                                               # pretend a live adapter
+        replay(engine, broker, "2020-07-20", "2020-07-31")                    # ~200 days after make()'s deposit, ~0%/yr
+        self.assertTrue(ledger.get_flag("paused"))
+        self.assertIn("bank_rate_pause", [e["kind"] for e in ledger.events()])
+        engine2, broker2, ledger2 = make()                                    # same on paper: keeps trading
+        replay(engine2, broker2, "2020-07-20", "2020-07-31")
+        self.assertFalse(ledger2.get_flag("paused"))
+
+
+class FxTaxRecord(unittest.TestCase):
+    def test_rate_recorded_on_completed_runs_and_failures_never_block(self):
+        engine, broker, ledger = make()
+        engine.fx_source = lambda d: 0.65
+        _, res = replay(engine, broker, "2021-06-01", "2021-06-03")
+        self.assertTrue(all(r.status == "completed" for r in res.values()))
+        self.assertAlmostEqual(ledger.fx_on("2021-06-03"), 0.65)
+        self.assertAlmostEqual(ledger.fx_on("2021-06-05"), 0.65)             # weekend: last known rate
+        self.assertIsNone(ledger.fx_on("2021-05-01"))
+
+        def boom(d):
+            raise ConnectionError("offline")
+        engine2, broker2, ledger2 = make()
+        engine2.fx_source = boom
+        _, res2 = replay(engine2, broker2, "2021-06-01", "2021-06-02")
+        self.assertTrue(all(r.status == "completed" for r in res2.values()))  # trading unaffected
+        self.assertIn("fx_missing", [e["kind"] for e in ledger2.events()])
+
 
 class TurnoverCap(unittest.TestCase):
     def test_full_switch_moves_30pct(self):

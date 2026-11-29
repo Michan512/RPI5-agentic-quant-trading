@@ -158,4 +158,41 @@ def research_state(max_trials: int = 60) -> str:
             lines.append(f"   hypothesis: {t.get('hypothesis') or t.get('idea')}")
         if t.get("lesson"):
             lines.append(f"   lesson: {t['lesson']}")
+    capped = capped_families()
+    if capped:
+        lines += ["", f"FINAL-TEST BUDGET: each idea family gets {T.FAMILY_MAX_ATTEMPTS_PER_QUARTER} final-test "
+                      f"attempts per quarter. Used up this quarter (until {capped[0]['until']}):"]
+        for fam in capped:
+            lines.append(f"- the family of {', '.join(fam['strategies'])}: any rule whose returns above the "
+                         f"index move like theirs will be logged but can't take the final test yet")
+        lines.append("Spend this session on different ideas. (Final-test results are never shown.)")
     return "\n".join(lines)
+
+
+def capped_families(attempts_log: Path | None = None, today=None) -> list[dict]:
+    """Idea families that used their holdout attempts this quarter (owner rule 2026-11-29).
+    Reveals only that the attempt budget is used, never any result."""
+    from datetime import datetime, timezone
+
+    from research.agent import pipeline
+
+    log = attempts_log if attempts_log is not None else pipeline.ATTEMPTS
+    if not log.exists() or T.FAMILY_EXCESS_CORR is None:
+        return []
+    today = today or datetime.now(timezone.utc)
+    quarter = pipeline._quarter(today)
+    rows = [r for r in map(json.loads, (l for l in log.read_text().splitlines() if l.strip()))
+            if r.get("quarter") == quarter]
+    q = (today.month - 1) // 3
+    until = f"{today.year + (q == 3)}-{(q + 1) % 4 * 3 + 1:02d}-01"
+    out, seen = [], set()
+    for i, r in enumerate(rows):
+        if i in seen:
+            continue
+        group = [j for j, o in enumerate(rows)
+                 if j == i or pipeline._excess_corr(r.get("excess") or {}, o.get("excess") or {})
+                 >= T.FAMILY_EXCESS_CORR]
+        seen.update(group)
+        if len(group) >= T.FAMILY_MAX_ATTEMPTS_PER_QUARTER:
+            out.append({"strategies": [rows[j]["strategy"] for j in group], "until": until})
+    return out

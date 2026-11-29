@@ -28,6 +28,8 @@ def endpoint_url(client) -> str:
 
 
 class AlpacaPaperBroker:
+    is_paper = True            # a future live adapter sets False, which enables the bank-rate stop
+
     def __init__(self, api_key: str, secret_key: str, client=None):
         if not api_key or not secret_key:
             raise RuntimeError("Alpaca paper keys missing")

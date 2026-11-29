@@ -67,8 +67,9 @@ class DailyEngine:
                  kill_switch_path: Path | None = config.KILL_SWITCH,
                  heartbeat_path: Path | None = None, cap_turnover: bool = True,
                  shadows: list[str] | None = None, shadow_registry: dict | None = None,
-                 promotion_eligible: set[str] | None = None):
+                 promotion_eligible: set[str] | None = None, fx_source=None):
         self.broker, self.ledger, self.provider = broker, ledger, provider
+        self.fx_source = fx_source          # callable(date) -> AUD/USD, or None (tax record; best effort)
         self.approved, self.limits = approved, limits
         self.registry = registry or config.strategy_registry()
         unknown = [n for e in approved for n in (e["strategy"], e.get("previous")) if n and n not in self.registry]
@@ -103,6 +104,7 @@ class DailyEngine:
             res = self._fresh_run(d, ds)
             if res.status == "completed":
                 self._weekly_promotion(d, ds)
+                self._record_fx(d, ds)
             return res
         finally:
             self._heartbeat(ds)
@@ -112,10 +114,13 @@ class DailyEngine:
         L = self.ledger
         acct, positions = self.broker.account(), self.broker.positions()
         history = [e for day, e in L.equity_history() if day < ds]
+        flows = L.cash_flows()
+        days_live = (d - pd.Timestamp(min(f for f, _ in flows))).days if flows else 0
         g = guard(kill_switch=bool(self.kill_switch_path and self.kill_switch_path.exists()),
                   disabled=L.get_flag("disabled"), paused=L.get_flag("paused"),
                   equity=acct.equity, equity_history=history,
-                  net_deposits=L.net_deposits(), limits=self.limits)
+                  net_deposits=L.net_deposits(), limits=self.limits,
+                  live_money=not getattr(self.broker, "is_paper", True), days_live=days_live)
         L.record_equity(ds, acct.equity, acct.cash)
 
         if g.action != "ok":
@@ -131,6 +136,9 @@ class DailyEngine:
         if g.action == "pause":
             L.set_flag("paused", True)
             return self._stop(ds, "halted", g.reason, level="critical", kind="drawdown_pause")
+        if g.action == "bank_rate_pause":
+            L.set_flag("paused", True)
+            return self._stop(ds, "halted", g.reason, level="critical", kind="bank_rate_pause")
         if g.action == "halt_today":
             return self._stop(ds, "halted", g.reason, level="warning", kind="daily_loss_halt", completed=True)
 
@@ -207,6 +215,19 @@ class DailyEngine:
                 self.ledger.log_event(ds, "warning", "shadow_failed", f"{name}: {type(e).__name__}: {e}")
         if out:
             self.ledger.save_shadow_targets(ds, out)
+
+    def _record_fx(self, d: pd.Timestamp, ds: str) -> None:
+        """AUD/USD for the tax record. Never blocks or fails a run."""
+        if self.fx_source is None:
+            return
+        try:
+            rate = self.fx_source(d)
+            if rate:
+                self.ledger.record_fx(ds, rate, "yahoo AUDUSD=X close")
+            else:
+                self.ledger.log_event(ds, "warning", "fx_missing", "no AUD/USD rate today (tax record)")
+        except Exception as e:
+            self.ledger.log_event(ds, "warning", "fx_missing", f"AUD/USD fetch failed: {type(e).__name__}")
 
     def _weekly_promotion(self, d: pd.Timestamp, ds: str) -> None:
         """Gate 3 check for automatic promotion, on the last trading day of each week. Never affects the run."""
@@ -393,9 +414,12 @@ def main(argv=None) -> None:
         problems = reconcile(ledger, broker, str(run_date.date()))
         for p in problems:
             print(f"[live] RECONCILE: {p}")
+        from live.engine.data import yahoo_aud_usd
+
         engine = DailyEngine(broker_used, ledger, provider, config.load_approved(),
                              heartbeat_path=None if args.dry_run else config.HEARTBEAT,
-                             shadows=config.load_shadows())
+                             shadows=config.load_shadows(),
+                             fx_source=None if args.broker == "fake" else yahoo_aud_usd)
         res = engine.run(run_date)
     except Exception as e:
         if not args.dry_run:

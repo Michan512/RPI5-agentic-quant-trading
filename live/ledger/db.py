@@ -46,6 +46,9 @@ CREATE TABLE IF NOT EXISTS shadow_targets (   -- paper-comparison books: recorde
 CREATE TABLE IF NOT EXISTS equity (run_date TEXT PRIMARY KEY, equity REAL, cash REAL);
 CREATE TABLE IF NOT EXISTS cash_flows (flow_date TEXT, amount REAL, kind TEXT);
 CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS fx_rates (      -- tax record: AUD/USD on each run day (proposal, Tax)
+    rate_date TEXT PRIMARY KEY, aud_usd REAL, source TEXT
+);
 CREATE TABLE IF NOT EXISTS events (
     ts_utc TEXT, run_date TEXT, level TEXT, kind TEXT, message TEXT
 );
@@ -232,6 +235,16 @@ class Ledger:
 
     def equity_history(self) -> list[tuple[str, float]]:
         return [(r[0], r[1]) for r in self.db.execute("SELECT run_date, equity FROM equity ORDER BY run_date")]
+
+    def record_fx(self, rate_date: str, aud_usd: float, source: str) -> None:
+        with self.db:
+            self.db.execute("INSERT OR REPLACE INTO fx_rates VALUES (?,?,?)", (rate_date, float(aud_usd), source))
+
+    def fx_on(self, rate_date: str) -> float | None:
+        """AUD/USD (US dollars per Australian dollar) recorded on or before a date."""
+        r = self.db.execute("SELECT aud_usd FROM fx_rates WHERE rate_date <= ? ORDER BY rate_date DESC LIMIT 1",
+                            (rate_date,)).fetchone()
+        return float(r[0]) if r else None
 
     def add_cash_flow(self, flow_date: str, amount: float, kind: str) -> None:
         with self.db:

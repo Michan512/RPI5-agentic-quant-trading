@@ -51,6 +51,21 @@ def drop_non_trading_rows(panel: dict[str, pd.DataFrame]) -> dict[str, pd.DataFr
     return {f: df.loc[keep] for f, df in panel.items()}
 
 
+def yahoo_aud_usd(asof: pd.Timestamp) -> float | None:
+    """Last AUD/USD close on or before `asof` (US dollars per Australian dollar), for the tax record."""
+    import yfinance as yf
+
+    start = (pd.Timestamp(asof) - pd.Timedelta(days=10)).strftime("%Y-%m-%d")
+    end = (pd.Timestamp(asof) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    raw = yf.download("AUDUSD=X", start=start, end=end, progress=False, auto_adjust=False)
+    if raw is None or raw.empty:
+        return None
+    close = raw["Close"]
+    close = close.iloc[:, 0] if hasattr(close, "columns") else close
+    close = close.dropna()
+    return float(close.iloc[-1]) if len(close) else None
+
+
 class PanelProvider:
     def __init__(self, panel: dict[str, pd.DataFrame]):
         self._panel = panel

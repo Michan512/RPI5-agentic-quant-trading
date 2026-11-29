@@ -360,6 +360,22 @@ class FamilyCap(TempState):
         attempts = (self.t / "attempts.jsonl").read_text().splitlines()
         self.assertEqual(len(attempts), 3)                                  # the refused one isn't counted
 
+    def test_the_brief_names_capped_families_only(self):
+        from datetime import datetime, timezone
+        from research.agent.knowledge import capped_families
+        from research.gates import thresholds as T
+        a, b = self.series(1), self.series(9)
+        rows = [{"quarter": "2026Q4", "strategy": "mom1", "excess": a},
+                {"quarter": "2026Q4", "strategy": "mom2", "excess": self.series(2, 0.95, a)},
+                {"quarter": "2026Q4", "strategy": "trend1", "excess": b},
+                {"quarter": "2026Q3", "strategy": "trend0", "excess": self.series(3, 0.95, b)}]
+        log = self.t / "att.jsonl"
+        log.write_text("".join(json.dumps(r) + "\n" for r in rows))
+        with mock.patch.object(T, "FAMILY_EXCESS_CORR", 0.7):
+            got = capped_families(log, datetime(2026, 11, 29, tzinfo=timezone.utc))
+            self.assertEqual(got, [{"strategies": ["mom1", "mom2"], "until": "2027-01-01"}])
+            self.assertEqual(capped_families(log, datetime(2027, 1, 2, tzinfo=timezone.utc)), [])
+
     def test_a_new_quarter_resets_the_count(self):
         from research.gates import thresholds as T
         a = self.series(1)

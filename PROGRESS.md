@@ -51,6 +51,15 @@ Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot + h
 
 ## History
 
+### 2026-11-29 (session 5, cont.): gap review against the proposal, and fixes
+- **Owner to do:** (1) healthchecks.io + Telegram (`deploy/README.md` §0.3–0.4, 3 lines in the Pi `.env`); without them stage E isn't really "unattended". (2) Pi hardening: commit, then (after a `live-v*` tag or `git pull`) `cd ~/trading && sudo bash deploy/harden_pi.sh`. Its SSH step stops by design until a dedicated key is in `~/.ssh/authorized_keys`, which is **empty**: logins over Tailscale use Tailscale SSH, so LAN SSH still relies on passwords; the steps are in the script header. (3) Admin: disable the old "Trading - Buy/Sell" tasks; delete the old laptop `.env` and revoke its keys.
+- **Monthly task:** now fetches prices first, runs when available after a missed start, runs on battery, 14 h limit (`schedule_research.ps1`, re-registered). Prices refreshed to 2026-11-27.
+- **Agent brief** names idea families whose holdout attempts are used up this quarter (momentum until 2027-01-01). Only the budget is revealed, never results (`knowledge.capped_families`).
+- **Bank-rate stop** (proposal stop rule): a real-money account below 5%/yr after 182 days live → pause + critical alert (`live/risk/layer.below_bank_rate`; brokers declare `is_paper`, so paper never triggers it).
+- **Tax record:** the ledger table `fx_rates` stores AUD/USD for each completed run (Yahoo `AUDUSD=X`, best effort, never blocks trading).
+- `requirements.txt` refreshed (torch/sklearn dropped; xgboost, anthropic, requests added). TECH_STACK.md updated for stage B and the go-live lessons.
+- 144 tests pass. Pi-side changes (bank-rate stop, FX) need a commit + `live-v4` tag to reach the Pi.
+
 ### 2026-11-29 (session 5, cont.): owner rules for the gates
 - **Family cap** (`research/gates/thresholds.py`: `FAMILY_MAX_ATTEMPTS_PER_QUARTER = 2`, `FAMILY_EXCESS_CORR = 0.65`): same family = daily returns in excess of SPY on research + validation correlate ≥0.65 with an earlier attempt that quarter. Calibrated on trials 11–19 (`research/agent/state/family_calibration.json`): momentum 13/15/17/18 at 0.69–0.93, timing 11/14/19 at 0.61–0.82, different ideas at most 0.63. Enforced in `pipeline.submit` (status `family_cap_reached` + alert; the refused trial stays logged). `state/attempts.jsonl` backfilled with T13 and T18, so **momentum is capped until 2027Q1**.
 - **Matched-mix stock bar** (`STOCK_BAR = "matched_mix"`, `research/strategies/matched_mix.py`): stock holders must beat a passive mix with their average stock share in equal-weight stocks plus their average other holdings. Applies to the screen (session + drill) and gate 1 (check renamed `stock_picker_beats_matched_mix`). The sandbox research job now also returns average weights and excess returns. Re-screen of 11–19: no verdict changed. T16 ties its own mix exactly, because it is a fixed mix (open owner question above).

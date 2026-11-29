@@ -1,7 +1,12 @@
-pandas
-numpy
-torch
-yfinance
-alpaca-py
-scikit-learn
-python-dotenv
+# Research machine (Windows laptop, Python 3.13). Minimum versions = what the tests ran with.
+# The Pi installs deploy/requirements-pi.txt instead (no research packages, no LLM SDKs).
+pandas>=2.3
+numpy>=2.2
+yfinance>=0.2.66
+requests>=2.31
+xgboost>=3.0          # trial 1 (xgb_candidate) and the model registry
+anthropic>=2.14       # stage B researcher (research machine only; never on the Pi)
+python-dotenv>=1.0    # imported by live/check_broker.py (Pi side), kept so all tests import
+alpaca-py>=0.43       # imported by the paper adapter (Pi side); its tests use a stub client
+# Removed 2026-11-29: torch and scikit-learn (nothing imports them).
+# Not pip: Docker in WSL2 for the sandbox (python -m research.agent.sandbox build).

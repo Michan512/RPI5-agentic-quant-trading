@@ -24,8 +24,21 @@ class Guard:
     reason: str = ""
 
 
+def below_bank_rate(equity: float, net_deposits: float, days_live: int, limits: RiskLimits) -> str:
+    """Reason text if a real-money account trails the bank rate after the review period, else ''."""
+    if net_deposits <= 0 or days_live < limits.bank_rate_review_days:
+        return ""
+    growth = equity / net_deposits
+    annual = growth ** (365.0 / days_live) - 1 if growth > 0 else -1.0
+    if annual < limits.bank_rate:
+        return (f"{annual:+.1%}/yr over {days_live} days live is below the {limits.bank_rate:.0%} bank rate: "
+                f"stop and move the money back to savings (proposal stop rule); trading paused")
+    return ""
+
+
 def guard(*, kill_switch: bool, disabled: bool, paused: bool, equity: float,
-          equity_history: list[float], net_deposits: float, limits: RiskLimits) -> Guard:
+          equity_history: list[float], net_deposits: float, limits: RiskLimits,
+          live_money: bool = False, days_live: int = 0) -> Guard:
     if kill_switch:
         return Guard("kill", "kill switch is on")
     if disabled:
@@ -35,6 +48,10 @@ def guard(*, kill_switch: bool, disabled: bool, paused: bool, equity: float,
                                   f"(-{limits.hard_stop_loss:,.0f})")
     if paused:
         return Guard("paused", "trading paused after a drawdown; manual resume required")
+    if live_money:
+        why = below_bank_rate(equity, net_deposits, days_live, limits)
+        if why:
+            return Guard("bank_rate_pause", why)
     if equity_history:
         peak = max(max(equity_history), equity)
         if peak > 0 and equity / peak - 1 <= -limits.drawdown_pause:

@@ -9,17 +9,17 @@ A plain-English guide to how this project is built and why. It's written so you 
 A research platform for systematic trading strategies, built so that **AI can help with the research but never makes trading decisions**.
 
 - A **PC** runs the research: it downloads prices, tests strategies on history, and records every attempt.
-- A **Raspberry Pi 5** will run only the strategies that pass fixed checks, as plain code, through a paper-trading (fake money) broker account.
+- A **Raspberry Pi 5** runs only the strategies that pass fixed checks, as plain code, through a paper-trading (fake money) broker account.
 - The work is staged: **E** (textbook strategies), then **D** (my own research with AI coding help), then **B** (an autonomous AI research agent). Each stage is useful even if the next one never beats it.
 
-Status: Stage E's research side is complete. The live (Pi) side is built and tested on a laptop against a simulated broker. Next it gets deployed to the Pi with paper-trading keys.
+Status (2026-11-29): all three stages are built. The Pi paper-trades on Alpaca from 1 Dec 2026 (the 4-week Stage E clock). An LLM researcher (Claude) proposes and tests strategies monthly, with reviewers from OpenAI and DeepSeek. 19 trials so far, 2 holdout attempts, nothing has beaten SPY out of sample yet.
 
 ---
 
 ## Architecture
 
 ```
-            PC (research)                               Raspberry Pi 5 (live, later)
+            PC (research)                               Raspberry Pi 5 (live)
   ┌──────────────────────────────────┐            ┌──────────────────────────────┐
   │ yfinance → data checks → loader  │            │ daily engine (after US close)│
   │   (holdout locked)               │  approved  │ risk layer: limits, hard stop│
@@ -48,12 +48,15 @@ Status: Stage E's research side is complete. The live (Pi) side is built and tes
 | **Qlib** (Microsoft), in **WSL2** | Installed and verified. An export feeds it the same data | Useful for exploring factors, and for Stage B (RD-Agent builds on it) | Can't run on the Pi, so it isn't the core engine |
 | **RD-Agent** (Microsoft) | Checked, not installed (`research/RD_AGENT_CHECK.md`) | Automated factor and model research on Qlib | Its quant scenarios target China's CSI 300; US data isn't documented, and it mines factors across hundreds of stocks. Our evidence favours simple ETF rules, so a custom loop on our own engine and gates fits better |
 | **XGBoost** | The machine-learning model in the Stage D candidate | Strong on tabular data, quick on a laptop CPU | Neural nets (overkill for ~80k rows) |
-| **unittest** | 132 automated tests: look-ahead, holdout lock, engine, limits, registry | Built into Python, so no extra dependency | pytest |
+| **unittest** | 144 automated tests: look-ahead, holdout lock, engine, limits, sandbox walls, gates, live failure cases | Built into Python, so no extra dependency | pytest |
 | **git** | Version control. The trial log records the code version of every test | Reproducibility | — |
 | **uv** | Fast Python environment manager (for the Qlib install) | Isolated, reproducible environments | conda, pip + venv |
-| **Alpaca (alpaca-py)** *(next)* | Paper-trading broker API | Free paper accounts, no commission, fractional shares | Interactive Brokers |
-| **SQLite** *(next)* | Ledger of orders, fills and positions on the Pi | A single file, no server, reliable | Postgres (too heavy for a Pi) |
-| **Raspberry Pi 5 (8 GB)** *(next)* | The always-on live machine | Cheap, low power, physically separate from the research PC | Cloud VM |
+| **Alpaca (alpaca-py)** | Paper-trading broker API | Free paper accounts, no commission, fractional shares | Interactive Brokers |
+| **SQLite** | Ledger of orders, fills, positions, events and AUD/USD rates on the Pi (also the tax record) | A single file, no server, reliable | Postgres (too heavy for a Pi) |
+| **Raspberry Pi 5 (8 GB)**, Debian 13, systemd, Tailscale | The always-on live machine | Cheap, low power, physically separate from the research PC | Cloud VM |
+| **Docker (in WSL2)** | Sandbox for agent-written code: no network, read-only, no keys, resource caps | Strong isolation with ordinary tools | gVisor, Firecracker (heavier to run) |
+| **Anthropic API** (Claude Opus 5.5) | The Stage B researcher: hypothesis, code, lesson | Strong at code; prompt caching keeps a session to about $0.10–0.20 an idea | — |
+| **OpenAI + DeepSeek APIs** | Gate 2 reviewers, deliberately from other providers than the author | Independent blind spots | Gemini (supported, not configured) |
 
 **Hardware note:** all of Stage E runs on an ordinary laptop (i7, 16 GB). The heaviest job, a walk-forward XGBoost backtest, takes 46 seconds. A GPU would only matter for running local LLMs or deep-learning models in Stage B.
 
@@ -153,6 +156,13 @@ Status: Stage E's research side is complete. The live (Pi) side is built and tes
 
 ---
 
+**14. What going live taught (2026-11-28/29).**
+- **Test the filter on good inputs, not just bad ones.** The reviewer drill proved that both reviewers rejected planted bad strategies. A sanity check then showed they also rejected *honest* ones, including a plain 60/40 portfolio, so gate 2 would have blocked everything forever. The causes: one model spent its whole token budget thinking and returned an empty answer (counted as "reject"), reviewers had no benchmark numbers, and one read the project's fixed ticker list as outside data. Fixes: a bigger budget plus a retry, benchmarks in the prompt, factual notes about the framework (the reject rules unchanged), and the drill no longer counts an unreadable answer as a catch. One model kept stalling and was swapped out.
+- **Test isolation leaks are real.** A test fixture's fake "gate-1 pass" had leaked into the real promotion queue, one step away from the paper books. The queue now re-verifies every entry against the gate log (the source of truth).
+- **Stubs hide library behaviour.** The broker's "paper endpoint only" safety check refused the real paper endpoint, because the library stores the URL as an enum whose text is its name on Python 3.11+. Only the first real connection on the Pi could show it.
+- **Overfitting by retrying near-copies.** "One attempt per code version" still lets an agent submit variant after variant of one idea. Now each idea *family* gets 2 holdout attempts per quarter. Family = daily returns in excess of SPY correlate ≥0.65 (calibrated on 9 trials; momentum variants 0.69–0.93, different ideas ≤0.63).
+- **A fair bar for mixes.** "Stock pickers must beat equal-weight stocks" made any stocks + gold/bond mix impossible. The bar is now a passive mix with the same stock share, so the question is whether the timing or picking added anything.
+
 ## Results, and what they taught
 
 Annual return after costs. Research = 2007–2019, validation = 2020–2023. The holdout hasn't been touched.
@@ -178,7 +188,9 @@ Annual return after costs. Research = 2007–2019, validation = 2020–2023. The
 
 **ETF round 2 (10 trials in total):** inverse-volatility weighting, trend-filtered 60/40, volatility-managed SPY (Moreira & Muir), sector momentum with a holding buffer, and low-volatility sectors. Volatility-managed SPY and low-vol sectors beat 60/40 in both periods with lower drawdowns than SPY, but neither beat SPY itself in validation (about 8.8% vs 12.1%). The lesson: lowering risk is easy; beating the index after costs is not. The buffer cut sector momentum's turnover in research but not in validation (328%/yr).
 
-**The system worked as intended.** It turned an impressive-looking model into an honest "no edge", before any money was involved.
+**Stage B, the LLM researcher (trials 11–19, about $1.10 of API spend):** the agent wrote 9 strategies, each with a falsifiable hypothesis and a written lesson afterwards. Two momentum variants (top-5 momentum with a holding buffer, one volatility-scaled, one with a gold sleeve) passed the screen and took the holdout test. Both earned far more than SPY on the unseen 2024–2026 data (31–34%/yr vs 17%) and both **failed**: worst fall −22% to −24% vs SPY's −19%, and a deflated Sharpe just under 0.95. The agent's own lesson had flagged the drawdown margin as "a coin flip" beforehand.
+
+**The system worked as intended.** It turned an impressive-looking model into an honest "no edge", before any money was involved, and later refused two strong-looking agent strategies on the exact checks they were weakest on.
 
 ---
 
@@ -187,7 +199,8 @@ Annual return after costs. Research = 2007–2019, validation = 2020–2023. The
 - **Survivorship-biased universe:** free data has no delisted companies. A point-in-time universe would need a paid source.
 - **yfinance is unofficial:** it can rate-limit or change format without warning. The live side needs a sturdier feed (for example Alpaca's market data).
 - **Cost model is simple:** fixed basis points. No market-impact model, and no AUD/USD conversion costs.
-- **The live side has only run against a simulated broker.** Real Alpaca paper keys, scheduling, the watchdog and alerts come with the Pi.
+- **Paper trading only so far.** A live broker account (Australian cash account + W-8BEN) and a live adapter come only after a strategy passes all three gates.
+- **Holdout is finite.** 2024 onwards gets a little less informative with every attempt; the family cap and deflated Sharpe slow that, and forward paper results are the truly fresh test.
 
 ---
 
@@ -228,6 +241,6 @@ An LLM can hallucinate or be prompted into doing something odd. Here, AI writes 
 
 ## Roadmap
 
-1. **Stage E, live side:** the code is done (engine, risk layer, SQLite ledger, broker adapter). The deploy kit is also done: timers, alerts, watchdog, reconciliation and the update channel. Still to do: follow `deploy/README.md` on the Pi, then 4 weeks of unattended paper trading.
-2. **Stage D:** promotion gate 1 is built; next comes my own research with AI coding help, judged by that gate. A mistakes log (`research/MISTAKES.md`) is kept as the future reviewer-agent checklist.
-3. **Stage B:** an autonomous research agent, with independent reviewer agents and the same fixed gates.
+1. **Stage E:** 4 weeks of unattended paper trading on the Pi (from 1 Dec 2026), checked against the exit list in `deploy/README.md`.
+2. **Stage B in steady state:** monthly agent sessions; anything passing gates 1 and 2 paper-trades for 3 months (gate 3) before it can go live.
+3. **Before real money:** Pi hardening (firewall, automatic security updates, SSH keys only), a live broker account, a tax agent, and a live broker adapter.
