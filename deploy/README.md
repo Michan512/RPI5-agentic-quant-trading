@@ -21,13 +21,16 @@ A checklist for going from a blank Pi to unattended **paper** trading. It takes 
 2. **Alpaca paper keys.**
    - In the Alpaca dashboard, switch to **Paper Trading**, then generate new API keys.
    - Close any open paper positions, or reset the paper account. Reconciliation assumes the account starts flat.
-3. **Telegram alerts (optional but recommended).**
-   - In Telegram, message **@BotFather**, send `/newbot`, and copy the token.
-   - Send your new bot any message.
-   - Open `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `"chat":{"id": ...}`.
+3. **Email alerts (recommended).** Problems and the weekly report arrive by email.
+   - Google account -> **Security** -> turn on **2-Step Verification**.
+   - Then **Security -> 2-Step Verification -> App passwords** (or search "App passwords" in the account
+     settings), create one named "trading Pi", and copy the 16 letters. This is not your normal password, and
+     it can be revoked any time.
+   - Optional: a Gmail filter on the subject `[Pi trading]` (mark important / never send to spam).
+   - Telegram still works too (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` from @BotFather) if you'd like both.
 4. **Watchdog (runs off the Pi).**
    - On healthchecks.io (free), create a check with schedule type **Cron** `45 16 * * 1-5`, timezone `America/New_York`, grace 2 hours.
-   - Add your Telegram or email as the alert channel, and copy the ping URL.
+   - Add your email as the alert channel, and copy the ping URL.
    - If the Pi dies, loses power or loses network, the ping stops and healthchecks.io tells you.
 
 ## 1. Set up the Pi (~20 min)
@@ -58,8 +61,9 @@ nano .env
 ```
 ALPACA_API_KEY=<paper key id>
 ALPACA_SECRET_KEY=<paper secret>
-TELEGRAM_BOT_TOKEN=<token>
-TELEGRAM_CHAT_ID=<chat id>
+SMTP_USER=<you>@gmail.com
+SMTP_PASSWORD=<16-letter app password, no spaces>
+ALERT_EMAIL_TO=<where alerts go; leave out to use SMTP_USER>
 HEALTHCHECK_URL=https://hc-ping.com/<uuid>
 ```
 `.env` is gitignored, and the install script sets it to `chmod 600`.
@@ -70,6 +74,11 @@ HEALTHCHECK_URL=https://hc-ping.com/<uuid>
 bash deploy/install_pi.sh
 ```
 This creates `.venv`, installs `deploy/requirements-pi.txt`, downloads price history, runs the Pi test suite (failure cases, risk layer, parity, operations) and installs the systemd units. **The timers stay off.**
+
+Check that alerts reach you:
+```bash
+.venv/bin/python -m live.notify --test     # "delivered: yes" and an email titled "[Pi trading] Test alert ..."
+```
 
 ## 4. Check the broker connection, then a dry run
 
@@ -96,7 +105,7 @@ systemctl list-timers 'trading-*'
 | Timer | When (New York time) | Does |
 |---|---|---|
 | `trading-daily` | Mon–Fri 16:45 | Reconcile yesterday's fills → run the engine → alert if anything's wrong → heartbeat |
-| `trading-weekly` | Sat 10:00 | Weekly report to Telegram |
+| `trading-weekly` | Sat 10:00 | Weekly report by email (and Telegram if set up) |
 | `trading-update` | Sun 12:00 | Pull the newest `live-v*` tag, test it in a separate copy, switch only if all tests pass |
 
 The first $5,000 is invested over two trading days, not one: the 30% turnover cap applies to fresh cash too, by design. The engine skips market holidays by itself. If the Pi was off at 16:45, it catches up when it boots, unless the market is open at that point.

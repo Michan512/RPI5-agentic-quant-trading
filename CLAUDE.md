@@ -44,7 +44,7 @@ live/            # Raspberry Pi only: never runs LLMs
   golive.py      # half-size start (4 weeks) + drift rollback/pause (3 months) for entries with live_since
   promotion.py   # weekly automatic promotion: a gate-1+2 strategy whose paper record passes gate 3 replaces the live one
                  # (ledger overlay on approved.json; a new approved.json release always wins); eligible.json = owner-listed extras
-  reconcile.py, notify.py, report.py, check_broker.py   # ledger-vs-broker, alerts+heartbeat, weekly report, Pi connection test
+  reconcile.py, notify.py, report.py, check_broker.py   # ledger-vs-broker, alerts (email/Telegram)+heartbeat, weekly report, Pi connection test
 deploy/          # Pi checklist (README.md), requirements-pi.txt, install_pi.sh, update_pi.sh, systemd/ timers
 shared/          # strategy.py (interface, PriceView, validate_weights), universe.py, limits.py
 legacy/          # retired XGBoost day-trader (see legacy/README.md)
@@ -75,6 +75,7 @@ python -m research.agent.drill                     # one checkpoint round; count
 python -m research.agent.pipeline --resume-pending # continue gate-1 passes once the drill checkpoint is met
 powershell -ExecutionPolicy Bypass -File deploy\windows\schedule_research.ps1   # owner: schedule sessions (default quarterly)
 python -m live.kill --clear-promotion [--fake]    # undo an automatic promotion
+python -m live.notify --test                      # Pi: send a test alert (email via SMTP_* in .env; Telegram optional)
 python -m unittest discover -s tests -t .
 ```
 

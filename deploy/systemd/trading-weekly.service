@@ -1,5 +1,5 @@
 [Unit]
-Description=Weekly trading report (sent via Telegram)
+Description=Weekly trading report (sent by email and/or Telegram)
 Wants=network-online.target
 After=network-online.target
 

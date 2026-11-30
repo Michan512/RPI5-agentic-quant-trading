@@ -13,7 +13,7 @@ import pandas as pd
 
 from live.engine.daily import market_is_open
 from live.ledger.db import Ledger
-from live.notify import Notifier, ping_heartbeat, summarize_run
+from live.notify import EmailSettings, Notifier, ping_heartbeat, summarize_run
 from live.reconcile import reconcile
 from live.report import build_report
 from tests.live_helpers import make, replay, session
@@ -68,22 +68,55 @@ class Migration(unittest.TestCase):
             L.close()
 
 
+NO_EMAIL = EmailSettings()
+EMAIL = EmailSettings(user="me@gmail.com", password="app-pass", to="me@gmail.com")
+
+
 class Alerts(unittest.TestCase):
     def test_disabled_without_token_sends_nothing(self):
         with mock.patch("requests.post") as post:
-            self.assertFalse(Notifier(token="", chat_id="").send("hello"))
+            self.assertFalse(Notifier(token="", chat_id="", email=NO_EMAIL).send("hello"))
             post.assert_not_called()
 
     def test_telegram_message(self):
         with mock.patch("requests.post", return_value=SimpleNamespace(ok=True)) as post:
-            self.assertTrue(Notifier(token="T", chat_id="42").send("hi"))
+            self.assertTrue(Notifier(token="T", chat_id="42", email=NO_EMAIL).send("hi"))
             url = post.call_args.args[0]
             self.assertEqual(url, "https://api.telegram.org/botT/sendMessage")
             self.assertEqual(post.call_args.kwargs["json"], {"chat_id": "42", "text": "hi"})
 
     def test_alert_failure_never_raises(self):
         with mock.patch("requests.post", side_effect=OSError("no network")):
-            self.assertFalse(Notifier(token="T", chat_id="42").send("hi"))
+            self.assertFalse(Notifier(token="T", chat_id="42", email=NO_EMAIL).send("hi"))
+
+    def test_email_alert(self):
+        with mock.patch("smtplib.SMTP_SSL") as ssl, mock.patch("requests.post") as post:
+            self.assertTrue(Notifier(token="", chat_id="", email=EMAIL).send("Trading run 2026-12-01: FAILED\ndetails"))
+            post.assert_not_called()                                   # Telegram not set up: not used
+            ssl.assert_called_once_with("smtp.gmail.com", 465, timeout=10)
+            s = ssl.return_value.__enter__.return_value
+            s.login.assert_called_once_with("me@gmail.com", "app-pass")
+            msg = s.send_message.call_args.args[0]
+            self.assertEqual(msg["To"], "me@gmail.com")
+            self.assertEqual(msg["Subject"], "[Pi trading] Trading run 2026-12-01: FAILED")
+            self.assertIn("details", msg.get_content())
+
+    def test_email_failure_never_raises_or_leaks(self):
+        with mock.patch("smtplib.SMTP_SSL", side_effect=OSError("app-pass rejected")), \
+             mock.patch("builtins.print") as pr:
+            self.assertFalse(Notifier(token="", chat_id="", email=EMAIL).send("hi"))
+        self.assertNotIn("app-pass", str(pr.call_args_list))
+
+    def test_both_channels_and_env(self):
+        env = {"SMTP_USER": "me@gmail.com", "SMTP_PASSWORD": "app-pass", "TELEGRAM_BOT_TOKEN": "T",
+               "TELEGRAM_CHAT_ID": "42"}
+        with mock.patch.dict("os.environ", env, clear=True):
+            n = Notifier()
+        self.assertEqual(n.email.to, "me@gmail.com")                   # defaults to the sender
+        with mock.patch("smtplib.SMTP_SSL"), \
+             mock.patch("requests.post", return_value=SimpleNamespace(ok=False)) as post:
+            self.assertTrue(n.send("hi"))                              # email got through
+            post.assert_called_once()
 
     def test_heartbeat_urls(self):
         with mock.patch("requests.get", return_value=SimpleNamespace(ok=True)) as get:
