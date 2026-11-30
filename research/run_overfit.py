@@ -185,6 +185,13 @@ def to_markdown(res: dict, problems: list[str]) -> str:
     return "\n".join(L) + "\n"
 
 
+def write_reports(res: dict, problems: list[str]) -> str:
+    (TRIALS_DIR / "overfit.json").write_text(json.dumps({"results": res, "notes": problems}, indent=1))
+    md = to_markdown(res, problems)
+    (TRIALS_DIR / "overfit.md").write_text(md, encoding="utf-8")
+    return md
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--blocks", type=int, default=16, help="even number of blocks (default 16)")
@@ -194,10 +201,7 @@ def main() -> None:
     print("Rebuilding trial returns (cached after the first run):")
     got, spy, problems = collect(args.refresh, skip_slow=args.skip_slow)
     res = analyse(got, spy, args.blocks)
-    (TRIALS_DIR / "overfit.json").write_text(json.dumps({"results": res, "notes": problems}, indent=1))
-    md = to_markdown(res, problems)
-    (TRIALS_DIR / "overfit.md").write_text(md, encoding="utf-8")
-    print(md)
+    print(write_reports(res, problems))
 
 
 if __name__ == "__main__":

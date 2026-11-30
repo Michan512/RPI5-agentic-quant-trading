@@ -20,6 +20,7 @@ from research.data.loader import data_version, load_panel
 from research.data.splits import PERIODS
 from research.engine import settings as S
 from research.gates import thresholds as T
+from research.agent import config
 from research.trials.log import read_trials
 from shared.limits import MAX_WEIGHT_STOCK
 from shared.universe import ETF_ROLES, SECTOR_ETFS, STOCKS, SURVIVORSHIP_NOTE
@@ -64,6 +65,24 @@ def _mistakes_checklist() -> str:
     return "\n".join(rows)
 
 
+def _stock_goal() -> str:
+    if not config.ALLOW_SINGLE_STOCKS:
+        return ("Use ETFs only (sector ETFs and the broad ETFs by role): single stocks are off limits (owner rule), "
+                "because the only stock list available is survivor-biased (today's winners), so stock results "
+                "can't be trusted.")
+    return ("A rule that holds single stocks must also beat a passive\n"
+            "mix with its own average stock share spread equally over STOCKS plus its average other holdings (the stock\n"
+            "list is survivor-biased, so picking and timing must add something).")
+
+
+def _stock_universe() -> str:
+    return f"STOCKS = {list(STOCKS)}\n" if config.ALLOW_SINGLE_STOCKS else ""
+
+
+def _universe_imports() -> str:
+    return "STOCKS, SECTOR_ETFS, etf, etfs" if config.ALLOW_SINGLE_STOCKS else "SECTOR_ETFS, etf, etfs"
+
+
 def system_brief() -> str:
     (rs, re_), (vs, ve) = PERIODS["research"], PERIODS["validation"]
     roles = "\n".join(f"  etf({r!r}) -> {t}" for r, t in ETF_ROLES.items())
@@ -73,9 +92,7 @@ reviewers and months of paper trading is run by a separate machine inside a fixe
 
 GOAL
 Find a rule that, after all costs, beats buy-and-hold of the broad US index ETF AND earns more than 5% a year,
-with a worst fall no deeper than buy-and-hold's. A rule that holds single stocks must also beat a passive
-mix with its own average stock share spread equally over STOCKS plus its average other holdings (the stock
-list is survivor-biased, so picking and timing must add something). Simple, robust, economically motivated rules beat clever
+with a worst fall no deeper than buy-and-hold's. {_stock_goal()} Simple, robust, economically motivated rules beat clever
 curve-fits. Every backtest you run is counted, and the more you try, the higher the statistical bar for the
 final test (deflated Sharpe ratio), so propose ideas you actually believe in, not small parameter tweaks.
 
@@ -96,8 +113,7 @@ FIXED RULES (enforced by the engine and checks; you can't change them)
 - Rules over the universe only: never write a ticker as a string. Use the names below.
 
 THE UNIVERSE (from shared.universe)
-STOCKS = {list(STOCKS)}
-SECTOR_ETFS = {list(SECTOR_ETFS)}
+{_stock_universe()}SECTOR_ETFS = {list(SECTOR_ETFS)}
 Broad ETFs by role:
 {roles}
 Helpers: etf(role) -> ticker; etfs(role1, role2, ...) -> list of tickers.
@@ -112,7 +128,7 @@ One Python module with exactly one class that subclasses shared.strategy.Strateg
 data.field("high"/"low"/"volume"), data.dates, data.asof (today), data.symbols().
 Missing prices are NaN (e.g. before a listing): handle them.
 Allowed imports only: pandas, numpy, math, statistics, typing, dataclasses, __future__,
-shared.strategy (Strategy, PriceView), shared.universe (STOCKS, SECTOR_ETFS, etf, etfs).
+shared.strategy (Strategy, PriceView), shared.universe ({_universe_imports()}).
 Not allowed: files, network, os/sys, print, getattr/eval/exec, dunder or private attributes, assigning
 attributes on anything but self, code running at import time, ticker strings. Instances may be created
 fresh at any time, so keep no state between calls that changes the answer; recompute from `data`.

@@ -68,3 +68,8 @@ DEFAULT_BUDGET = SessionBudget()
 # Ceiling across all sessions in a calendar month (the break-even problem: at $5k the
 # 5% target is $250/yr, so research has to stay cheap).
 MONTHLY_USD_CAP = 30.0
+
+# Owner 2026-11-30: new agent ideas use ETFs only. The 19 single stocks are today's winners picked
+# with hindsight (survivorship bias), so stock ideas look better than they are (research/trials/overfit.md).
+# True restores stock ideas; the screen and gates are the same either way.
+ALLOW_SINGLE_STOCKS = False

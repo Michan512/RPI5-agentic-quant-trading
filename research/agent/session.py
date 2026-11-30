@@ -34,7 +34,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-from research.agent import knowledge, sandbox
+from research.agent import config, knowledge, sandbox
 from research.agent.checks import check_source
 from research.agent.config import DEFAULT_BUDGET, RESEARCHER, SessionBudget
 from research.agent.llm import BudgetExceeded, SpendLedger, make_client
@@ -70,16 +70,27 @@ def _holds_stocks(src: str) -> bool:
     return "STOCKS" in src
 
 
+NO_STOCKS = "single stocks are off limits (owner rule 2026-11-30): use ETFs only (SECTOR_ETFS, etf(role), etfs(...))"
+
+
+def _ran_stocks(result: dict) -> bool:
+    """Whether a sandbox research run held any single stock in either period (catches code that
+    reaches stocks without naming STOCKS, e.g. through data.symbols())."""
+    from research.strategies.matched_mix import stock_share
+    return any(stock_share(w or {}) > 0 for w in (result.get("avg_weights") or {}).values())
+
+
 class Session:
     def __init__(self, researcher, budget: SessionBudget = DEFAULT_BUDGET, submit=None,
                  run_job=sandbox.run_job, data_dir: Path | None = None, log_trial=log_trial_record,
-                 session_id: str | None = None, critics=None):
+                 session_id: str | None = None, critics=None, luck_report: bool = False):
         self.researcher, self.budget, self.submit = researcher, budget, submit
         self.critics = list(critics or [])      # desk meeting: colleagues who critique before testing
         self.run_job, self.log_trial = run_job, log_trial
         self.data_dir = data_dir
         self.session_id = session_id or datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:4]
         self.outcomes: list[IdeaOutcome] = []
+        self.luck_report = luck_report          # PBO section in the report (the CLI turns it on)
 
     # ------------------------------------------------------------------
     def run(self) -> list[IdeaOutcome]:
@@ -119,6 +130,8 @@ class Session:
                 result = self.run_job("research", src, self.data_dir)
                 if not result.get("ok"):
                     problems = [f"{result.get('stage')}: {result.get('error')}"]
+                elif not config.ALLOW_SINGLE_STOCKS and _ran_stocks(result):
+                    problems = [NO_STOCKS]      # results are not shown and not logged: not a trial
             if not problems:
                 break
             if attempt == self.budget.fix_attempts:
@@ -188,6 +201,8 @@ class Session:
         problems = list(c.problems)
         if c.strategy_name in taken:
             problems.append(f"strategy name {c.strategy_name!r} is already used; pick a new one")
+        if not config.ALLOW_SINGLE_STOCKS and _holds_stocks(src):
+            problems.append(NO_STOCKS)
         return problems
 
     def _lesson(self, brief, o: IdeaOutcome, results, bench, mix=None) -> str:
@@ -229,10 +244,33 @@ class Session:
                 lines.append(f"  - {'revised' if dm.get('revised') else 'kept'}: {dm.get('response', '')[:400]}")
             if o.lesson:
                 lines.append(f"  - lesson: {o.lesson[:400]}")
+        if self.luck_report:
+            lines += ["", "## Luck check (PBO, report only)", "", self._luck_line()]
         (SESSIONS_DIR / f"{self.session_id}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
         with (SESSIONS_DIR / "sessions.jsonl").open("a") as fh:
             fh.write(json.dumps({"session": self.session_id, "spent_usd": round(spent, 4),
                                  "outcomes": [o.__dict__ for o in self.outcomes]}, default=str) + "\n")
+
+
+    @staticmethod
+    def _luck_line() -> str:
+        """Owner 2026-11-30: the PBO report is shown in each session summary, never used as a gate.
+        Rebuilds only new trials (in the sandbox); never breaks a session."""
+        try:
+            from research import run_overfit as RO
+            got, spy, problems = RO.collect(skip_slow=True)
+            res = RO.analyse(got, spy)
+            RO.write_reports(res, problems)
+            e = res["etf_only"]
+            if "skipped" in e:
+                return f"ETF-only luck check skipped: {e['skipped']}. Full table: research/trials/overfit.md"
+            verdict = ("rankings mostly hold up" if e["pbo"] < 0.2 else
+                       "past winners are close to a coin flip" if e["pbo"] < 0.6 else "past winners tend to fade")
+            return (f"ETF-only trials ({e['n_strategies']}): PBO {e['pbo']:.0%} ({verdict}); the best past ETF idea "
+                    f"beat SPY on unseen data in {e['prob_pick_beats_bench_return']:.0%} of splits "
+                    f"(median {e['median_excess_return_oos_pick']:+.1%}/yr). Full table: research/trials/overfit.md")
+        except Exception as exc:
+            return f"Luck score unavailable: {type(exc).__name__}: {str(exc)[:200]}"
 
 
 def main(argv=None) -> None:
@@ -254,7 +292,7 @@ def main(argv=None) -> None:
     if not args.no_submit:
         from research.agent.pipeline import submit as submit_fn
         submit = submit_fn
-    s = Session(researcher, budget, submit=submit, session_id=sid, critics=critics)
+    s = Session(researcher, budget, submit=submit, session_id=sid, critics=critics, luck_report=True)
     outs = s.run()
     summary = (f"Stage B session {sid}: {len([o for o in outs if o.trial_id])} trials, "
                f"{len([o for o in outs if o.status == 'submitted'])} submitted to the gates, "

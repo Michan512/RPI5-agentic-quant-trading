@@ -208,6 +208,78 @@ class SessionLoop(unittest.TestCase):
         self.assertEqual(c.strip(), "x = 1")
 
 
+class EtfOnly(unittest.TestCase):
+    """Owner 2026-11-30: new agent ideas use ETFs only (config.ALLOW_SINGLE_STOCKS = False)."""
+    RES = {"research": metrics(0.12, -0.3), "validation": metrics(0.15, -0.2)}
+
+    def run_session(self, replies, run_job):
+        logged = []
+        client = ScriptedClient(RESEARCHER, free_ledger(), replies)
+        s = Session(client, SessionBudget(iterations=1, fix_attempts=1), data_dir=Path("."),
+                    run_job=run_job, log_trial=lambda **kw: logged.append(kw) or 7)
+        with mock.patch.object(Session, "_report"):
+            (o,) = s.run()
+        return o, logged, client
+
+    def test_brief_follows_the_switch(self):
+        from research.agent import config, knowledge
+        self.assertFalse(config.ALLOW_SINGLE_STOCKS)
+        self.assertNotIn("STOCKS = [", knowledge.system_brief())
+        self.assertIn("ETFs only", knowledge.system_brief())
+        with mock.patch.object(config, "ALLOW_SINGLE_STOCKS", True):
+            self.assertIn("STOCKS = [", knowledge.system_brief())
+
+    def test_naming_stocks_is_sent_back(self):
+        from research.agent.session import NO_STOCKS
+        stocky = GOOD.replace("from shared.universe import", "from shared.universe import STOCKS,")
+        o, logged, client = self.run_session([proposal(stocky), proposal(GOOD), "lesson"],
+                                             fake_run_job({"vol_target_test": self.RES}))
+        self.assertIn(NO_STOCKS, client.calls[1][1])               # the fix request names the rule
+        self.assertEqual((o.attempts, len(logged)), (2, 1))        # repaired, then logged once
+
+    def test_holding_stocks_without_naming_them_is_sent_back_unlogged(self):
+        from research.agent.session import NO_STOCKS
+        base = fake_run_job({"vol_target_test": self.RES})
+        runs = []
+
+        def run_job(mode, src, data_dir, extra=None, **kw):
+            r = base(mode, src, data_dir, extra)
+            r["avg_weights"] = {"research": {"AAPL": 0.2, "SPY": 0.5} if not runs else {"SPY": 0.7}}
+            runs.append(1)
+            return r
+
+        o, logged, client = self.run_session([proposal(GOOD), proposal(GOOD), "lesson"], run_job)
+        self.assertEqual(len(runs), 2)
+        fix = client.calls[1][1].split("YOUR PREVIOUS ANSWER")[1]
+        self.assertIn(NO_STOCKS, fix)
+        self.assertNotIn("CAGR", fix)                              # no results shown from the stock run
+        self.assertEqual(len(logged), 1)                           # only the ETF-only run is a trial
+
+    def test_stocks_allowed_when_switched_on(self):
+        from research.agent import config
+        stocky = GOOD.replace("from shared.universe import", "from shared.universe import STOCKS,")
+        with mock.patch.object(config, "ALLOW_SINGLE_STOCKS", True):
+            o, logged, _ = self.run_session([proposal(stocky), "lesson"], fake_run_job({"vol_target_test": self.RES}))
+        self.assertEqual((o.attempts, len(logged)), (1, 1))
+
+
+class LuckLine(unittest.TestCase):
+    def test_summary_line_and_failure(self):
+        from research import run_overfit as RO
+        etf = {"n_strategies": 14, "pbo": 0.45, "prob_pick_beats_bench_return": 0.1,
+               "median_excess_return_oos_pick": -0.048}
+        with mock.patch.object(RO, "collect", return_value=({}, None, [])), \
+             mock.patch.object(RO, "analyse", return_value={"etf_only": etf}), \
+             mock.patch.object(RO, "write_reports") as wr:
+            line = Session._luck_line()
+        wr.assert_called_once()
+        self.assertIn("PBO 45%", line)
+        self.assertIn("coin flip", line)
+        self.assertIn("-4.8%/yr", line)
+        with mock.patch.object(RO, "collect", side_effect=RuntimeError("docker down")):
+            self.assertIn("unavailable: RuntimeError: docker down", Session._luck_line())
+
+
 class TempState(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
