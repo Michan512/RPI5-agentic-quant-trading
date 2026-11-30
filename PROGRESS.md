@@ -12,11 +12,11 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 - Biggest risk is overfitting, so: a locked holdout, every trial counted, deflated Sharpe, then a 6-month paper period before the first go-live.
 - Stages: **E** (published benchmarks, platform, paper trading on the Pi) → **D** (own research + gate 1) → **B** (autonomous agent). If nothing beats buy-and-hold out-of-sample after D, decide whether B is worth its cost before building it.
 
-## Where we are (2026-11-29)
+## Where we are (2026-11-30)
 
 | Stage | Exit checkpoint | Status |
 |---|---|---|
-| E | 4 weeks of unattended paper trading on the Pi; ledger = broker; Pi weights = backtest weights | **Pi ready at `live-v3`:** `.env` filled, 53/53 Pi tests, `check_broker` = Alpaca PAPER $5,000 / 0 positions, Alpaca dry run would buy $3,000 SPY. **Waiting for:** the owner's `bash deploy/install_pi.sh --enable` (sudo). The first real run is then Tue 8:45 am AEDT. |
+| E | 4 weeks of unattended paper trading on the Pi; ledger = broker; Pi weights = backtest weights | **Pi on `live-v5`, timers on:** 59/59 Pi tests, email alerts delivered, Alpaca PAPER $5,000 / 0 positions. First real run Tue 1 Dec 8:45 am AEDT; the 4-week clock starts then. Gmail app password and Alpaca paper keys rotated (2026-11-30). healthchecks.io heartbeat set up (2026-11-30). |
 | D | ≥10 logged trials + gate 1 rejects a planted peeker and a planted overfit | **Met.** |
 | B | Planted bad strategies rejected by reviewer agents over 3 rounds | **Met (2026-11-29, after recalibration).** Reviewers gpt-6.2-sol (effort high) + deepseek-flash; 3 clean rounds with every reply readable; both approve 60/40. Autonomous mode is on: monthly task "Quant research session" (1st of the month 09:00, 10 ideas, $5). |
 
@@ -34,7 +34,7 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 Kept from the proposal: the LLM writes and improves the trading *rules*, and the Pi executes them. No live LLM trade calls; that protects the $5k limit. Frequency is limited only by owner-set limits (gate 1 turnover <=300%/yr, 30%/rebalance on the Pi).
 
 **To do, in order (updated 2026-11-29):**
-00. **Owner:** on the Pi, `cd ~/trading && bash deploy/install_pi.sh --enable` (sudo) starts the 4-week clock. After Tue 8:45 am AEDT, check `journalctl -u trading-daily --since today`.
+00. **Owner:** after the first run, check `journalctl -u trading-daily --since today` and the healthchecks.io ping.
 01. ~~Re-run the session~~ **done** (trials 15–19). ~~Owner questions~~ **answered and built (2026-11-29):** 2 holdout attempts per idea family per quarter; a stock bar scaled by stock share (matched passive mix). **Open owner question:** a fixed mix (e.g. T16, 75% equal-weight stocks + 25% gold) *is* its own matched mix, so it can only tie. Should fixed allocations be exempt from the stock bar (they'd still need to beat SPY and 5%, with a shallower fall)? The risk is that the stock part is today's winners, so they'd pass on hindsight.
 00b. Pi live: timers on (checked 2026-11-29). First run Tue 1 Dec 8:45 am AEDT.
 02. Commit today's uncommitted changes (DeepSeek → deepseek-flash, 300 s reviewer timeout, scheduler quoting fix, docs).
@@ -47,9 +47,13 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 4. When back with the Pi: `deploy/README.md`, 4 weeks unattended. Shadow books start recording on the first run.
 5. Small: `requirements.txt` refresh (add `anthropic` for the research machine; drop torch); trend's 100% flips vs the 30% cap.
 
-Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot + healthchecks.io.
+Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-11-30 (session 7): credentials
+- Owner rotated the Gmail app password and the Alpaca paper keys (Pi `.env`); the old ones had been pasted into chat and are revoked.
+- Checked: healthchecks.io needs only `HEALTHCHECK_URL` in the Pi `.env`. `daily.py` loads `.env` through `pi_broker()` before alerts and the ping, and pings OK on completed/duplicate/skipped/halted runs (holidays included) and `/fail` on crashes or catch-up runs during market hours. Owner then set up healthchecks.io (Cron `45 16 * * 1-5`, America/New_York, 2 h grace; `HEALTHCHECK_URL` in the Pi `.env`). Laptop `.env`: nothing on the laptop reads it, so the owner is deleting it.
 
 ### 2026-11-30 (session 6): range-of-outcomes report
 - Owner asked for real performance. There is none yet: live = SPY buy-and-hold on $5k paper; Pi's first run is Tue 1 Dec; the fake account has run 2 days.
@@ -58,7 +62,7 @@ Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot + h
 - Built the PBO report: `research/engine/overfit.py` (CSCV, Bailey et al. 2015) + `python -m research.run_overfit` (tests: `tests/test_overfit.py`). It rebuilds all 22 trials' daily returns on research+validation (agent code in the sandbox only; every source hash matched the log). The XGB trial takes ~10+ min the first time and is cached after that; use `--skip-slow` to leave it out.
 - Result: PBO for all trials 14% (agent-only 1%). That looks good, but it's survivorship: the picks are the equal-weight-stock trials 16/14, whose hindsight universe wins in every period. **ETF-only trials: PBO 45% (close to random), and the pick beat SPY in only 10% of splits (median −4.8%/yr).** So the ETF search shows no transferable edge over SPY yet.
 - **Owner decisions (2026-11-30):** (1) PBO stays a report only, shown in each session summary (`Session._luck_line`, CLI sessions only; failures print "unavailable" and never stop a session). (2) The agent is ETF-only: `ALLOW_SINGLE_STOCKS = False` in `research/agent/config.py`. The brief drops STOCKS; `_check` rejects code naming STOCKS; a sandbox run that holds any stock goes back to the fix loop without results and isn't logged. Screen, gates and the Pi are unchanged. Tests: 166/166.
-- Alerts by email (owner 2026-11-30: Telegram codes never arrived). `live/notify.py` sends through every configured channel: email via built-in smtplib (`SMTP_USER`, `SMTP_PASSWORD` = Gmail app password, `ALERT_EMAIL_TO`), Telegram still optional. Test with `python -m live.notify --test`. `deploy/README.md` updated. **Done 2026-11-30:** tagged `live-v5`; Pi updated (59/59 tests), `live.notify --test` delivered by email; timers unchanged (first daily run Tue 1 Dec 08:45 AEDT). Owner was advised to rotate the Gmail app password and Alpaca paper keys (pasted into chat).
+- Alerts by email (owner 2026-11-30: Telegram codes never arrived). `live/notify.py` sends through every configured channel: email via built-in smtplib (`SMTP_USER`, `SMTP_PASSWORD` = Gmail app password, `ALERT_EMAIL_TO`), Telegram still optional. Test with `python -m live.notify --test`. `deploy/README.md` updated. **Done 2026-11-30:** tagged `live-v5`; Pi updated (59/59 tests), `live.notify --test` delivered by email; timers unchanged (first daily run Tue 1 Dec 08:45 AEDT). The Gmail app password and Alpaca paper keys were rotated the same day.
 - Live check: the next fortnightly session (Sat 09:00) should propose ETF-only ideas, and its summary should end with the luck line.
 
 ### 2026-11-29 (session 5, cont.): desk meeting + fortnightly research
@@ -81,7 +85,7 @@ Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot + h
 - 144 tests pass.
 
 ### 2026-11-29 (session 5, cont.): gap review against the proposal, and fixes
-- **Owner to do:** (1) healthchecks.io + Telegram (`deploy/README.md` §0.3–0.4, 3 lines in the Pi `.env`); without them stage E isn't really "unattended". (2) Pi hardening: commit, then (after a `live-v*` tag or `git pull`) `cd ~/trading && sudo bash deploy/harden_pi.sh`. Its SSH step stops by design until a dedicated key is in `~/.ssh/authorized_keys`, which is **empty**: logins over Tailscale use Tailscale SSH, so LAN SSH still relies on passwords; the steps are in the script header. (3) Admin: disable the old "Trading - Buy/Sell" tasks; delete the old laptop `.env` and revoke its keys.
+- **Owner to do:** (1) healthchecks.io + Telegram (`deploy/README.md` §0.3–0.4, 3 lines in the Pi `.env`); without them stage E isn't really "unattended". (2) Pi hardening: commit, then (after a `live-v*` tag or `git pull`) `cd ~/trading && sudo bash deploy/harden_pi.sh`. Its SSH step stops by design until a dedicated key is in `~/.ssh/authorized_keys`, which is **empty**: logins over Tailscale use Tailscale SSH, so LAN SSH still relies on passwords; the steps are in the script header. (3) Admin: disable the old "Trading - Buy/Sell" tasks; ~~delete the old laptop `.env`~~ (keys revoked; owner deleting it 2026-11-30).
 - **Monthly task:** now fetches prices first, runs when available after a missed start, runs on battery, 14 h limit (`schedule_research.ps1`, re-registered). Prices refreshed to 2026-11-27.
 - **Agent brief** names idea families whose holdout attempts are used up this quarter (momentum until 2027-01-01). Only the budget is revealed, never results (`knowledge.capped_families`).
 - **Bank-rate stop** (proposal stop rule): a real-money account below 5%/yr after 182 days live → pause + critical alert (`live/risk/layer.below_bank_rate`; brokers declare `is_paper`, so paper never triggers it).
