@@ -51,6 +51,14 @@ Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot + h
 
 ## History
 
+### 2026-11-30 (session 6): range-of-outcomes report
+- Owner asked for real performance. There is none yet: live = SPY buy-and-hold on $5k paper; Pi's first run is Tue 1 Dec; the fake account has run 2 days.
+- Built `research/engine/robustness.py` + `python -m research.run_robustness` (tests: `tests/test_robustness.py`). One 2007–2023 backtest per strategy (holdout untouched); every rolling 12-month window, a paired 21-day block bootstrap (5,000 years), calendar years. Not logged as trials (no new idea, no rule change). Output: `research/trials/robustness.md`.
+- Headline: SPY median year +13.7% (+$685 on $5k), lost money in 21% of windows, worst −47%. Of the ETF strategies, sector_low_vol has the narrowest range (bootstrap 90% band −8.8% to +26.1%) but beats SPY in only 41% of windows. The stock strategies look best, but that's survivorship bias.
+- Built the PBO report: `research/engine/overfit.py` (CSCV, Bailey et al. 2015) + `python -m research.run_overfit` (tests: `tests/test_overfit.py`). It rebuilds all 22 trials' daily returns on research+validation (agent code in the sandbox only; every source hash matched the log). The XGB trial takes ~10+ min the first time and is cached after that; use `--skip-slow` to leave it out.
+- Result: PBO for all trials 14% (agent-only 1%). That looks good, but it's survivorship: the picks are the equal-weight-stock trials 16/14, whose hindsight universe wins in every period. **ETF-only trials: PBO 45% (close to random), and the pick beat SPY in only 10% of splits (median −4.8%/yr).** So the ETF search shows no transferable edge over SPY yet.
+- Open owner question: make PBO (ETF-only, or with stock trials matched to their passive mix) a gate check? It's a report only for now.
+
 ### 2026-11-29 (session 5, cont.): desk meeting + fortnightly research
 - Owner asked why the result is "just SPY" when the idea is 3 LLMs acting like quants. Answer: SPY is the default until something beats it; the build had one thinker and two end-of-line vetoes, run monthly. Owner chose (with measured cost estimates) **fortnightly sessions + a 1-round desk meeting**. Unchanged: the drawdown rule, and no live LLM trading.
 - **Desk meeting** (`session._desk_meeting`, `reviewers.CRITIC_SYSTEM`/`critique`): before any backtest, GPT and DeepSeek critique the hypothesis and code (no results shown). Claude revises or keeps it with a reason; only the tested version is a trial. The transcript goes in the trial's `extra.desk_meeting` and the session report. One spend ledger covers researcher + critics. Gate 2 stays blind (stateless API calls).

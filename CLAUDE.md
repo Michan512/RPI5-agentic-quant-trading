@@ -60,6 +60,8 @@ python -m research.run_benchmarks        # Step 6 report -> research/trials/benc
 python -m research.run_xgb_candidate     # Step 7: evaluate, append a trial, save a candidate model version
 python -m research.run_etf_round1        # ETF round 1: T1–T4 vs SPY and 60/40, logs trials (skips duplicates)
 python -m research.run_etf_round2        # ETF round 2: trials 6–10, same rule + turnover limit
+python -m research.run_robustness         # range of 1-year outcomes (rolling windows, block bootstrap, calendar years) -> research/trials/robustness.md; not trials
+python -m research.run_overfit            # PBO (CSCV) over every logged trial; agent trials rebuilt in the sandbox, cached in research/trials/runs/ -> research/trials/overfit.md; report only, not a gate
 python -m research.gates.gate1 <name>    # explains; add --confirm to spend that version's ONE holdout attempt (ask the owner first)
 python -m live.engine.daily --broker fake --dry-run   # laptop: plan today's orders, change nothing
 python -m live.engine.daily --broker fake             # laptop: simulated account in live/state/
