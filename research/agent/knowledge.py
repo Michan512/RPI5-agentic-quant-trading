@@ -75,6 +75,34 @@ def _stock_goal() -> str:
             "list is survivor-biased, so picking and timing must add something).")
 
 
+FOCUS_TEXT = {
+    "spy_timing": """
+CURRENT FOCUS (owner, 2026-12-02): SPY TIMING
+The core holding is etf("broad_index"). Propose a rule that decides when to hold it, when to step out,
+and when to buy back in, using signals from its price, trend, volatility, drawdown or other ETFs' behaviour.
+While out of it, the rule may hold other universe ETFs it finds attractive (bonds, gold, sectors, ...),
+or cash if none qualify. Decide at a slow pace: use rebalance "weekly" or "monthly", not "daily". Buying and
+selling within days adds cost and noise, not edge (owner). Your research sessions improve the rule; the
+code alone makes each keep-or-sell call from the data it sees. Use what you know from news, reports and
+papers to form the hypothesis, but the rule must work from prices alone, with no dates or events hard-coded.
+Design for the practical limits below: turnover cap, at most 30% change per day
+live (a full exit takes about 4 days), and costs on every trade. Past timing rules here (trend_sma200,
+vol_target_15) cut the worst falls but lagged buy-and-hold in validation: the bar is to beat plain
+buy-and-hold after costs, not just to fall less. These ideas will likely count as one idea family
+(at most 2 holdout attempts a quarter), so propose only timing rules you actually believe in.
+""",
+}
+
+
+def _focus() -> str:
+    focus = config.RESEARCH_FOCUS
+    if not focus:
+        return ""
+    if focus not in FOCUS_TEXT:
+        raise ValueError(f"unknown RESEARCH_FOCUS {focus!r}; known: {sorted(FOCUS_TEXT)}")
+    return FOCUS_TEXT[focus]
+
+
 def _stock_universe() -> str:
     return f"STOCKS = {list(STOCKS)}\n" if config.ALLOW_SINGLE_STOCKS else ""
 
@@ -95,7 +123,7 @@ Find a rule that, after all costs, beats buy-and-hold of the broad US index ETF 
 with a worst fall no deeper than buy-and-hold's. {_stock_goal()} Simple, robust, economically motivated rules beat clever
 curve-fits. Every backtest you run is counted, and the more you try, the higher the statistical bar for the
 final test (deflated Sharpe ratio), so propose ideas you actually believe in, not small parameter tweaks.
-
+{_focus()}
 DATA YOU SEE
 Daily prices (open/high/low/close/volume, split- and dividend-adjusted) from 2006.
 Research period {rs.date()} to {re_.date()}, validation period {vs.date()} to {ve.date()}.

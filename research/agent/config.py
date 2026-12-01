@@ -57,7 +57,7 @@ MIN_REVIEWERS = 2
 
 @dataclass(frozen=True)
 class SessionBudget:
-    usd: float = 5.0               # hard cap on model spend for one session
+    usd: float = 6.0               # hard cap on model spend for one session (owner: $6 from 2026-12-02)
     hours: float = 12.0            # proposal: "each with a time cap (for example 12 hours)"
     iterations: int = 20           # ideas per session
     fix_attempts: int = 2          # repairs per idea when code fails checks or crashes (not trials)
@@ -73,3 +73,22 @@ MONTHLY_USD_CAP = 30.0
 # with hindsight (survivorship bias), so stock ideas look better than they are (research/trials/overfit.md).
 # True restores stock ideas; the screen and gates are the same either way.
 ALLOW_SINGLE_STOCKS = False
+
+# Owner 2026-12-02: research SPY timing (hold SPY, step out at the right time, buy back in; while out,
+# other ETFs the rule likes, else cash). None = no focus (any ETF idea). The screen and gates are
+# the same either way.
+RESEARCH_FOCUS: str | None = "spy_timing"
+
+# Owner 2026-12-02: market scan. Once per session, before the ideas, the researcher reads current
+# news, bank outlooks, fund letters, 13F summaries and research with Anthropic's web search/fetch
+# tools, and writes notes that go into each idea's prompt as hypothesis input. The code still
+# decides from prices alone; reviewers never see the notes. The scan runs from the CLI session only.
+MARKET_SCAN = True
+SCAN_WEB = {
+    "max_searches": 8,             # $10 per 1,000 searches, on top of tokens
+    "max_fetches": 4,
+    "max_content_tokens": 20000,   # per fetched page
+    "worst_input_tokens": 300000,  # pessimistic page/result tokens, reserved against the caps
+}
+SCAN_MAX_OUTPUT_TOKENS = 16000     # thinking + notes
+SCAN_MAX_NOTES_CHARS = 6000        # notes are cut to this before going into any prompt

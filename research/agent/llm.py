@@ -23,6 +23,8 @@ from research.agent.config import MONTHLY_USD_CAP, ModelSpec
 
 STATE_DIR = Path(__file__).resolve().parent / "state"
 SPEND_LOG = STATE_DIR / "spend.jsonl"
+WEB_SEARCH_USD = 0.01          # Anthropic web search: $10 per 1,000 searches (fetch costs tokens only)
+MAX_CONTINUATIONS = 3          # pause_turn resumes per web call
 
 
 class BudgetExceeded(RuntimeError):
@@ -40,6 +42,8 @@ class Reply:
     input_tokens: int = 0
     output_tokens: int = 0
     stop_reason: str = ""
+    web_searches: int = 0
+    sources: list = None       # URLs the web tools returned (audit trail)
 
 
 class SpendLedger:
@@ -81,17 +85,22 @@ class _Base:
     def __init__(self, spec: ModelSpec, ledger: SpendLedger):
         self.spec, self.ledger = spec, ledger
 
-    def worst_case(self, system: str, user: str, max_tokens: int) -> float:
+    def worst_case(self, system: str, user: str, max_tokens: int, web: dict | None = None) -> float:
         s = self.spec
-        return (_est_tokens(system + user) * s.usd_per_mtok_in + max_tokens * s.usd_per_mtok_out) / 1e6
+        usd = (_est_tokens(system + user) * s.usd_per_mtok_in + max_tokens * s.usd_per_mtok_out) / 1e6
+        if web:
+            usd += web["max_searches"] * WEB_SEARCH_USD + web["worst_input_tokens"] * s.usd_per_mtok_in / 1e6
+        return usd
 
-    def ask(self, system: str, user: str, *, max_tokens: int, purpose: str, effort: str = "high") -> Reply:
-        self.ledger.reserve(self.worst_case(system, user, max_tokens))
-        reply = self._call(system, user, max_tokens, effort)
+    def ask(self, system: str, user: str, *, max_tokens: int, purpose: str, effort: str = "high",
+            web: dict | None = None) -> Reply:
+        """web: None, or limits for the web search/fetch tools (config.SCAN_WEB); Anthropic only."""
+        self.ledger.reserve(self.worst_case(system, user, max_tokens, web))
+        reply = self._call(system, user, max_tokens, effort, web) if web else self._call(system, user, max_tokens, effort)
         self.ledger.record(self.spec, reply, purpose)
         return reply
 
-    def _call(self, system, user, max_tokens, effort) -> Reply:
+    def _call(self, system, user, max_tokens, effort, web=None) -> Reply:
         raise NotImplementedError
 
 
@@ -109,25 +118,63 @@ class AnthropicClient(_Base):
         self._anthropic = anthropic
         self._client = anthropic.Anthropic(api_key=os.environ[spec.key_env], max_retries=3)
 
-    def _call(self, system, user, max_tokens, effort) -> Reply:
+    def _call(self, system, user, max_tokens, effort, web=None) -> Reply:
         # Stable system prompt is cached; refusals fall back server-side to another model.
-        resp = self._client.beta.messages.create(
-            model=self.spec.model, max_tokens=max_tokens,
-            system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-            messages=[{"role": "user", "content": user}],
-            output_config={"effort": effort},
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-        )
-        text = "".join(b.text for b in resp.content if b.type == "text")
-        u = resp.usage
-        cache_read = getattr(u, "cache_read_input_tokens", 0) or 0
-        cache_write = getattr(u, "cache_creation_input_tokens", 0) or 0
-        s = self.spec
-        usd = (u.input_tokens * s.usd_per_mtok_in + cache_write * s.usd_per_mtok_in * 1.25
-               + cache_read * s.usd_per_mtok_in * 0.1 + u.output_tokens * s.usd_per_mtok_out) / 1e6
+        kwargs = {}
+        if web:
+            kwargs["tools"] = [
+                {"type": "web_search_20260209", "name": "web_search", "max_uses": web["max_searches"]},
+                {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": web["max_fetches"],
+                 "max_content_tokens": web["max_content_tokens"]},
+            ]
+        content: list = []                 # the assistant turn, accumulated across pause_turn resumes
+        totals = {"usd": 0.0, "in": 0, "out": 0, "searches": 0}
+        resp = None
+        for _ in range(1 + (MAX_CONTINUATIONS if web else 0)):
+            messages = [{"role": "user", "content": user}]
+            if content:
+                messages.append({"role": "assistant", "content": content})
+            resp = self._client.beta.messages.create(
+                model=self.spec.model, max_tokens=max_tokens,
+                system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+                messages=messages, output_config={"effort": effort},
+                betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs,
+            )
+            content = content + list(resp.content)
+            self._add_usage(resp.usage, totals)
+            if resp.stop_reason != "pause_turn":
+                break
+        text = "".join(b.text for b in content if b.type == "text")
         if resp.stop_reason == "refusal":
             text = ""
-        return Reply(text, usd, u.input_tokens + cache_read + cache_write, u.output_tokens, resp.stop_reason)
+        return Reply(text, totals["usd"], totals["in"], totals["out"], resp.stop_reason,
+                     web_searches=totals["searches"], sources=_sources(content) if web else None)
+
+    def _add_usage(self, u, totals: dict) -> None:
+        cache_read = getattr(u, "cache_read_input_tokens", 0) or 0
+        cache_write = getattr(u, "cache_creation_input_tokens", 0) or 0
+        stu = getattr(u, "server_tool_use", None)
+        searches = (getattr(stu, "web_search_requests", 0) or 0) if stu else 0
+        s = self.spec
+        totals["usd"] += (u.input_tokens * s.usd_per_mtok_in + cache_write * s.usd_per_mtok_in * 1.25
+                          + cache_read * s.usd_per_mtok_in * 0.1 + u.output_tokens * s.usd_per_mtok_out) / 1e6
+        totals["usd"] += searches * WEB_SEARCH_USD
+        totals["in"] += u.input_tokens + cache_read + cache_write
+        totals["out"] += u.output_tokens
+        totals["searches"] += searches
+
+
+def _sources(content) -> list:
+    """URLs returned by web_search / web_fetch result blocks, in order, without repeats."""
+    urls = []
+    for b in content:
+        t = getattr(b, "type", "")
+        c = getattr(b, "content", None)
+        if t == "web_search_tool_result" and isinstance(c, list):
+            urls += [getattr(r, "url", "") for r in c]
+        elif t == "web_fetch_tool_result" and c is not None and not isinstance(c, list):
+            urls.append(getattr(c, "url", ""))
+    return list(dict.fromkeys(u for u in urls if u))
 
 
 class OpenAICompatibleClient(_Base):
@@ -138,7 +185,9 @@ class OpenAICompatibleClient(_Base):
         if not os.environ.get(spec.key_env):
             raise ModelUnavailable(f"{spec.key_env} is not set")
 
-    def _call(self, system, user, max_tokens, effort) -> Reply:
+    def _call(self, system, user, max_tokens, effort, web=None) -> Reply:
+        if web:
+            raise ModelUnavailable("web tools are only wired for the Anthropic researcher")
         import requests
 
         body = {"model": self.spec.model, self.spec.token_param: max_tokens,
@@ -163,12 +212,16 @@ class ScriptedClient(_Base):
 
     def __init__(self, spec: ModelSpec, ledger: SpendLedger, replies):
         super().__init__(spec, ledger)
-        self.replies, self.calls = replies, []
+        self.replies, self.calls, self.web_calls = replies, [], []
 
-    def _call(self, system, user, max_tokens, effort) -> Reply:
+    def _call(self, system, user, max_tokens, effort, web=None) -> Reply:
         self.calls.append((system, user))
+        if web:
+            self.web_calls.append(len(self.calls) - 1)
         text = self.replies(system, user) if callable(self.replies) else self.replies.pop(0)
-        return Reply(text, 0.0)
+        if isinstance(text, Exception):
+            raise text
+        return Reply(text, 0.0, sources=["https://example.com/report"] if web else None)
 
 
 def make_client(spec: ModelSpec, ledger: SpendLedger):

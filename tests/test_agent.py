@@ -263,6 +263,113 @@ class EtfOnly(unittest.TestCase):
         self.assertEqual((o.attempts, len(logged)), (1, 1))
 
 
+class ResearchFocus(unittest.TestCase):
+    """Owner 2026-12-02: sessions research SPY timing (config.RESEARCH_FOCUS)."""
+
+    def test_spy_timing_focus_in_brief(self):
+        from research.agent import config, knowledge
+        with mock.patch.object(config, "RESEARCH_FOCUS", "spy_timing"):
+            brief = knowledge.system_brief()
+        self.assertIn("CURRENT FOCUS", brief)
+        self.assertIn('etf("broad_index")', brief)
+        self.assertIn('not "daily"', brief)                       # owner: slow keep-or-sell decisions
+        self.assertNotIn("STOCKS = [", brief)                     # still ETF-only
+
+    def test_no_focus_leaves_brief_unchanged(self):
+        from research.agent import config, knowledge
+        with mock.patch.object(config, "RESEARCH_FOCUS", None):
+            self.assertNotIn("CURRENT FOCUS", knowledge.system_brief())
+
+    def test_unknown_focus_is_an_error(self):
+        from research.agent import config, knowledge
+        with mock.patch.object(config, "RESEARCH_FOCUS", "nope"), self.assertRaises(ValueError):
+            knowledge.system_brief()
+
+
+class MarketScan(unittest.TestCase):
+    """Owner 2026-12-02: one web scan per session; its notes feed the idea prompts, never the reviewers."""
+    RES = {"research": metrics(0.12, -0.3), "validation": metrics(0.15, -0.2)}
+    NOTES = "<notes>Banks expect slower growth; Fed on hold. Hypothesis: trend + volatility exit.</notes>"
+
+    def run_session(self, replies, critics=None, scan=True):
+        tmp = Path(tempfile.mkdtemp())
+        logged = []
+        client = ScriptedClient(RESEARCHER, free_ledger(), replies)
+        s = Session(client, SessionBudget(iterations=1, fix_attempts=1), data_dir=Path("."),
+                    run_job=fake_run_job({"vol_target_test": self.RES}),
+                    log_trial=lambda **kw: logged.append(kw) or 7, critics=critics,
+                    market_scan=scan, notes_dir=tmp)
+        with mock.patch.object(Session, "_report"):
+            (o,) = s.run()
+        return s, o, logged, client
+
+    def test_notes_go_into_the_idea_prompt_not_the_brief(self):
+        s, o, logged, client = self.run_session([self.NOTES, proposal(GOOD), "lesson"])
+        self.assertEqual(client.web_calls, [0])                       # only the scan uses the web
+        brief, propose = client.calls[1]
+        self.assertIn("MARKET NOTES", propose)
+        self.assertIn("Fed on hold", propose)
+        self.assertNotIn("Fed on hold", brief)                        # cached brief unchanged
+        self.assertTrue(s.notes_path.exists())
+        self.assertIn("https://example.com/report", s.notes_path.read_text(encoding="utf-8"))
+        self.assertEqual(logged[0]["extra"]["market_notes"], s.notes_path.name)
+
+    def test_reviewers_never_see_the_notes(self):
+        seen = []
+        critic = ScriptedClient(REVIEWER, free_ledger(), lambda sy, u: seen.append(sy + u) or "Looks fine.")
+        critic_b = ScriptedClient(REVIEWER_B, free_ledger(), lambda sy, u: seen.append(sy + u) or "Looks fine.")
+        revise = proposal(GOOD) + "<response>kept</response>"
+        self.run_session([self.NOTES, proposal(GOOD), revise, "lesson"], critics=[critic, critic_b])
+        self.assertTrue(seen)
+        self.assertFalse(any("Fed on hold" in t or "MARKET NOTES" in t for t in seen))
+
+    def test_failed_scan_does_not_stop_the_session(self):
+        s, o, logged, client = self.run_session([RuntimeError("search down"), proposal(GOOD), "lesson"])
+        self.assertIn("skipped", s.scan_status)
+        self.assertEqual(len(logged), 1)
+        self.assertNotIn("MARKET NOTES", client.calls[1][1])
+        self.assertNotIn("market_notes", logged[0]["extra"])
+
+    def test_scan_over_budget_is_skipped_and_ideas_go_ahead(self):
+        from research.agent import config
+        client = ScriptedClient(RESEARCHER, free_ledger(cap=0.6), [proposal(GOOD), "lesson"])
+        self.assertGreater(client.worst_case("b", "u", config.SCAN_MAX_OUTPUT_TOKENS, config.SCAN_WEB), 0.6)
+        logged = []
+        s = Session(client, SessionBudget(iterations=1, fix_attempts=1), data_dir=Path("."),
+                    run_job=fake_run_job({"vol_target_test": self.RES}),
+                    log_trial=lambda **kw: logged.append(kw) or 7, market_scan=True, notes_dir=Path(tempfile.mkdtemp()))
+        with mock.patch.object(Session, "_report"):
+            s.run()
+        self.assertIn("BudgetExceeded", s.scan_status)
+        self.assertEqual((client.web_calls, len(logged)), ([], 1))
+
+    def test_no_scan_when_off(self):
+        s, o, logged, client = self.run_session([proposal(GOOD), "lesson"], scan=False)
+        self.assertEqual(client.web_calls, [])
+        self.assertEqual(len(logged), 1)
+
+    def test_spend_counts_search_fees(self):
+        from types import SimpleNamespace as NS
+        from research.agent.llm import AnthropicClient
+        c = AnthropicClient.__new__(AnthropicClient)
+        c.spec = RESEARCHER
+        totals = {"usd": 0.0, "in": 0, "out": 0, "searches": 0}
+        u = NS(input_tokens=1_000_000, output_tokens=0, cache_read_input_tokens=0,
+               cache_creation_input_tokens=0, server_tool_use=NS(web_search_requests=5))
+        c._add_usage(u, totals)
+        self.assertAlmostEqual(totals["usd"], RESEARCHER.usd_per_mtok_in + 0.05)
+        self.assertEqual(totals["searches"], 5)
+
+    def test_sources_from_result_blocks(self):
+        from types import SimpleNamespace as NS
+        from research.agent.llm import _sources
+        blocks = [NS(type="web_search_tool_result", content=[NS(url="https://a"), NS(url="https://b")]),
+                  NS(type="web_search_tool_result", content=NS(error_code="max_uses_exceeded")),
+                  NS(type="web_fetch_tool_result", content=NS(url="https://a")),
+                  NS(type="text", text="x")]
+        self.assertEqual(_sources(blocks), ["https://a", "https://b"])
+
+
 class LuckLine(unittest.TestCase):
     def test_summary_line_and_failure(self):
         from research import run_overfit as RO

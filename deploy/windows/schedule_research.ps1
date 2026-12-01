@@ -24,7 +24,7 @@ param(
     [int]$Weeks = 0,             # >0 = every N weeks instead (2 = fortnightly); overrides -Months
     [string]$DayOfWeek = "SAT",
     [int]$Ideas = 10,
-    [double]$BudgetUsd = 5,
+    [double]$BudgetUsd = 6,      # owner: $6 from 2026-12-02 (includes the web market scan)
     [int]$Day = 1,
     [string]$Time = "09:00",
     [string]$Python = "C:\Python313\python.exe"

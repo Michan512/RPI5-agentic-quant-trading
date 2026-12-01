@@ -51,6 +51,15 @@ Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (op
 
 ## History
 
+### 2026-12-02 (session 9): research focus = SPY timing
+- Owner: buy-and-hold never sells (only the $5,000 hard stop does). The owner wants SPY at the core, with a rule that sells at the right time and buys back. While out of SPY, it holds other ETFs the rule likes, else cash (still ETF-only). The agent finds the rule; the code decides.
+- Owner: same-day buy/sell makes little difference, so decisions are slow (weekly/monthly rebalance). Agents (quants + reviewers) research, read news and reports, and write code at their meetings; the code makes the keep-or-sell call.
+- Added `RESEARCH_FOCUS = "spy_timing"` (`research/agent/config.py`) and `knowledge.FOCUS_TEXT`/`_focus()` (a section after GOAL in the brief). Gates, screen, checks and risk limits are unchanged. 3 tests added; 177/177 pass.
+- Not possible yet: agents can't fetch live news (the sandbox has no network, and the data is prices only). A news/report feed would need a historical archive to backtest without hindsight, so it's an owner decision for later.
+- **Market scan built (owner OK, same day; option 1).** Once per session, the researcher reads the web (Anthropic `web_search_20260209` + `web_fetch_20260209`, max 8 searches / 4 fetches, `pause_turn` resumed up to 3 times) and writes notes with sources. The notes go into the idea prompts (user message, so the brief stays cached), labelled untrusted and hypothesis-only. They are saved to `research/agent/state/market_notes/<session>.md` with the returned URLs; trials record `extra.market_notes`. Reviewers and critics never see them. A failure or a hit cap skips the scan, and the ideas go ahead.
+- Spend: search fees ($0.01 each) are recorded, and the worst case (searches + 300k page tokens) is reserved against the caps. Session cap raised to **$6** (owner): `SessionBudget.usd` and `schedule_research.ps1`, and the task was re-registered (fortnightly Sat 09:00, 10 ideas, $6; next run Sat 5 Dec).
+- Tests: 8 market-scan tests added; 184/184 pass. **Not yet run against the real API.** Next: `python -m research.agent.session --scan-only --budget-usd 2` (about $0.50, owner OK) to check note quality before Saturday.
+
 ### 2026-12-02 (session 8): Pi dashboard
 - First live paper run (Tue 1 Dec 08:45 AEDT) filled $3,000 SPY (4.0776 sh; turnover-capped from $5,000).
 - Added read-only `live/status.py` (`python -m live.status [--fake] [--no-broker] [--pretty]`), `Ledger.read_only` + query helpers in `live/ledger/db.py`, and read-only `account_detail`/`position_details` in `live/broker/alpaca_adapter.py`.
