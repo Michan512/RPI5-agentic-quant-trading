@@ -67,6 +67,15 @@ class Ledger:
         self._migrate()
         self.db.commit()
 
+    @classmethod
+    def read_only(cls, path: Path | str) -> "Ledger":
+        """Open an existing ledger read-only (no schema creation, no writes)."""
+        self = cls.__new__(cls)
+        uri = f"file:{Path(path).resolve().as_posix()}?mode=ro"
+        self.db = sqlite3.connect(uri, uri=True, timeout=5)
+        self.db.row_factory = sqlite3.Row
+        return self
+
     def _migrate(self) -> None:
         """Add columns introduced after a database was created."""
         cols = {r[1] for r in self.db.execute("PRAGMA table_info(orders)")}
@@ -173,6 +182,23 @@ class Ledger:
     def events_between(self, start: str, end: str) -> list[dict]:
         return [dict(r) for r in self.db.execute(
             "SELECT * FROM events WHERE run_date BETWEEN ? AND ? ORDER BY ts_utc", (start, end))]
+
+    def recent_orders(self, limit: int = 20) -> list[dict]:
+        return [dict(r) for r in self.db.execute(
+            "SELECT * FROM orders ORDER BY run_date DESC, updated_utc DESC LIMIT ?", (limit,))]
+
+    def recent_events(self, limit: int = 15) -> list[dict]:
+        return [dict(r) for r in self.db.execute(
+            "SELECT * FROM events ORDER BY run_date DESC, ts_utc DESC, rowid DESC LIMIT ?", (limit,))]
+
+    def shadow_summary(self) -> list[dict]:
+        try:
+            return [dict(r) for r in self.db.execute(
+                "SELECT strategy, MIN(run_date) AS first, MAX(run_date) AS last, "
+                "COUNT(DISTINCT run_date) AS days FROM shadow_targets "
+                "GROUP BY strategy ORDER BY strategy")]
+        except sqlite3.OperationalError:
+            return []
 
     def latest_targets(self, strategy: str, before: str | None = None) -> dict[str, float] | None:
         q, args = "SELECT MAX(run_date) FROM targets WHERE strategy=?", [strategy]

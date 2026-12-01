@@ -12,11 +12,11 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 - Biggest risk is overfitting, so: a locked holdout, every trial counted, deflated Sharpe, then a 6-month paper period before the first go-live.
 - Stages: **E** (published benchmarks, platform, paper trading on the Pi) → **D** (own research + gate 1) → **B** (autonomous agent). If nothing beats buy-and-hold out-of-sample after D, decide whether B is worth its cost before building it.
 
-## Where we are (2026-11-30)
+## Where we are (2026-12-02)
 
 | Stage | Exit checkpoint | Status |
 |---|---|---|
-| E | 4 weeks of unattended paper trading on the Pi; ledger = broker; Pi weights = backtest weights | **Pi on `live-v5`, timers on:** 59/59 Pi tests, email alerts delivered, Alpaca PAPER $5,000 / 0 positions. First real run Tue 1 Dec 8:45 am AEDT; the 4-week clock starts then. Gmail app password and Alpaca paper keys rotated (2026-11-30). healthchecks.io heartbeat set up (2026-11-30). |
+| E | 4 weeks of unattended paper trading on the Pi; ledger = broker; Pi weights = backtest weights | **Pi on `live-v5`, timers on:** 59/59 Pi tests, email alerts delivered, Alpaca PAPER $5,000 / 0 positions. First real run Tue 1 Dec 8:45 am AEDT filled $3,000 SPY (4.0776 sh, turnover-capped). Gmail app password and Alpaca paper keys rotated (2026-11-30). healthchecks.io heartbeat set up (2026-11-30). |
 | D | ≥10 logged trials + gate 1 rejects a planted peeker and a planted overfit | **Met.** |
 | B | Planted bad strategies rejected by reviewer agents over 3 rounds | **Met (2026-11-29, after recalibration).** Reviewers gpt-6.2-sol (effort high) + deepseek-flash; 3 clean rounds with every reply readable; both approve 60/40. Autonomous mode is on: monthly task "Quant research session" (1st of the month 09:00, 10 ideas, $5). |
 
@@ -50,6 +50,12 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-02 (session 8): Pi dashboard
+- First live paper run (Tue 1 Dec 08:45 AEDT) filled $3,000 SPY (4.0776 sh; turnover-capped from $5,000).
+- Added read-only `live/status.py` (`python -m live.status [--fake] [--no-broker] [--pretty]`), `Ledger.read_only` + query helpers in `live/ledger/db.py`, and read-only `account_detail`/`position_details` in `live/broker/alpaca_adapter.py`.
+- Added `tests/test_live_status.py` (5 tests) and wired it into `deploy/update_pi.sh`; tests: 174/174.
+- Extended `~/pimon` on the Pi with a **Projects → Trading** page (Tailscale-only, cached 60 s via subprocess to `live.status`, keys never leave `~/trading`).
 
 ### 2026-11-30 (session 7): credentials
 - Owner rotated the Gmail app password and the Alpaca paper keys (Pi `.env`); the old ones had been pasted into chat and are revoked.

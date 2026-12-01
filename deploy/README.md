@@ -127,6 +127,7 @@ The first $5,000 is invested over two trading days, not one: the 30% turnover ca
 | Status | `.venv/bin/python -m live.kill --status` |
 | Today's log | `journalctl -u trading-daily --since today` |
 | Report now | `.venv/bin/python -m live.report` |
+| Status snapshot (JSON, used by the pimon Trading page) | `.venv/bin/python -m live.status --pretty` |
 | Back up the ledger (also your tax record) | `sqlite3 live/state/ledger.db ".backup '/media/usb/ledger-$(date +%F).db'"` |
 
 ## The 4-week exit checklist (proposal, end of Stage E)

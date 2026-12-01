@@ -9,7 +9,7 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PY="$REPO/.venv/bin/python"
-PI_TESTS="tests.test_strategy_interface tests.test_engine tests.test_live_failures tests.test_live_risk tests.test_live_ledger_calendar tests.test_live_parity tests.test_live_ops"
+PI_TESTS="tests.test_strategy_interface tests.test_engine tests.test_live_failures tests.test_live_risk tests.test_live_ledger_calendar tests.test_live_parity tests.test_live_ops tests.test_live_status"
 cd "$REPO"
 
 notify() { "$PY" -c "import sys; from live.check_broker import load_pi_env; load_pi_env(); from live.notify import Notifier; Notifier().send(sys.argv[1])" "$1" || true; }

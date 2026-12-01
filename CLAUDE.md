@@ -67,6 +67,7 @@ python -m live.engine.daily --broker fake --dry-run   # laptop: plan today's ord
 python -m live.engine.daily --broker fake             # laptop: simulated account in live/state/
 python -m live.kill [--clear|--resume|--status] [--fake]
 python -m live.report --fake                          # weekly report from the simulated account
+python -m live.status [--fake] [--pretty]             # read-only status snapshot (JSON) for the Pi dashboard
 python -m live.gate3 <strategy> [--replacing <live>] [--fake]   # gate 3 verdict from the recorded paper record
 python -m research.agent.sandbox build              # once: build the sandbox image in WSL Docker (needs network)
 python -m research.agent.sandbox check              # run a known strategy through the sandbox

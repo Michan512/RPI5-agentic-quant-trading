@@ -19,6 +19,10 @@ from live.broker.base import Account, BrokerTimeout, DuplicateOrder, OrderReject
 PAPER_URL = "https://paper-api.alpaca.markets"
 
 
+def _f(x) -> float | None:
+    return float(x) if x is not None else None
+
+
 def endpoint_url(client) -> str:
     """The client's base URL as text. alpaca-py stores it as a str-enum (BaseURL), whose
     str() on Python 3.11+ is the member NAME ('BaseURL.TRADING_PAPER'), not the URL, so
@@ -47,6 +51,34 @@ class AlpacaPaperBroker:
 
     def positions(self) -> dict[str, float]:
         return {p.symbol: float(p.qty) for p in self._call(self._client.get_all_positions)}
+
+    def account_detail(self) -> dict:
+        a = self._call(self._client.get_account)
+        st = getattr(a, "status", "")
+        return {
+            "equity": _f(getattr(a, "equity", None)),
+            "cash": _f(getattr(a, "cash", None)),
+            "last_equity": _f(getattr(a, "last_equity", None)),
+            "buying_power": _f(getattr(a, "buying_power", None)),
+            "status": str(getattr(st, "value", st)),
+        }
+
+    def position_details(self) -> list[dict]:
+        out = []
+        for p in self._call(self._client.get_all_positions):
+            out.append({
+                "symbol": p.symbol,
+                "qty": _f(getattr(p, "qty", None)),
+                "avg_entry_price": _f(getattr(p, "avg_entry_price", None)),
+                "current_price": _f(getattr(p, "current_price", None)),
+                "market_value": _f(getattr(p, "market_value", None)),
+                "cost_basis": _f(getattr(p, "cost_basis", None)),
+                "unrealized_pl": _f(getattr(p, "unrealized_pl", None)),
+                "unrealized_plpc": _f(getattr(p, "unrealized_plpc", None)),
+                "unrealized_intraday_pl": _f(getattr(p, "unrealized_intraday_pl", None)),
+                "change_today": _f(getattr(p, "change_today", None)),
+            })
+        return out
 
     def submit_order(self, symbol, side, client_order_id, notional=None, qty=None) -> dict:
         from alpaca.trading.enums import OrderSide, TimeInForce
