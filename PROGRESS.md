@@ -51,6 +51,9 @@ Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (op
 
 ## History
 
+### 2026-12-04 (session 10c): scheduled run keeps the laptop awake
+- Found: the laptop sleeps after 3 minutes idle (plugged in and on battery), and the task didn't wake it, so a session would have paused a few minutes in. Fix: `deploy/windows/research_run.py` runs the four steps (prices, drill, session, pending queue) while holding a Windows "system required" request (no admin; released at the end, even on failure); `research_session.cmd` now calls it. The task has **WakeToRun** on (set on the live task and in `schedule_research.ps1`). Closing the lid or shutting down still stops it; a missed run starts as soon as the laptop is next awake and logged in. Owner asked about running research on the trading Pi: no, because the Pi holds the broker keys and the agent reads the open web (prompt-injection risk). A second Pi with no broker keys is the upgrade path if research ever needs to be always on.
+
 ### 2026-12-04 (session 10b): signal data + deep-history check
 - Owner asked what a Wall Street quant has that this system lacks; agreed to close gaps 1 (too little history for timing: 2007-2023 has ~3 crashes) and 2 (prices only). Owner choices: Yahoo-only signals (no FRED path on the Pi), deep history **report only**, Shiller dividends with a cross-check.
 - **Signals:** `REFERENCE_ROLES` + `ref()` in `shared/universe.py`: ^VIX, ^VIX3M, ^TNX, ^IRX, ^MOVE, HYG (data-only; the Pi already downloads ALL_SYMBOLS and its freshness check ignores reference series). Agent code must use `ref()` (checks refuse the symbol strings, a tightening). Units checked (yields in percent). FRED's high-yield OAS is now only 3 years long (licensing), so credit stress = HYG vs IEF. Benchmarks unchanged (buy-hold, 60/40, trend identical; the stock benchmarks moved in the 8th decimal from today's re-adjusted stock prices).

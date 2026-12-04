@@ -52,6 +52,9 @@ if ($p.ExitCode -eq 0) {
     $s.DisallowStartIfOnBatteries = $false
     $s.StopIfGoingOnBatteries = $false
     $s.ExecutionTimeLimit = "PT14H"
+    # Wake a sleeping laptop at the start time (owner 2026-12-04); research_run.py then keeps it
+    # awake until the run ends. A laptop that is shut down can't be woken.
+    $s.WakeToRun = $true
     Set-ScheduledTask -TaskName "Quant research session" -Settings $s | Out-Null
     Write-Host "Scheduled: $every at $Time, $Ideas ideas, `$$BudgetUsd cap. Log: $log"
 }
