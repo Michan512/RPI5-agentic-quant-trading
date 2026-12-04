@@ -92,3 +92,8 @@ SCAN_WEB = {
 }
 SCAN_MAX_OUTPUT_TOKENS = 16000     # thinking + notes
 SCAN_MAX_NOTES_CHARS = 6000        # notes are cut to this before going into any prompt
+
+# Owner 2026-12-04: price dossier (visible-data price history of the live holdings + a research-period exit
+# study) goes into every idea prompt. A failed build never stops a session.
+PRICE_DOSSIER = True
+DOSSIER_MAX_CHARS = 9000

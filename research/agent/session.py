@@ -2,7 +2,8 @@
 Stage B research session: the LLM agent as a quant researcher (proposal, stage B).
 
 Loop per idea (RD-Agent's hypothesis -> experiment -> feedback shape):
-  1. propose   the researcher model reads the brief + every past trial and returns a
+  0. setup     optional web market scan + visible-data price dossier for live holdings
+  1. propose   the researcher model reads the brief + dossier/notes + every past trial and returns a
                hypothesis and a complete strategy module
   2. check     static checks on the source (research/agent/checks.py); nothing executes
   3. run       sandbox container: look-ahead test, then research + validation backtests
@@ -34,7 +35,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-from research.agent import config, knowledge, sandbox
+from research.agent import config, dossier, knowledge, sandbox
 from research.agent.checks import check_source
 from research.agent.config import DEFAULT_BUDGET, RESEARCHER, SessionBudget
 from research.agent.llm import BudgetExceeded, SpendLedger, make_client
@@ -105,7 +106,8 @@ class Session:
     def __init__(self, researcher, budget: SessionBudget = DEFAULT_BUDGET, submit=None,
                  run_job=sandbox.run_job, data_dir: Path | None = None, log_trial=log_trial_record,
                  session_id: str | None = None, critics=None, luck_report: bool = False,
-                 market_scan: bool = False, notes_dir: Path | None = None):
+                 market_scan: bool = False, notes_dir: Path | None = None,
+                 price_dossier: bool = False):
         self.researcher, self.budget, self.submit = researcher, budget, submit
         self.critics = list(critics or [])      # desk meeting: colleagues who critique before testing
         self.run_job, self.log_trial = run_job, log_trial
@@ -116,6 +118,8 @@ class Session:
         self.market_scan = market_scan          # web scan before the ideas (the CLI turns it on)
         self.notes_dir = notes_dir or MARKET_NOTES_DIR
         self.market_notes, self.notes_path, self.scan_status, self._notes_day = "", None, "", ""
+        self.price_dossier = price_dossier      # visible-data price dossier before the ideas (the CLI turns it on)
+        self.dossier_text, self.dossier_status = "", ""
 
     # ------------------------------------------------------------------
     def run(self) -> list[IdeaOutcome]:
@@ -126,6 +130,8 @@ class Session:
         brief = knowledge.system_brief()
         if self.market_scan:
             self._market_scan(brief)
+        if self.price_dossier:
+            self._build_dossier()
         for _ in range(self.budget.iterations):
             if time.time() > deadline:
                 break
@@ -143,7 +149,7 @@ class Session:
         o = IdeaOutcome()
         bench = knowledge.benchmarks()
         taken = {t["strategy"] for t in read_trials()}
-        ask = (knowledge.research_state() + self._notes_block() +
+        ask = (knowledge.research_state() + self._dossier_block() + self._notes_block() +
                "\n\nPropose ONE new idea, different from every past trial. Use a strategy name that hasn't been used.")
         reply = self.researcher.ask(brief, ask, max_tokens=self.budget.max_output_tokens, purpose="propose")
         o.hypothesis, src = parse_proposal(reply.text)
@@ -184,6 +190,7 @@ class Session:
                   "stock holders beat their matched passive mix, in both periods",
             extra={"earns_gate_attempt": o.passed_screen, "reasons": o.reasons, "session": self.session_id,
                    "source": src, **({"desk_meeting": o.desk_meeting} if o.desk_meeting else {}),
+                   **({"price_dossier": True} if self.dossier_text else {}),
                    **({"market_notes": self.notes_path.name} if self.notes_path else {})},
             hypothesis=o.hypothesis, lesson=o.lesson, author=f"agent:{RESEARCHER.model}")
         o.status = "logged"
@@ -222,6 +229,22 @@ class Session:
         if not self.market_notes:
             return ""
         return "\n\n" + NOTES_HEADER.format(today=self._notes_day) + self.market_notes
+
+    def _build_dossier(self) -> None:
+        """Build the visible-data price dossier for live holdings. Never stops a session."""
+        try:
+            text = dossier.build()
+            n = sum(1 for line in text.splitlines() if line.startswith("## "))
+            self.dossier_text = text
+            self.dossier_status = f"{n} tickers, {len(text)} chars; research/agent/state/dossier/latest.md"
+        except Exception as e:
+            self.dossier_text = ""
+            self.dossier_status = f"skipped ({type(e).__name__}: {str(e)[:200]})"
+
+    def _dossier_block(self) -> str:
+        if not self.dossier_text:
+            return ""
+        return "\n\n" + self.dossier_text
 
     def _desk_meeting(self, brief: str, ask: str, reply, o: IdeaOutcome, src: str):
         """One round (owner 2026-11-29): each critic reviews the untested idea, then the researcher
@@ -291,6 +314,8 @@ class Session:
                  f"{len([o for o in self.outcomes if o.trial_id])} trials logged.", ""]
         if self.market_scan:
             lines += [f"Market scan: {self.scan_status}", ""]
+        if self.price_dossier:
+            lines += [f"Price dossier: {self.dossier_status}", ""]
         for o in self.outcomes:
             lines.append(f"- **{o.name or '(none)'}**: {o.status}" + (f", trial {o.trial_id}" if o.trial_id else "")
                          + (" (passed the screen, submitted)" if o.status == "submitted" else ""))
@@ -350,6 +375,7 @@ def main(argv=None) -> None:
     ap.add_argument("--hours", type=float, default=DEFAULT_BUDGET.hours)
     ap.add_argument("--no-submit", action="store_true", help="log trials but don't submit to the gates")
     ap.add_argument("--no-scan", action="store_true", help="skip the web market scan this session")
+    ap.add_argument("--no-dossier", action="store_true", help="skip the price dossier this session")
     ap.add_argument("--scan-only", action="store_true",
                     help="run only the market scan, print the notes, log no trials (to check note quality)")
     args = ap.parse_args(argv)
@@ -368,7 +394,8 @@ def main(argv=None) -> None:
         from research.agent.pipeline import submit as submit_fn
         submit = submit_fn
     s = Session(researcher, budget, submit=submit, session_id=sid, critics=critics, luck_report=True,
-                market_scan=config.MARKET_SCAN and not args.no_scan)
+                market_scan=config.MARKET_SCAN and not args.no_scan,
+                price_dossier=config.PRICE_DOSSIER and not args.no_dossier)
     outs = s.run()
     summary = (f"Stage B session {sid}: {len([o for o in outs if o.trial_id])} trials, "
                f"{len([o for o in outs if o.status == 'submitted'])} submitted to the gates, "

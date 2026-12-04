@@ -12,7 +12,7 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 - Biggest risk is overfitting, so: a locked holdout, every trial counted, deflated Sharpe, then a 6-month paper period before the first go-live.
 - Stages: **E** (published benchmarks, platform, paper trading on the Pi) → **D** (own research + gate 1) → **B** (autonomous agent). If nothing beats buy-and-hold out-of-sample after D, decide whether B is worth its cost before building it.
 
-## Where we are (2026-12-02)
+## Where we are (2026-12-04)
 
 | Stage | Exit checkpoint | Status |
 |---|---|---|
@@ -50,6 +50,14 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-04 (session 10): price dossier + entry-price helper
+- Owner idea (brainstorm): at each fortnightly meeting, the LLMs also see the price history of what's held, and either change the code or keep it, selling at a price that maximises profit. Discussed two problems: (1) prices from 2024 on are the locked holdout, so showing them would make gate 1 meaningless; (2) an LLM picking a sell price is a trade decision (core rule) and can't be backtested. **Owner chose options 1 + 2:**
+- **1. Price dossier** (`research/agent/dossier.py`): for the ETFs the live rules hold (from `live/approved.json`, plus SPY under the spy_timing focus), visible data only (up to 2023-12-31): snapshot, calendar years, 5 deepest falls, and a fixed 6-rule exit study run through the real engine on the **research period only**. Goes into every idea prompt (not the cached brief); the session report has a "Price dossier:" line; trials record `extra.price_dossier`. On by default (`config.PRICE_DOSSIER`), `--no-dossier` skips it. SPY's research-period exit study: buy-and-hold +8.7% (fall −55.2%), 10% trailing stop +9.5% (−35.7%), 200-day trend +4.4% (−20.8%).
+- **2. Entry-price helper** (`shared/positions.py`, `track_position`): take-profit / stop-loss / trailing-stop / exit-signal rules with cooldown and re-arm. **Design constraint found:** the Pi only downloads 3 years of prices, so the helper replays only the last `lookback` (default 378, max 500) days starting flat; the result is the same with 3 or 18 years of history (tested, with the signal recomputed from the short history as on the Pi). Allowed in agent code (`checks.py` allowlist, an addition, not a loosening) and documented in the brief. Ran in the Docker sandbox: passes the look-ahead test.
+- **Not logged (owner to decide):** the sandbox plumbing check ran a 10% trailing stop on SPY and showed its validation result (+12.3%/yr, fall −30.9%; buy-and-hold 12.1%). The rule says every candidate evaluation is a trial.
+- Built with the new global planner/executor setup (Gemini 4 Hydrogen wrote the code from Claude's specs; Claude reviewed, strengthened the window test, added the cache version and the `SHARED_SUBMODULES` entry).
+- Note: the dossier changes only when holdings change (visible data ends in 2023); the fresh information each fortnight is still the news scan.
 
 ### 2026-12-02 (session 9): research focus = SPY timing
 - Owner: buy-and-hold never sells (only the $5,000 hard stop does). The owner wants SPY at the core, with a rule that sells at the right time and buys back. While out of SPY, it holds other ETFs the rule likes, else cash (still ETF-only). The agent finds the rule; the code decides.

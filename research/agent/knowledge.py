@@ -156,11 +156,19 @@ One Python module with exactly one class that subclasses shared.strategy.Strateg
 data.field("high"/"low"/"volume"), data.dates, data.asof (today), data.symbols().
 Missing prices are NaN (e.g. before a listing): handle them.
 Allowed imports only: pandas, numpy, math, statistics, typing, dataclasses, __future__,
-shared.strategy (Strategy, PriceView), shared.universe ({_universe_imports()}).
+shared.strategy (Strategy, PriceView), shared.universe ({_universe_imports()}), shared.positions (track_position).
 Not allowed: files, network, os/sys, print, getattr/eval/exec, dunder or private attributes, assigning
 attributes on anything but self, code running at import time, ticker strings. Instances may be created
 fresh at any time, so keep no state between calls that changes the answer; recompute from `data`.
 The answer for day T must depend only on data up to T (a look-ahead test scrambles future prices).
+
+Selling rules that depend on what you paid: shared.positions.track_position(close, enter, exit=None, *,
+take_profit=None, stop_loss=None, trailing_stop=None, cooldown_days=0, rearm=True, lookback=378) replays
+your own simulated entries over the last `lookback` trading days (max 500; it starts flat at the start of
+that window, so live and backtest agree) and returns a DataFrame by date with in_position, entry_date,
+entry_price, return_since_entry, peak_since_entry, drawdown_from_peak, days_held, exit_reason.
+Thresholds are fractions (0.2 = 20%). Use it for take-profit, stop-loss and trailing-stop rules; never
+hard-code price levels.
 
 WORKED EXAMPLES (existing strategies)
 ```python

@@ -24,8 +24,8 @@ from dataclasses import dataclass, field
 from shared.universe import TRADABLE
 
 ALLOWED_IMPORTS = {"__future__", "math", "statistics", "typing", "dataclasses", "numpy", "pandas",
-                   "shared.strategy", "shared.universe", "shared.limits"}
-SHARED_SUBMODULES = {"strategy", "universe", "limits"}
+                   "shared.strategy", "shared.universe", "shared.limits", "shared.positions"}
+SHARED_SUBMODULES = {"strategy", "universe", "limits", "positions"}
 BANNED_NAMES = {"open", "eval", "exec", "compile", "__import__", "getattr", "setattr", "delattr",
                 "globals", "locals", "vars", "input", "breakpoint", "help", "exit", "quit", "print",
                 "memoryview", "type", "__builtins__", "dir"}
