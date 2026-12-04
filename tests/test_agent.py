@@ -801,3 +801,43 @@ class Drill(TempState):
             row = self.round([])
             self.assertFalse(row["counts"])
         self.assertFalse(drill.checkpoint_met(self.t / "drills.jsonl"))
+
+
+class ReferenceSeries(unittest.TestCase):
+    def test_universe_mappings(self):
+        from shared.universe import ALL_SYMBOLS, REFERENCE_NOTES, REFERENCE_ROLES, TRADABLE, ref
+        self.assertEqual(ref("vix"), "^VIX")
+        self.assertEqual(set(REFERENCE_NOTES), set(REFERENCE_ROLES))
+        for sym in REFERENCE_ROLES.values():
+            self.assertIn(sym, ALL_SYMBOLS)
+            self.assertNotIn(sym, TRADABLE)
+
+    def test_check_source_refuses_literal_reference_symbol(self):
+        src = GOOD.replace('        index = etf("broad_index")', '        y = "^TNX"\n        index = etf("broad_index")')
+        res = check_source(src)
+        self.assertFalse(res.ok)
+        self.assertTrue(any("ref(" in p for p in res.problems), res.problems)
+
+    def test_check_source_accepts_ref_helper(self):
+        import research.strategies.trend as TR
+        src = inspect.getsource(TR).replace(
+            'name = "trend_sma200"', 'name = "trend_vix_ref_test"'
+        ).replace(
+            "from shared.universe import etf", "from shared.universe import etf, ref"
+        ).replace(
+            '        index = etf("broad_index")',
+            '        index = etf("broad_index")\n        vix = data.close[ref("vix")].dropna()',
+        )
+        res = check_source(src)
+        self.assertTrue(res.ok, res.problems)
+
+    def test_validate_weights_rejects_reference_series(self):
+        from shared.strategy import InvalidWeights, validate_weights
+        from shared.universe import ref
+        with self.assertRaises(InvalidWeights):
+            validate_weights(pd.Series({ref("vix"): 0.1}))
+
+    def test_brief_lists_reference_series(self):
+        from research.agent import knowledge
+        brief = knowledge.system_brief()
+        self.assertIn("ref('yield_10y')", brief)

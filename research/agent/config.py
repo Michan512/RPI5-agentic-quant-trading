@@ -97,3 +97,7 @@ SCAN_MAX_NOTES_CHARS = 6000        # notes are cut to this before going into any
 # study) goes into every idea prompt. A failed build never stops a session.
 PRICE_DOSSIER = True
 DOSSIER_MAX_CHARS = 9000
+
+# Owner 2026-12-04: deep-history check (1962-2005 S&P 500, Shiller dividends, T-bill cash), REPORT ONLY:
+# recorded in each trial and lesson, never part of the screen or gates.
+DEEP_HISTORY = True

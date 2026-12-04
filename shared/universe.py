@@ -62,8 +62,24 @@ ETFS: tuple[str, ...] = tuple(ETF_ROLES.values()) + SECTOR_ETFS
 # Tradable = stocks + ETFs.
 TRADABLE: tuple[str, ...] = STOCKS + ETFS
 
-# Data-only series (used as features, never traded).
-REFERENCE: tuple[str, ...] = ("^VIX",)
+# Data-only series (signals, never traded). Use ref(name) in strategy code. Units as Yahoo reports them.
+REFERENCE_ROLES: dict[str, str] = {
+    "vix": "^VIX",
+    "vix_3m": "^VIX3M",
+    "yield_10y": "^TNX",
+    "yield_3m": "^IRX",
+    "bond_vol": "^MOVE",
+    "high_yield_bond": "HYG",
+}
+REFERENCE_NOTES: dict[str, str] = {
+    "vix": "S&P 500 30-day implied volatility, in vol points (e.g. 15 = 15%), from 1990",
+    "vix_3m": "3-month implied volatility, vol points, from Jul 2006 (vix / vix_3m > 1 = stress)",
+    "yield_10y": "10-year Treasury yield, in percent",
+    "yield_3m": "13-week Treasury bill yield, in percent",
+    "bond_vol": "ICE BofA MOVE index: Treasury implied volatility, from 2002",
+    "high_yield_bond": 'high-yield corporate bond ETF price, from Apr 2007 (vs etf("mid_bond") = credit stress)',
+}
+REFERENCE: tuple[str, ...] = tuple(REFERENCE_ROLES.values())
 
 ALL_SYMBOLS: tuple[str, ...] = TRADABLE + REFERENCE
 
@@ -77,6 +93,11 @@ SURVIVORSHIP_NOTE = (
 def etf(role: str) -> str:
     """Return the ticker for an ETF role, e.g. etf('broad_index') -> 'SPY'."""
     return ETF_ROLES[role]
+
+
+def ref(name: str) -> str:
+    """Symbol of a data-only series, e.g. ref('vix') -> '^VIX'. Use it to read data.close[...]; never hold it."""
+    return REFERENCE_ROLES[name]
 
 
 def is_stock(ticker: str) -> bool:

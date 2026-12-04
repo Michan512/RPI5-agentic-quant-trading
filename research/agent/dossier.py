@@ -19,6 +19,7 @@ import pandas as pd
 from live import config as live_config
 from research.agent import config
 from research.data import splits
+from research.data.deep_history import drawdown_episodes as _drawdown_episodes
 from research.data.loader import data_version, load_panel
 from research.engine.backtest import run_backtest
 from shared import limits
@@ -80,56 +81,6 @@ def held_tickers(approved: list[dict] | None = None, registry: dict | None = Non
         held.add(etf("broad_index"))
 
     return sorted(held)
-
-
-def _drawdown_episodes(close: pd.Series, n: int = 5) -> list[dict]:
-    """Return the n deepest non-overlapping high-water-mark drawdown episodes."""
-    s = close.dropna()
-    if len(s) < 2:
-        return []
-
-    episodes: list[dict] = []
-    peak_val = float(s.iloc[0])
-    peak_pos = 0
-    in_dd = False
-    trough_pos = 0
-    depth = 0.0
-
-    for pos in range(1, len(s)):
-        val = float(s.iloc[pos])
-        if val >= peak_val:
-            if in_dd and depth < 0:
-                episodes.append({
-                    "peak_date": s.index[peak_pos],
-                    "trough_date": s.index[trough_pos],
-                    "recovery_date": s.index[pos],
-                    "depth": depth,
-                    "days_to_trough": trough_pos - peak_pos,
-                    "days_to_recover": pos - trough_pos,
-                })
-            peak_val = val
-            peak_pos = pos
-            in_dd = False
-            depth = 0.0
-        else:
-            dd = val / peak_val - 1.0
-            if not in_dd or dd < depth:
-                in_dd = True
-                trough_pos = pos
-                depth = dd
-
-    if in_dd and depth < 0:
-        episodes.append({
-            "peak_date": s.index[peak_pos],
-            "trough_date": s.index[trough_pos],
-            "recovery_date": None,
-            "depth": depth,
-            "days_to_trough": trough_pos - peak_pos,
-            "days_to_recover": None,
-        })
-
-    episodes.sort(key=lambda ep: ep["depth"])
-    return episodes[:n]
 
 
 class _SingleTickerExitStrategy(Strategy):

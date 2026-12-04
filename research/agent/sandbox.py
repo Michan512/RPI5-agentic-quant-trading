@@ -49,8 +49,8 @@ class Limits:
 # Code the runner needs, copied fresh into each job. Data files, logs and secrets never are.
 CODE_GLOBS = ("shared/*.py", "research/__init__.py", "research/engine/*.py", "research/strategies/*.py",
               "research/gates/*.py", "research/data/__init__.py", "research/data/splits.py",
-              "research/data/loader.py", "research/trials/__init__.py", "research/trials/log.py",
-              "research/agent/__init__.py", "research/agent/sandbox_runner.py")
+              "research/data/loader.py", "research/data/deep_history.py", "research/trials/__init__.py",
+              "research/trials/log.py", "research/agent/__init__.py", "research/agent/sandbox_runner.py")
 
 
 def _docker_cmd() -> list[str]:

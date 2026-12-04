@@ -81,6 +81,8 @@ class IdeaOutcome:
     lesson: str = ""
     attempts: int = 0
     desk_meeting: dict = field(default_factory=dict)   # critiques before testing + the response
+    deep: dict = field(default_factory=dict)
+    deep_line: str = ""
 
 
 def parse_proposal(text: str) -> tuple[str, str]:
@@ -107,7 +109,7 @@ class Session:
                  run_job=sandbox.run_job, data_dir: Path | None = None, log_trial=log_trial_record,
                  session_id: str | None = None, critics=None, luck_report: bool = False,
                  market_scan: bool = False, notes_dir: Path | None = None,
-                 price_dossier: bool = False):
+                 price_dossier: bool = False, deep_history: bool = False):
         self.researcher, self.budget, self.submit = researcher, budget, submit
         self.critics = list(critics or [])      # desk meeting: colleagues who critique before testing
         self.run_job, self.log_trial = run_job, log_trial
@@ -120,6 +122,10 @@ class Session:
         self.market_notes, self.notes_path, self.scan_status, self._notes_day = "", None, "", ""
         self.price_dossier = price_dossier      # visible-data price dossier before the ideas (the CLI turns it on)
         self.dossier_text, self.dossier_status = "", ""
+        self.deep_history = deep_history        # 1962-2005 report-only check (the CLI turns it on)
+        self.deep_dir: Path | None = None
+        self.deep_status = ""
+        self.deep_cross_ok: bool | None = None
 
     # ------------------------------------------------------------------
     def run(self) -> list[IdeaOutcome]:
@@ -132,6 +138,8 @@ class Session:
             self._market_scan(brief)
         if self.price_dossier:
             self._build_dossier()
+        if self.deep_history:
+            self._prepare_deep()
         for _ in range(self.budget.iterations):
             if time.time() > deadline:
                 break
@@ -182,6 +190,17 @@ class Session:
         results = result["results"]
         mix = matched_mix_bar(result.get("avg_weights"))
         o.passed_screen, o.reasons = screen(results, bench, _holds_stocks(src), mix)
+        if self.deep_dir:
+            try:
+                from research.data import deep_history
+                r = self.run_job("deep", src, self.deep_dir)
+                if r.get("ok"):
+                    o.deep = r["deep"]
+                    o.deep_line = deep_history.summary_line(o.deep, self.deep_cross_ok)
+                else:
+                    o.deep_line = f"Deep history: could not run ({r.get('stage')}: {str(r.get('error'))[:150]})"
+            except Exception as e:
+                o.deep_line = f"Deep history: could not run ({type(e).__name__}: {str(e)[:150]})"
         o.lesson = self._lesson(brief, o, results, bench, mix)
         o.trial_id = self.log_trial(
             name=o.name, class_path=f"agent:{self.session_id}:{chk.class_name}", idea=o.hypothesis[:300],
@@ -191,7 +210,9 @@ class Session:
             extra={"earns_gate_attempt": o.passed_screen, "reasons": o.reasons, "session": self.session_id,
                    "source": src, **({"desk_meeting": o.desk_meeting} if o.desk_meeting else {}),
                    **({"price_dossier": True} if self.dossier_text else {}),
-                   **({"market_notes": self.notes_path.name} if self.notes_path else {})},
+                   **({"market_notes": self.notes_path.name} if self.notes_path else {}),
+                   **({"deep_history": o.deep} if o.deep else {}),
+                   **({"deep_line": o.deep_line} if o.deep_line else {})},
             hypothesis=o.hypothesis, lesson=o.lesson, author=f"agent:{RESEARCHER.model}")
         o.status = "logged"
         if o.passed_screen and self.submit:
@@ -246,6 +267,32 @@ class Session:
             return ""
         return "\n\n" + self.dossier_text
 
+    def _prepare_deep(self) -> None:
+        """Prepare the 1962-2005 deep-history snapshot. Never stops a session."""
+        try:
+            from research.data import deep_history
+            required = ("GSPC.csv", "SP500TR.csv", "IRX.csv", "TNX.csv", "VIX.csv", "shiller.csv")
+            if any(not (deep_history.DEEP_DIR / f).exists() for f in required):
+                deep_history.fetch()
+            self.deep_dir = deep_history.snapshot()
+            ver_path = self.deep_dir / "version.json"
+            if ver_path.exists():
+                cc = json.loads(ver_path.read_text(encoding="utf-8")).get("cross_check") or {}
+                gap = cc.get("gap")
+                ok = cc.get("ok")
+                self.deep_cross_ok = ok
+                if gap is not None:
+                    self.deep_status = (
+                        f"ready; dividend cross-check gap {gap:+.2%}/yr ({'ok' if ok else 'UNVERIFIED'})"
+                    )
+                else:
+                    self.deep_status = "ready"
+            else:
+                self.deep_status = "ready"
+        except Exception as e:
+            self.deep_dir = None
+            self.deep_status = f"skipped ({type(e).__name__}: {str(e)[:200]})"
+
     def _desk_meeting(self, brief: str, ask: str, reply, o: IdeaOutcome, src: str):
         """One round (owner 2026-11-29): each critic reviews the untested idea, then the researcher
         revises it or keeps it with a reason. Returns (reply, src) to carry on with."""
@@ -296,6 +343,7 @@ class Session:
                 + (f"Passive mix with your average holdings (the 'did picking/timing add anything' control): "
                    f"research CAGR {mix['research']['cagr']:+.1%}, validation {mix['validation']['cagr']:+.1%}.\n"
                    if mix else "") +
+                (f"{o.deep_line}\n" if o.deep_line else "") +
                 f"Screen:{'PASSED' if o.passed_screen else 'failed: ' + '; '.join(o.reasons)}\n\n"
                 "In 2-3 plain sentences: what did this result teach about the hypothesis, and what should future "
                 "ideas do differently? Reply with the sentences only.")
@@ -316,6 +364,8 @@ class Session:
             lines += [f"Market scan: {self.scan_status}", ""]
         if self.price_dossier:
             lines += [f"Price dossier: {self.dossier_status}", ""]
+        if self.deep_history:
+            lines += [f"Deep history: {self.deep_status}", ""]
         for o in self.outcomes:
             lines.append(f"- **{o.name or '(none)'}**: {o.status}" + (f", trial {o.trial_id}" if o.trial_id else "")
                          + (" (passed the screen, submitted)" if o.status == "submitted" else ""))
@@ -323,6 +373,8 @@ class Session:
                 lines.append(f"  - hypothesis: {o.hypothesis[:300]}")
             if o.reasons:
                 lines.append(f"  - {'; '.join(o.reasons)[:400]}")
+            if o.deep_line:
+                lines.append(f"  - deep: {o.deep_line[:400]}")
             dm = o.desk_meeting
             if dm:
                 for c in dm.get("critiques", []):
@@ -376,6 +428,7 @@ def main(argv=None) -> None:
     ap.add_argument("--no-submit", action="store_true", help="log trials but don't submit to the gates")
     ap.add_argument("--no-scan", action="store_true", help="skip the web market scan this session")
     ap.add_argument("--no-dossier", action="store_true", help="skip the price dossier this session")
+    ap.add_argument("--no-deep", action="store_true", help="skip the 1962-2005 deep-history check this session")
     ap.add_argument("--scan-only", action="store_true",
                     help="run only the market scan, print the notes, log no trials (to check note quality)")
     args = ap.parse_args(argv)
@@ -395,7 +448,8 @@ def main(argv=None) -> None:
         submit = submit_fn
     s = Session(researcher, budget, submit=submit, session_id=sid, critics=critics, luck_report=True,
                 market_scan=config.MARKET_SCAN and not args.no_scan,
-                price_dossier=config.PRICE_DOSSIER and not args.no_dossier)
+                price_dossier=config.PRICE_DOSSIER and not args.no_dossier,
+                deep_history=config.DEEP_HISTORY and not args.no_deep)
     outs = s.run()
     summary = (f"Stage B session {sid}: {len([o for o in outs if o.trial_id])} trials, "
                f"{len([o for o in outs if o.status == 'submitted'])} submitted to the gates, "

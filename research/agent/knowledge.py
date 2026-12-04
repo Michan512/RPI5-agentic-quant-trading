@@ -23,7 +23,7 @@ from research.gates import thresholds as T
 from research.agent import config
 from research.trials.log import read_trials
 from shared.limits import MAX_WEIGHT_STOCK
-from shared.universe import ETF_ROLES, SECTOR_ETFS, STOCKS, SURVIVORSHIP_NOTE
+from shared.universe import ETF_ROLES, REFERENCE_NOTES, REFERENCE_ROLES, SECTOR_ETFS, STOCKS, SURVIVORSHIP_NOTE
 
 STATE_DIR = Path(__file__).resolve().parent / "state"
 REPO = Path(__file__).resolve().parents[2]
@@ -48,6 +48,31 @@ def benchmarks() -> dict:
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps({"data_version": ver, "bench": bench}, default=float))
     return bench
+
+
+def _deep_benchmarks() -> dict | None:
+    """1962-2005 benchmarks (report only), cached by deep-history files_sha1. Never raises."""
+    try:
+        from research.data import deep_history
+        from research.engine.backtest import run_backtest
+        from research.strategies import BENCHMARKS
+
+        sha1 = deep_history.files_sha1()
+        cache = STATE_DIR / "deep_benchmarks.json"
+        if cache.exists():
+            c = json.loads(cache.read_text(encoding="utf-8"))
+            if c.get("files_sha1") == sha1:
+                return c["bench"]
+        panel = deep_history.build_panel()
+        bench = {
+            n: run_backtest(BENCHMARKS[n](), panel, *deep_history.DEEP_PERIOD).metrics
+            for n in ("buy_hold_index", "trend_sma200")
+        }
+        STATE_DIR.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps({"files_sha1": sha1, "bench": bench}, default=float), encoding="utf-8")
+        return bench
+    except Exception:
+        return None
 
 
 def _example(module_name: str) -> str:
@@ -108,12 +133,13 @@ def _stock_universe() -> str:
 
 
 def _universe_imports() -> str:
-    return "STOCKS, SECTOR_ETFS, etf, etfs" if config.ALLOW_SINGLE_STOCKS else "SECTOR_ETFS, etf, etfs"
+    return "STOCKS, SECTOR_ETFS, etf, etfs, ref" if config.ALLOW_SINGLE_STOCKS else "SECTOR_ETFS, etf, etfs, ref"
 
 
 def system_brief() -> str:
     (rs, re_), (vs, ve) = PERIODS["research"], PERIODS["validation"]
     roles = "\n".join(f"  etf({r!r}) -> {t}" for r, t in ETF_ROLES.items())
+    refs = "\n".join(f"  ref({r!r}) -> {t}: {REFERENCE_NOTES[r]}" for r, t in REFERENCE_ROLES.items())
     return f"""You are the quant researcher of a small, long-only US trading system. You research and write
 trading strategies as Python code. You never place trades: code that passes fixed checks, independent
 reviewers and months of paper trading is run by a separate machine inside a fixed risk layer.
@@ -145,6 +171,9 @@ THE UNIVERSE (from shared.universe)
 Broad ETFs by role:
 {roles}
 Helpers: etf(role) -> ticker; etfs(role1, role2, ...) -> list of tickers.
+Data-only series (signals, never tradable; NaN before they start; same holdout lock as prices):
+{refs}
+Read them with data.close[ref("vix")] etc. A weight on them is rejected.
 
 CODE CONTRACT
 One Python module with exactly one class that subclasses shared.strategy.Strategy:
@@ -202,12 +231,21 @@ def research_state(max_trials: int = 60) -> str:
     lines = ["BENCHMARKS (same costs and fills)"]
     for n in BENCH_NAMES:
         lines.append(f"- {n}: research {_fmt(bench['research'][n])}; validation {_fmt(bench['validation'][n])}")
+    deep_bench = _deep_benchmarks()
+    if deep_bench:
+        lines += ["", "DEEP HISTORY BENCHMARKS (1962-2005, report only)"]
+        for n in ("buy_hold_index", "trend_sma200"):
+            if n in deep_bench:
+                lines.append(f"- {n}: {_fmt(deep_bench[n])}")
     trials = read_trials()
     lines += ["", f"ALL PAST TRIALS ({len(trials)} so far; every one counts against the final test)"]
     for t in trials[-max_trials:]:
         r = t.get("results", {})
         res = "; ".join(f"{p} {_fmt(r[p])}" for p in PERIODS if p in r)
         lines.append(f"#{t['trial_id']} {t['strategy']} ({t.get('author', 'human')}): {res}")
+        deep_line = (t.get("extra") or {}).get("deep_line")
+        if deep_line:
+            lines.append(f"   deep: {deep_line}")
         if t.get("hypothesis") or t.get("idea"):
             lines.append(f"   hypothesis: {t.get('hypothesis') or t.get('idea')}")
         if t.get("lesson"):

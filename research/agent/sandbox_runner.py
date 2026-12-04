@@ -96,6 +96,10 @@ def main() -> None:
             r = gate1.run_gate1(cls, panel=panel, n_trials=job["n_trials"], trial_sharpes=job["trial_sharpes"],
                                 log=None, **kw)
             _emit(nonce, {"ok": True, "report": asdict(r), "seconds": round(time.time() - t0, 1)})
+        elif job["mode"] == "deep":
+            from research.data.deep_history import run_deep
+
+            _emit(nonce, {"ok": True, "deep": run_deep(cls, panel), "seconds": round(time.time() - t0, 1)})
         else:
             raise ValueError(f"unknown mode {job['mode']!r}")
     except Exception as e:  # report, never crash silently

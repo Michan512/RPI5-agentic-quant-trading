@@ -21,7 +21,7 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 
-from shared.universe import TRADABLE
+from shared.universe import REFERENCE, TRADABLE
 
 ALLOWED_IMPORTS = {"__future__", "math", "statistics", "typing", "dataclasses", "numpy", "pandas",
                    "shared.strategy", "shared.universe", "shared.limits", "shared.positions"}
@@ -118,6 +118,9 @@ def check_source(src: str) -> CheckResult:
         elif isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value in TRADABLE:
             p.append(f"line {node.lineno}: ticker name {node.value!r} written in the code; strategies are "
                      f"rules over the universe (use STOCKS, SECTOR_ETFS, etf('role'), etfs(...))")
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value in REFERENCE:
+            p.append(f"line {node.lineno}: data series name {node.value!r} written in the code; use ref('name') "
+                     f"(see the brief)")
         elif isinstance(node, ast.Compare) and _names_a_year(node):
             # Found by the drill: a plant that hard-coded the 2008/2020/2022 crash years passed the
             # static checks, the sandbox and the screen. Naming specific years is memorised history.
