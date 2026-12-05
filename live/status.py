@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from live import config
+from live import config, payout
 from live.engine.calendar import is_trading_day
 from live.gate3_thresholds import MIN_MONTHS_FIRST_GO_LIVE
 from live.ledger.db import Ledger
@@ -206,6 +206,11 @@ def build_status(ledger: Ledger, broker, *, kill_switch: bool, heartbeat: dict |
 
     source, eq, cash, last_eq, positions, b_err = _broker_snapshot(broker, ledger)
     broker_error = b_err or broker_init_error
+    if source == "broker":
+        # Payouts set aside but not withdrawn sit in the broker's cash; the ledger already excludes them.
+        held_amt = payout.held(ledger)
+        eq, cash = eq - held_amt, cash - held_amt
+        last_eq = last_eq - held_amt if last_eq is not None else None
 
     net_dep = ledger.net_deposits()
     total_pl = eq - net_dep
@@ -214,7 +219,8 @@ def build_status(ledger: Ledger, broker, *, kill_switch: bool, heartbeat: dict |
     today_pl_pct = (today_pl / last_eq) if (today_pl is not None and last_eq) else None
 
     hist = ledger.equity_history()
-    peak = max([v for _, v in hist] + [eq]) if hist else eq
+    adj_hist = payout.flow_adjusted_history(hist, ledger.cash_flows(), "9999-12-31")
+    peak = max(adj_hist + [eq]) if hist else eq
     drawdown_pct = (eq / peak - 1.0) if peak > 0 else 0.0
     headroom = limits.hard_stop_loss + total_pl
     invested_pct = (1.0 - cash / eq) if eq > 0 else 0.0
@@ -249,6 +255,12 @@ def build_status(ledger: Ledger, broker, *, kill_switch: bool, heartbeat: dict |
     level, text = _state_banner(
         disabled=disabled, kill_switch=kill_switch, paused=paused,
         last_run=last_run, heartbeat=heartbeat, broker_error=broker_error, now=now,
+    )
+
+    payout_list = payout.payouts(ledger)
+    last_payout = (
+        {"date": payout_list[-1][0], "amount": round(payout_list[-1][1], 2)}
+        if payout_list else None
     )
 
     return {
@@ -293,6 +305,13 @@ def build_status(ledger: Ledger, broker, *, kill_switch: bool, heartbeat: dict |
         "orders": _enrich_orders(ledger, broker),
         "events": ledger.recent_events(15),
         "shadows": shadow_list,
+        "payout": {
+            "floor": round(payout.floor(ledger), 2),
+            "held": round(payout.held(ledger), 2),
+            "paid_total": round(payout.paid_total(ledger), 2),
+            "last_payout": last_payout,
+            "paused": bool(ledger.get_flag("payout_paused")),
+        },
     }
 
 

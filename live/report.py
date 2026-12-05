@@ -13,7 +13,7 @@ from datetime import timedelta
 
 import pandas as pd
 
-from live import config
+from live import config, payout
 from live.ledger.db import Ledger
 
 
@@ -23,19 +23,43 @@ def build_report(ledger: Ledger, broker, asof: pd.Timestamp, days: int = 7) -> s
     s, e = str(start.date()), str(asof.date())
     hist = ledger.equity_history()
     acct = broker.account()
-    deposits = ledger.net_deposits()
+    held_amt = payout.held(ledger)
+    eq_eff = acct.equity - held_amt
+    floor_val = payout.floor(ledger)
+    paid = payout.paid_total(ledger)
+    payout_list = payout.payouts(ledger)
+    paused_payout = ledger.get_flag("payout_paused")
 
     lines = [f"Weekly report {s} to {e}", ""]
     week = [v for d, v in hist if d >= s]
     before = [v for d, v in hist if d < s]
-    base = before[-1] if before else (week[0] if week else acct.equity)
-    lines.append(f"Equity      ${acct.equity:,.2f} (cash ${acct.cash:,.2f})")
-    lines.append(f"This week   {acct.equity / base - 1:+.2%}" if base else "This week   n/a")
-    if deposits:
-        lines.append(f"Since start {acct.equity / deposits - 1:+.2%} on ${deposits:,.2f} deposited")
+    base = before[-1] if before else (week[0] if week else eq_eff)
+    if before:      # payouts/deposits since the base day are not a gain or loss
+        base_day = [d for d, _ in hist if d < s][-1]
+        base += sum(a for fd, a in ledger.cash_flows() if base_day < fd <= e)
+    cash_note = (
+        f"cash ${acct.cash:,.2f}, of which ${held_amt:,.2f} held for you to withdraw"
+        if held_amt > 0
+        else f"cash ${acct.cash:,.2f}"
+    )
+    lines.append(f"Equity      ${eq_eff:,.2f} ({cash_note})")
+    lines.append(f"This week   {eq_eff / base - 1:+.2%}" if base else "This week   n/a")
+    if floor_val:
+        since_pct = (eq_eff + paid) / floor_val - 1
+        lines.append(f"Since start {since_pct:+.2%} on ${floor_val:,.2f} deposited (incl. ${paid:,.2f} paid out)")
     if hist:
-        peak = max(v for _, v in hist)
-        lines.append(f"From peak   {acct.equity / peak - 1:+.2%}")
+        adj_hist = payout.flow_adjusted_history(hist, ledger.cash_flows(), str((asof + timedelta(days=1)).date()))
+        peak = max(adj_hist) if adj_hist else eq_eff
+        lines.append(f"From peak   {eq_eff / peak - 1:+.2%}")
+    lines.append("")
+
+    last_p = f"{payout_list[-1][0]} (${payout_list[-1][1]:,.2f})" if payout_list else "none yet"
+    lines.append("Payouts:")
+    lines.append(f"  Floor               ${floor_val:,.2f}")
+    lines.append(f"  Total paid out      ${paid:,.2f}")
+    lines.append(f"  Waiting to withdraw ${held_amt:,.2f}")
+    lines.append(f"  Last payout         {last_p}")
+    lines.append(f"  Paused              {'yes' if paused_payout else 'no'}")
     lines.append("")
 
     pos = broker.positions()

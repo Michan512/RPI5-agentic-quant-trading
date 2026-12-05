@@ -85,7 +85,12 @@ def plan_orders(*, target: pd.Series, positions: dict[str, float], prices: pd.Se
     """Return (orders, transition_pending). Orders are sells first, then buys."""
     target = validate_weights(target)
     current = current_weights(positions, prices, equity)
-    new, capped = apply_turnover_cap(current, target, limits.turnover_cap) if cap_turnover \
+    # Holdings worth more than equity only happens when cash is below zero after a profit payout
+    # (live/payout.py). Selling pro rata to cover it is forced, not a strategy move, so the
+    # turnover cap starts from the scaled-down holdings; this also keeps a capped mix valid.
+    total = float(current.sum()) if len(current) else 0.0
+    base = current / total if total > 1 + 1e-9 else current
+    new, capped = apply_turnover_cap(base, target, limits.turnover_cap) if cap_turnover \
         else (target, False)
     new = validate_weights(new)
 

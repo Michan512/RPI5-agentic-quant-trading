@@ -134,13 +134,15 @@ def ping_heartbeat(ok: bool, url: str | None = None) -> bool:
 
 def summarize_run(result, events: list[dict], problems: list[str]) -> str | None:
     """Text for an alert, or None if the run was routine and needs no message."""
-    bad_events = [e for e in events if e["level"] in ("error", "critical")]
-    warn_events = [e for e in events if e["level"] == "warning"]
+    payout_events = [e for e in events if e["kind"] == "payout"]
+    bad_events = [e for e in events if e["level"] in ("error", "critical") and e["kind"] != "payout"]
+    warn_events = [e for e in events if e["level"] == "warning" and e["kind"] != "payout"]
     if result.status in ("completed", "duplicate", "skipped") and not bad_events and not problems \
-            and not warn_events:
+            and not warn_events and not payout_events:
         return None
     lines = [f"Trading run {result.run_date}: {result.status.upper()}", result.message]
     lines += [f"- {e['level']}: {e['kind']}: {e['message']}" for e in bad_events + warn_events]
+    lines += [f"- payout: {e['message']}" for e in payout_events]
     lines += [f"- reconcile: {p}" for p in problems]
     return "\n".join(l for l in lines if l)
 

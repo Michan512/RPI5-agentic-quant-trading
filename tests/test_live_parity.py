@@ -9,6 +9,7 @@ from dataclasses import replace
 
 import pandas as pd
 
+from live.payout import PayoutSettings
 from live.risk.limits import DEFAULT_LIMITS
 from research.engine.backtest import run_backtest
 from research.strategies import BENCHMARKS
@@ -23,9 +24,10 @@ class Parity(unittest.TestCase):
     def test_targets_and_equity_match_backtest(self):
         for name, cls in BENCHMARKS.items():
             with self.subTest(strategy=name):
-                # Compare the strategy pipeline only: switch off the turnover cap and loss stops
-                # (tested separately in test_live_risk.py), which the backtest doesn't have.
-                engine, broker, ledger = make(strategy=name, cap_turnover=False, limits=NO_STOPS)
+                # Compare the strategy pipeline only: switch off the turnover cap, loss stops and
+                # profit payouts (tested in test_live_risk.py / test_payout.py), which the backtest doesn't have.
+                engine, broker, ledger = make(strategy=name, cap_turnover=False, limits=NO_STOPS,
+                                              payout=PayoutSettings(enabled=False))
                 live_equity, results = replay(engine, broker, START, END)
 
                 # 1. Target weights recorded by the live engine == strategy output from the backtest code.

@@ -39,11 +39,12 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from live import config
+from live import config, payout
 from live.broker.base import BrokerTimeout, DuplicateOrder, OrderRejected
 from live.engine.calendar import is_trading_day, trading_days
 from live.engine.data import StaleData, check_fresh
 from live.golive import check_drift, effective_entries, sizing_changed
+from live.payout import DEFAULT_PAYOUT, PayoutSettings
 from live.promotion import consider as consider_promotion, effective_approved
 from live.ledger.db import Ledger
 from live.risk.layer import guard, plan_orders, sell_everything
@@ -67,9 +68,11 @@ class DailyEngine:
                  kill_switch_path: Path | None = config.KILL_SWITCH,
                  heartbeat_path: Path | None = None, cap_turnover: bool = True,
                  shadows: list[str] | None = None, shadow_registry: dict | None = None,
-                 promotion_eligible: set[str] | None = None, fx_source=None):
+                 promotion_eligible: set[str] | None = None, fx_source=None,
+                 payout: PayoutSettings = DEFAULT_PAYOUT):
         self.broker, self.ledger, self.provider = broker, ledger, provider
         self.fx_source = fx_source          # callable(date) -> AUD/USD, or None (tax record; best effort)
+        self.payout = payout
         self.approved, self.limits = approved, limits
         self.registry = registry or config.strategy_registry()
         unknown = [n for e in approved for n in (e["strategy"], e.get("previous")) if n and n not in self.registry]
@@ -113,15 +116,41 @@ class DailyEngine:
     def _fresh_run(self, d: pd.Timestamp, ds: str) -> RunResult:
         L = self.ledger
         acct, positions = self.broker.account(), self.broker.positions()
-        history = [e for day, e in L.equity_history() if day < ds]
+        held0 = payout.held(L)
+        eq_eff = acct.equity - held0
+        cash_eff = acct.cash - held0
         flows = L.cash_flows()
+        history = payout.flow_adjusted_history(L.equity_history(), flows, ds)
         days_live = (d - pd.Timestamp(min(f for f, _ in flows))).days if flows else 0
         g = guard(kill_switch=bool(self.kill_switch_path and self.kill_switch_path.exists()),
                   disabled=L.get_flag("disabled"), paused=L.get_flag("paused"),
-                  equity=acct.equity, equity_history=history,
+                  equity=eq_eff, equity_history=history,
                   net_deposits=L.net_deposits(), limits=self.limits,
                   live_money=not getattr(self.broker, "is_paper", True), days_live=days_live)
-        L.record_equity(ds, acct.equity, acct.cash)
+        tol = max(self.payout.shortfall_tolerance_min, self.payout.shortfall_tolerance_frac * eq_eff)
+        if payout.shortfall(L, acct.cash, eq_eff, self.payout) > tol:
+            L.log_event(
+                ds,
+                "warning",
+                "payout_shortfall",
+                f"Cash ${acct.cash:,.2f} is below the ${held0:,.2f} payout reserve. "
+                f"If you withdrew money, record it: python -m live.payout --withdrawn <amount>. "
+                f"Otherwise the engine sells to restore the reserve.",
+            )
+        if (
+            g.action == "ok"
+            and self.payout.enabled
+            and not L.get_flag("payout_paused")
+            and payout.is_payout_day(d, self.payout)
+        ):
+            if L.get_value("payout_last_date") != ds:
+                amt = payout.decide(eq_eff, payout.floor(L), self.payout)
+                if amt > 0:
+                    payout.record_payout(L, ds, amt)
+        held1 = payout.held(L)
+        eq_eff = acct.equity - held1
+        cash_eff = acct.cash - held1
+        L.record_equity(ds, eq_eff, cash_eff)
 
         if g.action != "ok":
             self._shadows_best_effort(d, ds)
@@ -176,7 +205,8 @@ class DailyEngine:
         last = L.last_completed_run(before=ds)
         pending = bool(last and last["transition_pending"])
         resized = sizing_changed(approved, L, entries, last["run_date"] if last else None, self.limits)
-        if not rebalanced and not pending and not resized:
+        cash_short = cash_eff < -self.limits.min_order_value
+        if not rebalanced and not pending and not resized and not cash_short:
             L.save_plan(ds, targets, [], False)
             L.finish_run(ds, "completed", "not a rebalance day")
             return RunResult(ds, "completed", "not a rebalance day", targets)
@@ -188,7 +218,7 @@ class DailyEngine:
         prices = panel["close"].iloc[-1]
         try:
             orders, capped = plan_orders(target=combined, positions=positions, prices=prices,
-                                         equity=acct.equity, cash=acct.cash, cost_rate=self.cost_rate,
+                                         equity=eq_eff, cash=cash_eff, cost_rate=self.cost_rate,
                                          limits=self.limits, run_date=ds, cap_turnover=self.cap_turnover)
         except InvalidWeights as e:
             return self._stop(ds, "failed", f"no trade: combined portfolio invalid: {e}", level="error",
