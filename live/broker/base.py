@@ -40,3 +40,8 @@ class Broker(Protocol):
 
     def get_order(self, client_order_id: str) -> dict | None:
         """Look an order up by our own id; None if the broker never received it."""
+
+    def dividends(self, start: str, end: str) -> list[dict]:
+        """Cash dividends credited between start and end inclusive (YYYY-MM-DD),
+        each {"date", "symbol", "net_amount"}; withholding tax entries are separate
+        items with negative net_amount; callers sum them."""

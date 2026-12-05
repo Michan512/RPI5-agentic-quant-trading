@@ -17,7 +17,7 @@ from pathlib import Path
 import pandas as pd
 
 from live.payout import DEFAULT_PAYOUT
-from research.data import deep_history
+from research.data import deep_history, dividends as div_data
 from research.data.loader import load_panel
 from research.data.splits import PERIODS
 from live.engine.calendar import trading_days
@@ -43,9 +43,12 @@ def simulate(
     min_payout: float = DEFAULT_PAYOUT.min_payout,
     cost_rate: float = DEFAULT_COST_RATE,
     frequency: str = DEFAULT_PAYOUT.frequency,
+    dividends: pd.DataFrame | None = None,
+    pay_dividends: bool = False,
+    withholding: float = 0.15,
 ) -> dict:
-    """Simulate buy-and-hold with profit payouts above `initial`, checked at the end of each
-    period: "monthly", "quarterly", "half-year" or "yearly"."""
+    """Simulate buy-and-hold with profit (and optionally dividend) payouts above `initial`,
+    checked at the end of each period: "monthly", "quarterly", "half-year" or "yearly"."""
     period = PERIOD_KEYS[frequency]
     start_ts, end_ts = pd.Timestamp(start), pd.Timestamp(end)
     idx = close.index[(close.index >= start_ts) & (close.index <= end_ts)]
@@ -56,11 +59,29 @@ def simulate(
     if len(dates) < 2:
         raise ValueError("simulation window has fewer than 2 valid trading days")
 
+    ex_events: dict[pd.Timestamp, list[tuple[float, pd.Timestamp]]] = {}
+    if dividends is not None and not dividends.empty:
+        div_idx = pd.to_datetime(dividends.index).normalize()
+        for ex_d, y_val in zip(div_idx, dividends["yield"].astype(float)):
+            if ex_d < dates[0] or ex_d > dates[-1] or y_val <= 0:
+                continue
+            pos = int(dates.searchsorted(ex_d, side="left"))
+            if pos >= len(dates):
+                continue
+            ex_td = dates[pos]
+            pay_target = ex_d + pd.Timedelta(days=42)
+            pay_pos = int(dates.searchsorted(pay_target, side="left"))
+            pay_td = dates[pay_pos] if pay_pos < len(dates) else dates[-1]
+            ex_events.setdefault(ex_td, []).append((y_val, pay_td))
+
     open0 = float(o.loc[dates[0]])
     shares = initial / (open0 * (1.0 + cost_rate))
     bh_shares = shares
     cash = 0.0
-    pending_payout = 0.0
+    pending_sell = 0.0
+    last_day_payout = 0.0
+    pending_credits: dict[pd.Timestamp, float] = {}
+    dividends_by_year: dict[int, float] = {}
 
     payouts: list[tuple[pd.Timestamp, float]] = []
     equity: dict[pd.Timestamp, float] = {}
@@ -72,13 +93,24 @@ def simulate(
     last_is_period_end = len(after) > 0 and period(dates[-1]) != period(after[0])
 
     for i, d in enumerate(dates):
-        if pending_payout > 0.0:
+        if pending_sell > 0.0:
             op = float(o.loc[d])
-            q = min(shares, pending_payout / (op * (1.0 - cost_rate)))
+            q = min(shares, pending_sell / (op * (1.0 - cost_rate)))
             shares -= q
-            pending_payout = 0.0
+            pending_sell = 0.0
 
         cl = float(c.loc[d])
+        for y_val, pay_td in ex_events.get(d, ()):
+            value_before = shares * cl
+            shares *= (1.0 - y_val)
+            receivable = value_before * y_val * (1.0 - withholding)
+            pending_credits[pay_td] = pending_credits.get(pay_td, 0.0) + receivable
+
+        if d in pending_credits:
+            credit = pending_credits.pop(d)
+            cash += credit
+            dividends_by_year[d.year] = dividends_by_year.get(d.year, 0.0) + credit
+
         value = shares * cl + cash
         equity[d] = value
         bh_equity[d] = bh_shares * cl
@@ -86,18 +118,30 @@ def simulate(
         period_end = period(d) != period(dates[i + 1]) if i < len(dates) - 1 else last_is_period_end
         if period_end:
             excess = value - initial
-            if excess >= min_payout:
-                amt = math.floor((excess + 1e-9) * 100) / 100.0
+            profit = math.floor((excess + 1e-9) * 100) / 100.0 if excess >= min_payout else 0.0
+            div_part = 0.0
+            if pay_dividends:
+                yr_div = dividends_by_year.get(d.year, 0.0)
+                avail = min(yr_div, cash)
+                if avail >= min_payout:
+                    div_part = math.floor((avail + 1e-9) * 100) / 100.0
+            amt = max(profit, div_part)
+            if amt > 0.0:
                 payouts.append((d, amt))
-                pending_payout = amt
+                from_cash = min(cash, amt)
+                cash -= from_cash
+                pending_sell = amt - from_cash
+                if i == len(dates) - 1:
+                    last_day_payout = amt
 
-    if pending_payout > 0.0:            # paid on the last day: the sale falls after the window
-        equity[dates[-1]] -= pending_payout
+    if last_day_payout > 0.0:         # paid on the last day: reflected after the final close
+        equity[dates[-1]] -= last_day_payout
 
     return {
         "payouts": payouts,
         "equity": pd.Series(equity, name="equity"),
         "buy_hold": pd.Series(bh_equity, name="buy_hold"),
+        "dividends_by_year": dividends_by_year,
     }
 
 
@@ -227,17 +271,33 @@ def build_report() -> str:
     spy = etf("broad_index")
     panel = load_panel()
 
+    div_df: pd.DataFrame | None = None
+    div_note: str | None = None
+    try:
+        div_df = div_data.load(spy)
+    except Exception as e:
+        div_note = f"Dividend comparison skipped (data unavailable: {type(e).__name__}: {e})."
+
     runs: list[tuple[str, dict, str | None]] = []
     windows: list[tuple[str, pd.Series, pd.Series, object, object]] = []
+    live_windows: list[tuple[str, pd.Series, pd.Series, object, object]] = []
     for label, (start, end) in (
         ("Research 2007-2019", PERIODS["research"]),
         ("Validation 2020-2023", PERIODS["validation"]),
     ):
-        sim = simulate(panel["close"][spy], panel["open"][spy], start, end)
-        runs.append((label, summarize_sim(sim), None))
-        windows.append((label, panel["close"][spy], panel["open"][spy], start, end))
-    windows.append(("Research + validation 2007-2023", panel["close"][spy], panel["open"][spy],
-                    PERIODS["research"][0], PERIODS["validation"][1]))
+        if div_df is not None:
+            sim = simulate(panel["close"][spy], panel["open"][spy], start, end,
+                           dividends=div_df, pay_dividends=True)
+        else:
+            sim = simulate(panel["close"][spy], panel["open"][spy], start, end)
+        runs.append((label, summarize_sim(sim), div_note))
+        w = (label, panel["close"][spy], panel["open"][spy], start, end)
+        windows.append(w)
+        live_windows.append(w)
+    rv_window = ("Research + validation 2007-2023", panel["close"][spy], panel["open"][spy],
+                 PERIODS["research"][0], PERIODS["validation"][1])
+    windows.append(rv_window)
+    live_windows.append(rv_window)
 
     deep_note: str | None = None
     try:
@@ -255,7 +315,7 @@ def build_report() -> str:
                 label,
                 summarize_sim(sim),
                 "Note: deep-history data has no separate open prices (opens equal closes), "
-                "so payout sales fill one day later at the next day's close.",
+                "so payout sales fill one day later at the next day's close; dividends not modelled separately in deep history.",
             ))
 
     lines = [
@@ -265,13 +325,15 @@ def build_report() -> str:
         "cash-flow rule on buy-and-hold SPY and tunes nothing.",
         "",
         "**Rule & assumptions:**",
-        f"- Profits-only rule: floor = **${S.INITIAL_CASH:,.0f}** starting deposit (never touches deposited money).",
-        f"- Live rule: **{DEFAULT_PAYOUT.frequency}** check on the last trading day of the period; minimum payout "
-        f"**${DEFAULT_PAYOUT.min_payout:,.0f}** (smaller excesses stay invested). The sections below use it; the first "
-        "table compares other check frequencies.",
+        f"- Floor = **${S.INITIAL_CASH:,.0f}** starting deposit (never sells shares below the floor).",
+        f"- Live rule: **{DEFAULT_PAYOUT.frequency}** check on the last trading day of the year, paying the larger of "
+        f"profit above the floor or dividends received that calendar year (from cash only); minimum payout "
+        f"**${DEFAULT_PAYOUT.min_payout:,.0f}**. The Research and Validation sections below use this live rule "
+        "(dividends modelled as uninvested cash); the frequency table compares profits-only check frequencies.",
+        "- US dividend withholding tax assumed at **15%** (W-8BEN treaty rate; 30% without the form).",
         f"- Trading costs included ({S.FEE_BPS:.0f} bp fee + {S.SLIPPAGE_BPS:.0f} bp slippage per side); "
         "payout sales execute at the next trading day's open.",
-        "- Figures are before tax, before any broker withdrawal or currency conversion fees, and in nominal "
+        "- Figures are before local income tax, before any broker withdrawal or currency conversion fees, and in nominal "
         "US dollars (no inflation adjustment).",
         "",
     ]
@@ -287,6 +349,39 @@ def build_report() -> str:
             lines.append(f"| {freq} | ${sm['total_paid']:,.0f} | ${sm['ending_balance']:,.0f} | "
                          f"${sm['total_paid'] + sm['ending_balance']:,.0f} | {zero} of {len(sm['years'])} |")
         lines.append("")
+
+    lines += ["## Yearly payout: profits only vs profits + dividends", ""]
+    if div_df is None:
+        lines += [div_note or "Dividend data unavailable.", ""]
+    else:
+        for label, close, open_, start, end in live_windows:
+            sim_po = simulate(close, open_, start, end, dividends=div_df, pay_dividends=False)
+            sim_pd = simulate(close, open_, start, end, dividends=div_df, pay_dividends=True)
+            sm_po = summarize_sim(sim_po)
+            sm_pd = summarize_sim(sim_pd)
+            by_yr_po = {r["year"]: r["paid"] for r in sm_po["years"]}
+            by_yr_pd = {r["year"]: r["paid"] for r in sm_pd["years"]}
+            divs_yr = sim_pd["dividends_by_year"]
+            lines += [
+                f"**{label}**",
+                "",
+                "| Year | Profits only | Profits + dividends | Dividends received (after 15% US tax) |",
+                "|---|---:|---:|---:|",
+            ]
+            years_list = [r["year"] for r in sm_pd["years"]]
+            for y in years_list:
+                lines.append(
+                    f"| {y} | ${by_yr_po.get(y, 0.0):,.2f} | ${by_yr_pd.get(y, 0.0):,.2f} | "
+                    f"${divs_yr.get(y, 0.0):,.2f} |"
+                )
+            z_po = sum(1 for y in years_list if by_yr_po.get(y, 0.0) == 0.0)
+            z_pd = sum(1 for y in years_list if by_yr_pd.get(y, 0.0) == 0.0)
+            lines += [
+                "",
+                f"Summary: Profits only total **${sm_po['total_paid']:,.2f}** ({z_po} of {len(years_list)} years with $0); "
+                f"Profits + dividends total **${sm_pd['total_paid']:,.2f}** ({z_pd} of {len(years_list)} years with $0).",
+                "",
+            ]
 
     for title, summary, note in runs:
         lines.extend(_format_section(title, summary, note=note))

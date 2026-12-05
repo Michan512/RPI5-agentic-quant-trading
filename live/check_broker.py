@@ -8,6 +8,7 @@ Prints account equity, cash and positions. Never places an order.
 
 from __future__ import annotations
 
+from datetime import date
 import os
 
 from live import config
@@ -36,6 +37,14 @@ def main() -> None:
     if pos:
         print("[check] WARNING: the ledger assumes a flat account at the start. Close these positions "
               "in the Alpaca dashboard before the first run, or reconciliation will report mismatches.")
+    today = date.today().isoformat()
+    year = today[:4]
+    try:
+        divs = b.dividends(f"{year}-01-01", today)
+        total_div = sum(float(d["net_amount"]) for d in divs)
+        print(f"[check] dividends credited this year: ${total_div:,.2f} ({len(divs)} entries)")
+    except Exception as e:
+        print(f"[check] WARNING: could not read dividends: {type(e).__name__}: {e}")
 
 
 if __name__ == "__main__":

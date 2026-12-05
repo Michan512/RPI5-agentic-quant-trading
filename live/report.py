@@ -53,11 +53,16 @@ def build_report(ledger: Ledger, broker, asof: pd.Timestamp, days: int = 7) -> s
         lines.append(f"From peak   {eq_eff / peak - 1:+.2%}")
     lines.append("")
 
+    try:
+        div_str = f"${payout.dividends_received(broker, e):,.2f}"
+    except Exception:
+        div_str = "n/a"
     last_p = f"{payout_list[-1][0]} (${payout_list[-1][1]:,.2f})" if payout_list else "none yet"
     lines.append("Payouts:")
     lines.append(f"  Floor               ${floor_val:,.2f}")
     lines.append(f"  Total paid out      ${paid:,.2f}")
     lines.append(f"  Waiting to withdraw ${held_amt:,.2f}")
+    lines.append(f"  Dividends this year {div_str}")
     lines.append(f"  Last payout         {last_p}")
     lines.append(f"  Paused              {'yes' if paused_payout else 'no'}")
     lines.append("")

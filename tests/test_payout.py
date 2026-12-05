@@ -2,18 +2,24 @@
 
 from __future__ import annotations
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from live import payout
+from live.broker.alpaca_adapter import PAPER_URL, AlpacaPaperBroker
+from live.broker.fake import FakeBroker
 from live.notify import summarize_run
 from live.payout import DEFAULT_PAYOUT, PayoutSettings
 
 MONTHLY = PayoutSettings(frequency="monthly")   # the mechanism is the same; monthly gives more test days
 from live.report import build_report
 from live.status import build_status
+from research.data import dividends as div_data, splits
 from research.run_payout_study import simulate
 from tests.live_helpers import make, panel, replay, session
 
@@ -63,6 +69,23 @@ class PayoutUnit(unittest.TestCase):
         payout.record_withdrawal(ledger, "2021-02-02", 150.0)
         self.assertAlmostEqual(payout.held(ledger), 100.0)
         self.assertEqual(ledger.cash_flows(), flows_before)        # no new cash flow
+
+    def test_amount_due(self):
+        # Above floor where profit > dividends -> profit
+        self.assertEqual(payout.amount_due(5500.0, 100.0, 5000.0, 60.0), (500.0, "profit"))
+        # Below floor with dividends 60 and cash 100 -> (60, "dividends")
+        self.assertEqual(payout.amount_due(4900.0, 100.0, 5000.0, 60.0), (60.0, "dividends"))
+        # Below floor with dividends 60 and cash 0 -> (0, "none") (never sells)
+        self.assertEqual(payout.amount_due(4900.0, 0.0, 5000.0, 60.0), (0.0, "none"))
+        # Dividends below min_payout -> none
+        self.assertEqual(payout.amount_due(4900.0, 100.0, 5000.0, 15.0), (0.0, "none"))
+        # pay_dividends=False -> profit only
+        no_div = PayoutSettings(pay_dividends=False)
+        self.assertEqual(payout.amount_due(4900.0, 100.0, 5000.0, 60.0, no_div), (0.0, "none"))
+        self.assertEqual(payout.amount_due(5200.0, 100.0, 5000.0, 60.0, no_div), (200.0, "profit"))
+        # disabled -> none
+        off = PayoutSettings(enabled=False)
+        self.assertEqual(payout.amount_due(5500.0, 100.0, 5000.0, 60.0, off), (0.0, "none"))
 
     def test_summarize_run_with_payout(self):
         engine, broker, ledger = make(strategy="buy_hold_index", cap_turnover=False)
@@ -233,6 +256,145 @@ class PayoutStudy(unittest.TestCase):
         res_down = simulate(falling, falling, dates[0], dates[-1], initial=5000.0, min_payout=20.0,
                           frequency="monthly")
         self.assertEqual(res_down["payouts"], [])
+
+    def test_simulate_with_dividends_flat_prices(self):
+        dates = pd.bdate_range("2019-01-02", "2021-12-31")
+        flat = pd.Series(100.0, index=dates)
+        ex_dates = pd.to_datetime([
+            "2019-03-15", "2019-06-14", "2019-09-20", "2019-12-20",
+            "2020-03-20", "2020-06-19", "2020-09-18", "2020-12-18",
+            "2021-03-19", "2021-06-18", "2021-09-17", "2021-12-17",
+        ])
+        divs = pd.DataFrame({"dividend": 0.50, "prev_close": 100.0, "yield": 0.005}, index=ex_dates)
+
+        res_on = simulate(flat, flat, dates[0], dates[-1], initial=5000.0,
+                          frequency="yearly", dividends=divs, pay_dividends=True, withholding=0.15)
+        self.assertEqual([d.year for d, _ in res_on["payouts"]], [2019, 2020, 2021])
+        # Value stays below the $5,000 floor (yields are uninvested and taxed at 15%); no shares sold.
+        self.assertLess(float(res_on["equity"].iloc[-1]), 5000.0)
+        for (_, amt), y in zip(res_on["payouts"], [2019, 2020, 2021]):
+            self.assertAlmostEqual(amt, res_on["dividends_by_year"][y], delta=0.02)
+
+        res_off = simulate(flat, flat, dates[0], dates[-1], initial=5000.0,
+                           frequency="yearly", dividends=divs, pay_dividends=False, withholding=0.15)
+        self.assertEqual(res_off["payouts"], [])
+
+
+class DividendPayoutIntegration(unittest.TestCase):
+    def test_below_floor_dividend_payout_no_orders(self):
+        engine, broker, ledger = make(strategy="buy_hold_index", cap_turnover=False)
+        replay(engine, broker, "2021-01-04", "2021-12-30")
+        # Raise floor above equity without introducing a fake single-day drawdown.
+        payout.record_deposit(ledger, "2020-01-01", 2000.0)
+        self.assertLess(broker.account().equity, payout.floor(ledger))
+
+        broker.credit_dividend("2021-06-15", "SPY", 60.0)
+        session(broker, "2021-12-31")
+        res = engine.run("2021-12-31")
+        self.assertEqual(res.status, "completed")
+        self.assertEqual(payout.payouts(ledger), [("2021-12-31", 60.0)])
+        self.assertEqual(ledger.get_value("payout_last_source"), "dividends")
+        self.assertAlmostEqual(payout.held(ledger), 60.0)
+        self.assertEqual(ledger.orders_for("2021-12-31"), [])
+
+    def test_below_floor_no_dividends_no_payout(self):
+        engine, broker, ledger = make(strategy="buy_hold_index", cap_turnover=False)
+        replay(engine, broker, "2021-01-04", "2021-12-30")
+        payout.record_deposit(ledger, "2020-01-01", 2000.0)
+        session(broker, "2021-12-31")
+        res = engine.run("2021-12-31")
+        self.assertEqual(res.status, "completed")
+        self.assertEqual(payout.payouts(ledger), [])
+
+    def test_broker_dividends_error_logs_warning_and_pays_profit(self):
+        engine, broker, ledger = make(strategy="buy_hold_index", cap_turnover=False)
+        replay(engine, broker, "2021-01-04", "2021-12-30")
+        session(broker, "2021-12-31")
+        expected_profit = payout.decide(broker.account().equity, payout.floor(ledger))
+        self.assertGreater(expected_profit, 0.0)
+
+        def boom(start, end):
+            raise RuntimeError("api down")
+
+        broker.dividends = boom
+        res = engine.run("2021-12-31")
+        self.assertEqual(res.status, "completed")
+        warnings = [e for e in ledger.events("2021-12-31") if e["kind"] == "dividends_unavailable"]
+        self.assertEqual(len(warnings), 1)
+        self.assertEqual(warnings[0]["level"], "warning")
+        self.assertEqual(payout.payouts(ledger), [("2021-12-31", expected_profit)])
+
+    def test_profit_year_beats_dividends(self):
+        engine, broker, ledger = make(strategy="buy_hold_index", cap_turnover=False)
+        replay(engine, broker, "2021-01-04", "2021-12-30")
+        broker.credit_dividend("2021-06-15", "SPY", 60.0)
+        session(broker, "2021-12-31")
+        expected_profit = payout.decide(broker.account().equity, payout.floor(ledger))
+        self.assertGreater(expected_profit, 60.0)
+        res = engine.run("2021-12-31")
+        self.assertEqual(res.status, "completed")
+        self.assertEqual(ledger.get_value("payout_last_source"), "profit")
+        self.assertEqual(payout.payouts(ledger), [("2021-12-31", expected_profit)])
+
+    def test_fake_broker_save_load_dividends_and_legacy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "broker.json"
+            b = FakeBroker(cash=1000.0)
+            b.credit_dividend("2021-06-15", "SPY", 25.50)
+            b.save(p)
+            loaded = FakeBroker.load(p)
+            self.assertAlmostEqual(loaded.cash, 1025.50)
+            self.assertEqual(loaded.dividends("2021-01-01", "2021-12-31"),
+                             [{"date": "2021-06-15", "symbol": "SPY", "net_amount": 25.50}])
+
+            legacy_path = Path(tmp) / "legacy.json"
+            legacy_path.write_text(json.dumps({
+                "cash": 500.0, "holdings": {}, "orders": {}, "marks": {}, "last_session": None,
+            }))
+            legacy = FakeBroker.load(legacy_path)
+            self.assertEqual(legacy.dividends("2021-01-01", "2021-12-31"), [])
+
+    def test_alpaca_adapter_dividends_pagination(self):
+        page1 = [
+            {"id": f"id-{i}", "activity_type": "DIV", "date": "2021-06-15", "symbol": "SPY", "net_amount": "1.00"}
+            for i in range(100)
+        ]
+        page2 = [
+            {"id": "id-100", "activity_type": "DIV", "date": "2021-09-15", "symbol": "SPY", "net_amount": "20.00"},
+            {"id": "id-101", "activity_type": "DIVNRA", "date": "2021-09-15", "symbol": "SPY", "net_amount": "-3.00"},
+        ]
+
+        class StubClient:
+            _base_url = PAPER_URL
+
+            def __init__(self):
+                self.calls = []
+
+            def get(self, path, data):
+                self.calls.append((path, dict(data)))
+                return page1 if "page_token" not in data else page2
+
+        stub = StubClient()
+        broker = AlpacaPaperBroker("key", "secret", client=stub)
+        items = broker.dividends("2021-01-01", "2021-12-31")
+        self.assertEqual(len(items), 102)
+        self.assertEqual(len(stub.calls), 2)
+        self.assertNotIn("page_token", stub.calls[0][1])
+        self.assertEqual(stub.calls[1][1]["page_token"], "id-99")
+        self.assertAlmostEqual(sum(x["net_amount"] for x in items), 117.0)
+
+    def test_dividends_data_load_respects_holdout_lock(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "SPY.csv"
+            p.write_text(
+                "ex_date,dividend,prev_close,yield\n"
+                "2023-12-15,1.50,470.0,0.00319\n"
+                "2024-03-15,1.60,510.0,0.00314\n",
+                encoding="utf-8",
+            )
+            df = div_data.load("SPY", div_dir=Path(tmp))
+            self.assertEqual(len(df), 1)
+            self.assertLessEqual(df.index.max(), splits.LAST_VISIBLE_DATE)
 
 
 if __name__ == "__main__":

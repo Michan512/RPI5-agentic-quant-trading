@@ -36,6 +36,7 @@ class FakeBroker:
         self._submits = 0
         self.last_session: str | None = None    # date of the last open simulated
         self._ids = itertools.count(1)
+        self.dividend_log: list[dict] = []
 
     # ---- failure injection -------------------------------------------------
     def fail_on_submit(self, call_number: int, mode: str) -> None:
@@ -74,6 +75,17 @@ class FakeBroker:
     def get_order(self, client_order_id) -> dict | None:
         o = self.orders.get(client_order_id)
         return dict(o) if o else None
+
+    def credit_dividend(self, date: str, symbol: str, net_amount: float) -> None:
+        self.cash += float(net_amount)
+        self.dividend_log.append({
+            "date": str(date)[:10],
+            "symbol": symbol,
+            "net_amount": float(net_amount),
+        })
+
+    def dividends(self, start: str, end: str) -> list[dict]:
+        return [dict(d) for d in self.dividend_log if start <= d["date"] <= end]
 
     # ---- simulation --------------------------------------------------------
     def open_session(self, opens: dict[str, float], session: str | None = None) -> list[dict]:
@@ -120,7 +132,8 @@ class FakeBroker:
     def save(self, path: Path) -> None:
         path.write_text(json.dumps({"cash": self.cash, "holdings": self.holdings,
                                     "orders": self.orders, "marks": self.marks,
-                                    "last_session": self.last_session}, indent=2))
+                                    "last_session": self.last_session,
+                                    "dividend_log": self.dividend_log}, indent=2))
 
     @classmethod
     def load(cls, path: Path) -> "FakeBroker":
@@ -129,5 +142,6 @@ class FakeBroker:
             d = json.loads(path.read_text())
             b.cash, b.holdings, b.orders, b.marks = d["cash"], d["holdings"], d["orders"], d["marks"]
             b.last_session = d.get("last_session")
+            b.dividend_log = list(d.get("dividend_log", []))
             b._ids = itertools.count(len(b.orders) + 1)
         return b

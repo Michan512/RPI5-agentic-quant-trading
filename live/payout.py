@@ -1,17 +1,19 @@
 """
-Yearly profit payout rule for the live trading engine (owner, 2026-12-05: yearly pays the
-most in the historical study, research/trials/payout_study.md).
+Yearly profit & dividend payout rule for the live trading engine (owner, 2026-12-05:
+yearly pays the most in the historical study, research/trials/payout_study.md).
 
-Once a year, on the last trading day of the year (after the close), if the
-effective account value is above the floor (the total money the owner has
-deposited), the excess is set aside as a profit payout:
-  - Recorded as a negative cash flow ("payout") and added to `payout_held`.
-  - Effective account = broker equity - held; effective cash = broker cash - held.
-  - Because effective cash is now negative, the engine sells just enough shares
-    at the next open to raise that cash.
-  - If the account is at or below the floor (or excess < min_payout), nothing is
-    sold or paid. It never sells to pay out a loss and never touches deposited
-    money.
+Once a year, on the last trading day of the year (after the close), pay the LARGER of:
+  (a) Profit above the floor (the total money the owner has deposited):
+      - Recorded as a negative cash flow ("payout") and added to `payout_held`.
+      - Effective account = broker equity - held; effective cash = broker cash - held.
+      - Because effective cash is now negative, the engine sells just enough shares
+        at the next open to raise that cash.
+  (b) Dividends received in that calendar year (net of US withholding tax), capped
+      at effective cash available (when `pay_dividends` is enabled and >= `min_payout`):
+      - Never sells shares below the floor: comes strictly from cash already in the
+        account.
+  - If neither reaches `min_payout`, nothing is sold or paid. It never sells to pay
+    out a loss and never touches deposited money.
 
 On a paper account (Alpaca paper), money cannot be withdrawn, so payouts stay in
 the broker's cash as `held` while the engine treats them as gone. On a future
@@ -47,6 +49,7 @@ class PayoutSettings:
     enabled: bool = True
     frequency: str = "yearly"           # "yearly" | "monthly" | "weekly"
     min_payout: float = 20.0
+    pay_dividends: bool = True
     shortfall_tolerance_frac: float = 0.005
     shortfall_tolerance_min: float = 5.0
 
@@ -93,6 +96,38 @@ def decide(equity_eff: float, floor_value: float, settings: PayoutSettings = DEF
     return math.floor((excess + 1e-9) * 100) / 100.0
 
 
+def dividends_received(broker, ds: str) -> float:
+    """Net cash dividends credited in ds's calendar year up to ds (never negative)."""
+    year = ds[:4]
+    items = broker.dividends(f"{year}-01-01", ds)
+    total = sum(float(x["net_amount"]) for x in items)
+    return max(0.0, total)
+
+
+def amount_due(
+    equity_eff: float,
+    cash_eff: float,
+    floor_value: float,
+    dividends_year: float,
+    settings: PayoutSettings = DEFAULT_PAYOUT,
+) -> tuple[float, str]:
+    """Return (amount, source) where source is 'profit', 'dividends', or 'none'."""
+    if not settings.enabled:
+        return (0.0, "none")
+    profit = decide(equity_eff, floor_value, settings)
+    div_part = 0.0
+    if settings.pay_dividends and dividends_year > 0:
+        avail = min(dividends_year, max(cash_eff, 0.0))
+        div_part = math.floor((avail + 1e-9) * 100) / 100.0
+        if div_part < settings.min_payout:
+            div_part = 0.0
+    if profit >= div_part and profit > 0:
+        return (profit, "profit")
+    if div_part > 0:
+        return (div_part, "dividends")
+    return (0.0, "none")
+
+
 def is_payout_day(d: pd.Timestamp, settings: PayoutSettings = DEFAULT_PAYOUT) -> bool:
     """True if d is the last trading day of the payout period."""
     d = pd.Timestamp(d).normalize()
@@ -105,8 +140,15 @@ def is_payout_day(d: pd.Timestamp, settings: PayoutSettings = DEFAULT_PAYOUT) ->
     return bool(is_rebalance_day(days, i, settings.frequency))
 
 
-def record_payout(ledger: Ledger, ds: str, amount: float) -> bool:
-    """Record a profit payout for date ds (idempotent per day)."""
+def record_payout(
+    ledger: Ledger,
+    ds: str,
+    amount: float,
+    source: str = "profit",
+    dividends: float = 0.0,
+    equity_eff: float | None = None,
+) -> bool:
+    """Record a profit or dividend payout for date ds (idempotent per day)."""
     if ledger.get_value("payout_last_date") == ds:
         return False
     floor_val = floor(ledger)
@@ -114,14 +156,26 @@ def record_payout(ledger: Ledger, ds: str, amount: float) -> bool:
     ledger.add_cash_flow(ds, -amount, "payout")
     ledger.set_value("payout_held", new_held)
     ledger.set_value("payout_last_date", ds)
-    ledger.log_event(
-        ds,
-        "info",
-        "payout",
-        f"Profit payout ${amount:,.2f} set aside (account ${floor_val + amount:,.2f} above the "
-        f"${floor_val:,.2f} floor). It is sold at the next open; withdraw it once the sale settles "
-        f"(about 2 trading days). Paper account: the money stays in the account, counted as paid out.",
-    )
+    ledger.set_value("payout_last_source", source)
+    eq_shown = equity_eff if equity_eff is not None else floor_val + amount
+    if source == "dividends":
+        why = (f"the account (${eq_shown:,.2f}) is not above the ${floor_val:,.2f} floor"
+               if eq_shown <= floor_val else
+               f"the profit above the ${floor_val:,.2f} floor (${eq_shown - floor_val:,.2f}) is smaller")
+        msg = (
+            f"Dividend payout ${amount:,.2f} set aside: {why}, so this year's dividends "
+            f"(${dividends:,.2f} received, after US tax) are paid instead. Nothing is sold: it comes "
+            f"from cash. Paper account: the money stays in the account, counted as paid out."
+        )
+    else:
+        msg = (
+            f"Profit payout ${amount:,.2f} set aside (account ${eq_shown:,.2f} above the "
+            f"${floor_val:,.2f} floor). It is sold at the next open; withdraw it once the sale settles "
+            f"(about 2 trading days). Paper account: the money stays in the account, counted as paid out."
+        )
+        if dividends > 0:
+            msg += f" Dividends received this year: ${dividends:,.2f} (included in the account value)."
+    ledger.log_event(ds, "info", "payout", msg)
     return True
 
 
@@ -178,7 +232,7 @@ def shortfall(
     return max(0.0, held(ledger) - broker_cash)
 
 
-def _print_status(ledger: Ledger) -> None:
+def _print_status(ledger: Ledger, settings: PayoutSettings = DEFAULT_PAYOUT) -> None:
     fl = floor(ledger)
     hd = held(ledger)
     pt = paid_total(ledger)
@@ -189,6 +243,7 @@ def _print_status(ledger: Ledger) -> None:
     print(f"Held (to withdraw):  ${hd:,.2f}")
     print(f"Total paid out:      ${pt:,.2f}")
     print(f"Payouts paused:      {'yes' if paused else 'no'}")
+    print(f"Pays dividends:      {'yes' if settings.pay_dividends else 'no'}")
     if hist:
         last_day, last_eq = hist[-1]
         excess = last_eq - fl

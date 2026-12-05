@@ -144,9 +144,14 @@ class DailyEngine:
             and payout.is_payout_day(d, self.payout)
         ):
             if L.get_value("payout_last_date") != ds:
-                amt = payout.decide(eq_eff, payout.floor(L), self.payout)
+                try:
+                    div = payout.dividends_received(self.broker, ds)
+                except Exception as e:
+                    L.log_event(ds, "warning", "dividends_unavailable", f"{type(e).__name__}: {e}")
+                    div = 0.0
+                amt, source = payout.amount_due(eq_eff, cash_eff, payout.floor(L), div, self.payout)
                 if amt > 0:
-                    payout.record_payout(L, ds, amt)
+                    payout.record_payout(L, ds, amt, source=source, dividends=div, equity_eff=eq_eff)
         held1 = payout.held(L)
         eq_eff = acct.equity - held1
         cash_eff = acct.cash - held1
@@ -361,6 +366,9 @@ class DryRunBroker:
 
     def get_order(self, cid):
         return self.inner.get_order(cid)
+
+    def dividends(self, start: str, end: str) -> list[dict]:
+        return self.inner.dividends(start, end)
 
     def submit_order(self, symbol, side, client_order_id, notional=None, qty=None):
         amount = f"${notional:,.2f}" if notional is not None else f"{qty:.6f} sh"

@@ -107,6 +107,36 @@ class AlpacaPaperBroker:
             raise
         return self._order_dict(o)
 
+    def dividends(self, start: str, end: str) -> list[dict]:
+        activity_types = "DIV,DIVCGL,DIVCGS,DIVNRA,DIVROC,DIVTXEX,DIVWH"
+        page_size = 100
+        out: list[dict] = []
+        page_token: str | None = None
+        for _ in range(20):
+            params: dict[str, object] = {
+                "activity_types": activity_types,
+                "after": start,
+                "until": end,
+                "direction": "asc",
+                "page_size": page_size,
+            }
+            if page_token is not None:
+                params["page_token"] = page_token
+            items = self._call(self._client.get, "/account/activities", params)
+            if not items:
+                break
+            for item in items:
+                out.append({
+                    "date": str(item["date"])[:10],
+                    "symbol": item.get("symbol", ""),
+                    "net_amount": float(item["net_amount"]),
+                    "type": item["activity_type"],
+                })
+            if len(items) < page_size:
+                break
+            page_token = items[-1]["id"]
+        return out
+
     @staticmethod
     def _order_dict(o) -> dict:
         status = str(getattr(o.status, "value", o.status)).lower()
