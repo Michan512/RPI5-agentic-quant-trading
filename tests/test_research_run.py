@@ -29,6 +29,25 @@ class ResearchRun(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(awake, [True, False])
 
+    def test_no_network_skips_every_step(self):
+        calls = []
+        with mock.patch.object(RR, "keep_awake", return_value=True), \
+             mock.patch.object(RR, "network_ready", return_value=False), \
+             mock.patch.object(RR.subprocess, "run", side_effect=lambda cmd: calls.append(cmd)):
+            self.assertEqual(RR.main(["10", "6"]), RR.NO_NETWORK_EXIT)
+        self.assertEqual(calls, [])              # no drill round can be recorded as dirty
+
+    def test_network_ready_retries_until_dns_works(self):
+        tries = iter([OSError("no dns"), OSError("no dns"), None, None])
+
+        def resolve(host, port):
+            e = next(tries)
+            if e:
+                raise e
+        self.assertTrue(RR.network_ready(wait_s=60, resolve=resolve, sleep=lambda s: None))
+        self.assertFalse(RR.network_ready(wait_s=0, resolve=lambda h, p: (_ for _ in ()).throw(OSError()),
+                                          sleep=lambda s: None))
+
     def test_bad_arguments(self):
         self.assertEqual(RR.main(["10"]), 2)
 

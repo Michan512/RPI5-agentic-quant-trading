@@ -10,14 +10,18 @@ Not trials, and not a gate check (that needs the owner).
 
 | Set | Trials | Period | PBO | Pick's Sharpe: chosen half -> other half | Other half, all trials (median) | Pick beats SPY (return) | Pick's excess over SPY/yr (median) |
 |---|---|---|---|---|---|---|---|
-| All trials covering 2007–2023 | 21 | 2007–2023 | **14%** | 1.18 -> 0.93 | 0.74 | 85% | +6.9% |
-| All trials incl. late starters, 2010–2023 | 22 | 2010–2023 | **1%** | 1.30 -> 1.13 | 0.84 | 99% | +4.9% |
-| Agent-written trials only (2007–2023) | 12 | 2007–2023 | **1%** | 1.16 -> 1.01 | 0.82 | 100% | +7.2% |
-| Trials holding no single stocks (2007–2023) | 14 | 2007–2023 | **45%** | 0.97 -> 0.65 | 0.64 | 10% | -4.8% |
+| All trials covering 2007–2023 | 29 | 2007–2023 | **14%** | 1.18 -> 0.92 | 0.71 | 84% | +6.8% |
+| All trials incl. late starters, 2010–2023 | 30 | 2010–2023 | **2%** | 1.30 -> 1.13 | 0.80 | 98% | +4.9% |
+| Agent-written trials only (2007–2023) | 20 | 2007–2023 | **3%** | 1.16 -> 0.99 | 0.75 | 96% | +7.0% |
+| Trials holding no single stocks (2007–2023) | 22 | 2007–2023 | **51%** | 0.99 -> 0.62 | 0.65 | 14% | -3.1% |
 
 ## Which trial gets picked
 
 - **All trials covering 2007–2023** (12,870 splits of 16 blocks): #16 ew_stocks_gold_balance 42%, #14 ew_stocks_drawdown_budget 29%, #7 trend_sixty_forty 13%, #18 momentum_buffer_gold_sleeve 11%
-- **All trials incl. late starters, 2010–2023** (12,870 splits of 16 blocks): #16 ew_stocks_gold_balance 53%, #14 ew_stocks_drawdown_budget 26%, #18 momentum_buffer_gold_sleeve 11%, #15 residual_momentum_top8_buffer 4%
-- **Agent-written trials only (2007–2023)** (12,870 splits of 16 blocks): #16 ew_stocks_gold_balance 44%, #14 ew_stocks_drawdown_budget 38%, #18 momentum_buffer_gold_sleeve 15%, #13 vol_scaled_momentum_buffer 1%
-- **Trials holding no single stocks (2007–2023)** (12,870 splits of 16 blocks): #7 trend_sixty_forty 52%, #10 sector_low_vol 33%, #9 sector_momentum_buffer 4%, #8 vol_target_15 3%
+- **All trials incl. late starters, 2010–2023** (12,870 splits of 16 blocks): #16 ew_stocks_gold_balance 52%, #14 ew_stocks_drawdown_budget 26%, #18 momentum_buffer_gold_sleeve 11%, #15 residual_momentum_top8_buffer 4%
+- **Agent-written trials only (2007–2023)** (12,870 splits of 16 blocks): #16 ew_stocks_gold_balance 44%, #14 ew_stocks_drawdown_budget 36%, #18 momentum_buffer_gold_sleeve 14%, #29 trend_aware_stop_cooloff 3%
+- **Trials holding no single stocks (2007–2023)** (12,870 splits of 16 blocks): #7 trend_sixty_forty 37%, #10 sector_low_vol 26%, #27 curve_gated_trend_10m 14%, #29 trend_aware_stop_cooloff 10%
+
+## Notes on the rebuild
+
+- #23 spy_trailing_stop_10: not rebuilt (ValueError: not enough values to unpack (expected 2, got 1))
