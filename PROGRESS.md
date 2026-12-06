@@ -26,6 +26,8 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 
 ## Next step
 
+**Day trading (2026-12-06):** phase 2 engine done on synthetic data. Waiting on (1) the owner: run the minute downloader on the Pi (`live-v7`) and copy the files over; (2) the owner's call on replacing the matched plain trade (see session 13). Then phase 3: run the 4 setups, log 4 trials, write `research/trials/intraday_round1.md`.
+
 **Owner decisions, 2026-11-28:**
 1. Build stage B fully. The owner's view: LLM agents are the quants. They research, write code, backtest and trade actively, including deciding when to sell even if the base case is buy-and-hold.
 2. Use a custom loop that borrows RD-Agent's design.
@@ -50,6 +52,12 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-06 (session 13): day trading phase 0 + phase 2 (engine)
+- **Owner confirmed phase 0:** costs 1 bp + 5 bp per side decide pass/fail (double cost also shown); a SPY/QQQ-only line at 1+1 bp is information only. Screen unchanged (but see the open question below). Alpaca cash-vs-margin / under-$25k rules: still the owner's check.
+- **Released `live-v7`** (payout + dividends + minute-bar downloader), after 244/244 tests passed. (The remote had a LICENSE edit made on GitHub; rebased onto it.) **Owner on the Pi:** after the update, run `deploy/fetch_minute_bars.py` in tmux (first `--symbols SPY --years 2016` as a smoke test), then copy `~/minute_bars/` to `research/data/raw/minute/` along with `universe_2016_alpaca.json`.
+- **Phase 2 built** (Gemini 4 Hydrogen from Claude's spec; Claude reviewed and fixed): `research/intraday/settings.py` (25% slots, max 4 a day, flat 15:55), `setups.py` (ORB, gap-down fade, VWAP reversion, intraday momentum; each `decide()` sees only bars up to the decision), `engine.py` (session calendar from SPY's bars; no trades on early-close days; next-bar-open fills; slot allocation by entry time then 2015-volume rank; per-side costs; matched plain trade; yearly summary), 14 tests. Rules settled before any data: momentum exits at 15:55 (the global flat rule wins over "sell at the close"); gap fade and momentum decide at the first bar at or after 09:34 / 15:29. Claude's spec said "last bar <= 09:34", which peeks (it needs the next bar to know); the executor's exact-bar version was causal but skipped minutes with no trades, so Claude changed it. Fixed a wrong test (the VWAP hand case's price snapped back above VWAP). Mutation check: the look-ahead test catches both the "last bar <= 09:34" peek and a final-close peeker. Speed: ~0.7 s per setup for 10 symbols x 250 days.
+- **Found on synthetic noise (open owner question):** the matched plain trade (buy the same stock at 09:30 on the same days) has look-ahead for setups that pick days by intraday moves. On random prices ORB's matched trade made +134%/yr and VWAP's −95%. It's only fair for gap fade. Claude's recommendation: replace it with an **exposure-matched intraday hold** (the same symbols' open->15:55 return on every session day, scaled to the setup's average invested share), which is causal. It needs the owner's OK, since it changes a fixed screen; it must be decided before the data arrives.
 
 ### 2026-12-05 (session 12): yearly profit payout; day-trading plan proposed
 - Owner wants money out of the account now and then. Agreed design (owner): **profits only above a floor** = money deposited ($5,000). Never sells while below it; fixed code, no LLM. Owner picked **yearly** (last trading day of the year) after the study showed less frequent checks pay slightly more: 2007-2023 total delivered (paid + end) monthly $12,805, quarterly $12,941, half-year $13,126, yearly $13,499, vs never paying $23,175. Payouts are lumpy: 2008-2011 paid $0 (the account was below the floor). Yearly also means every sale is of shares held >12 months (CGT discount; confirm with a tax agent).
