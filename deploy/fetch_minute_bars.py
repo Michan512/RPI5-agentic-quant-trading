@@ -12,9 +12,9 @@ else the first 20 trading days of January 2016, the same window for every name. 
 ETFs are written to <out>/universe_2016_alpaca.json and used for the download. Copy that file back
 with the bars. --skip-rank uses the laptop's Yahoo-ranked list instead.
 
-How to run on the Pi (in tmux or with nohup):
-    cd ~/<repo> && .venv/bin/python deploy/fetch_minute_bars.py --symbols SPY --years 2016
-    cd ~/<repo> && .venv/bin/python deploy/fetch_minute_bars.py
+How to run on the Pi (in tmux or with nohup), as a module so the repo root is importable:
+    cd ~/trading && .venv/bin/python -m deploy.fetch_minute_bars --symbols SPY --years 2016
+    cd ~/trading && .venv/bin/python -m deploy.fetch_minute_bars
 
 Output:
     ~/minute_bars/<SYMBOL>/<YEAR>.csv.gz  (override with --out)
