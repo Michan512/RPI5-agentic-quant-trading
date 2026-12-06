@@ -21,7 +21,9 @@ everything else (costs always on, the 2024+ holdout locked, every attempt logged
   a day; at most 25% of the account in one stock, 100% in total; each dollar used once a day (works in a
   cash account with T+1 settlement and doesn't depend on the pattern-day-trader rule).
 - **Costs:** 1 bp fee + 5 bp slippage per side (the daily engine's owner-set values), and every result
-  also shown at double cost. (Owner to confirm, since it's a new engine setting.)
+  also shown at double cost. **Confirmed by the owner 2026-12-06.** These costs decide pass/fail. The
+  report also shows SPY/QQQ-only trades at 1 bp + 1 bp per side as an information line; it never
+  counts toward the screen.
 - **The four setups** (parameters fixed now; any change is a new trial):
   1. **Opening-range breakout:** range = 09:30-10:00 high/low. Buy when a bar closes above the range
      high between 10:00 and 15:00. Stop: a bar closes below the range low. Else exit at 15:55.
@@ -44,7 +46,9 @@ everything else (costs always on, the 2024+ holdout locked, every attempt logged
 
 0. **Owner checks:** confirm the cost setting and the screen above; check Alpaca's current
    day-trading rules for accounts under $25,000 (FINRA has been revising the pattern-day-trader rule)
-   and whether the account is cash or margin.
+   and whether the account is cash or margin. *Costs and screen confirmed 2026-12-06; the downloader
+   ships to the Pi as `live-v7`. The Alpaca account-type check is still with the owner (the
+   one-dollar-once-a-day rule keeps the backtest valid either way).*
 1. **Universe + data.** Laptop: build the frozen 2016 list (`research/intraday/universe.py`, public index
    history + Yahoo daily volume) -> `research/intraday/universe_2016.json`. Pi: a one-off downloader in
    `deploy/` (uses the Pi's own paper keys; data API only, never orders) fetches 1-minute bars
