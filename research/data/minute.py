@@ -12,6 +12,7 @@ a module inside research.gates.
 from __future__ import annotations
 
 import inspect
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -43,6 +44,24 @@ def _resolve_symbol_dir(symbol: str, minute_dir: Path) -> Path:
         f"Minute data folder not found for {symbol!r} in {minute_dir}. "
         f"Fetch on the Pi with deploy/fetch_minute_bars.py and copy to {minute_dir}."
     )
+
+
+def _first_gap_year(symbol_dir: Path, minute_dir: Path) -> int | None:
+    """
+    The first year the downloader found empty AFTER a year with data (missing.json), or None.
+
+    Files for later years are ignored: a ticker can be reissued to a different company years after
+    the original was acquired or delisted (EMC: bought by Dell in 2016, symbol reused in 2023).
+    """
+    path = minute_dir / "missing.json"
+    if not path.exists():
+        return None
+    missing = json.loads(path.read_text(encoding="utf-8")).get(symbol_dir.name, [])
+    have = sorted(int(f.name.split(".")[0]) for f in symbol_dir.glob("*.csv.gz") if f.name.split(".")[0].isdigit())
+    if not have:
+        return None
+    gaps = sorted(int(y) for y in missing if int(y) > have[0])
+    return gaps[0] if gaps else None
 
 
 def _to_ny_timestamp(val) -> tuple[pd.Timestamp, bool]:
@@ -101,8 +120,11 @@ def load_minute(
     last_inclusive = end_exclusive - pd.Timedelta(seconds=1)
     years = range(start_ts.year, last_inclusive.year + 1)
 
+    gap_year = _first_gap_year(sym_dir, Path(minute_dir))
     frames: list[pd.DataFrame] = []
     for year in years:
+        if gap_year is not None and year > gap_year:
+            continue
         path = sym_dir / f"{year}.csv.gz"
         if not path.exists():
             continue

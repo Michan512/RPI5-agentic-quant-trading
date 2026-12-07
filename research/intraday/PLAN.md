@@ -71,3 +71,12 @@ everything else (costs always on, the 2024+ holdout locked, every attempt logged
 - Free data has no minute bars for companies that later disappeared; those names are reported as missing.
 - Minute data starts in 2016, so the research period is 4 years (the daily work has 13).
 - Fills at the next bar's open ignore queueing and partial fills; the double-cost run is the margin of safety.
+- Minute bars are adjusted for splits but not for spin-offs, share-class distributions or dividends, so those
+  days look like overnight gaps (largest in the data: RTX 2020-04-03, ~-70%, Carrier/Otis spin-off;
+  UA 2016-04-08, ~-47%, class C shares). Only the gap-down fade reacts to them; the report counts its trades
+  on known event days separately. No special handling (decided 2026-12-07, before any result).
+- Reused tickers: a symbol's data stops at its first empty year (EMC after 2016, DOW after Aug 2017); both the
+  downloader and the loader enforce this. EMC's 2023-2025 files (a different company) are in
+  `research/data/raw/minute_quarantine/`.
+- Universe correction before any result (2026-12-07): DOW replaces HON; see `corrections` in
+  `research/intraday/universe_2016_alpaca.json`. 15 candidates have no Alpaca data and are reported as missing.

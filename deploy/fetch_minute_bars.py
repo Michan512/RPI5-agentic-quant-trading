@@ -112,6 +112,10 @@ def rank_with_alpaca(client, universe: dict, sleep: Callable[[float], None] = ti
         start, end, label, min_rows = datetime(2016, 1, 1, tzinfo=utc), datetime(2016, 2, 2, tzinfo=utc), \
             "first 20 trading days of January 2016 (Alpaca has no 2015 bars)", 15
     frames = _daily_frames(client, cands, start, end, sleep)
+    # A multi-symbol request can return no rows for a symbol that a single-symbol request does return
+    # (DOW, January 2016), so every symbol absent from the batch results is asked for on its own.
+    for sym in [c for c in cands if c not in frames]:
+        frames.update(_daily_frames(client, [sym], start, end, sleep))
     ranked, missing = [], []
     for sym in cands:
         df = frames.get(sym)
@@ -266,10 +270,18 @@ def fetch_all(
         sym_dir.mkdir(parents=True, exist_ok=True)
         sym_written = 0
         sym_rows = 0
+        # Reused-ticker guard: once a symbol has had data and then a whole year comes back empty
+        # (acquired or delisted), later years are never fetched. A ticker can be reissued to a
+        # different company years later (EMC: Dell bought it in 2016; the symbol was reused in 2023).
+        seen_data = False
+        gap_after_data = False
 
-        for year in years:
+        for year in sorted(years):
             dest = sym_dir / f"{year}.csv.gz"
+            if gap_after_data:
+                continue
             if dest.exists():
+                seen_data = True
                 files_skipped += 1
                 total_bytes += dest.stat().st_size
                 continue
@@ -291,6 +303,8 @@ def fetch_all(
 
             norm_df = _normalise_bars_df(raw_df, sym)
             if norm_df.empty:
+                if seen_data:
+                    gap_after_data = True
                 yr_list = missing.setdefault(sym, [])
                 if year not in yr_list:
                     yr_list.append(year)
@@ -300,6 +314,7 @@ def fetch_all(
                 tmp = sym_dir / f".{dest.name}.tmp"
                 norm_df.to_csv(tmp, index=False, compression="gzip")
                 tmp.replace(dest)
+                seen_data = True
                 files_written += 1
                 sym_written += 1
                 rows = len(norm_df)

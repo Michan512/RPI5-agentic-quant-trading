@@ -26,13 +26,10 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 
 ## Next step
 
-**Day trading (paused 2026-12-07, resume here):** minute data downloaded and copied (session 14). Still to do, in order:
-1. Re-run the data scan (gaps > 5 trading days, overnight jumps outside 0.6-1.6x, thin days) over all 104 symbols, 2016-2023; it was stopped before finishing.
-2. **Reused tickers:** EMC (bought by Dell in Sep 2016) has files for 2023-2025 that belong to a different company, and 2023 is in the validation period. Move them out of `research/data/raw/minute/EMC/` (quarantine, don't delete) plus any others the scan finds; then make the downloader/loader stop a symbol at its first missing year so a re-download can't bring them back.
-3. Copy `research/data/raw/minute/universe_2016_alpaca.json` to `research/intraday/` and commit it (frozen list).
-4. Delete `~/minute_bars` and `~/minute_bars_fetch.log` on the Pi (the laptop copy was verified identical by checksum, all 972 files).
-5. Owner's call: replace the matched plain trade with the exposure-matched intraday hold (see session 13)? Decide before phase 3.
-6. Phase 3: run the 4 setups, log 4 trials, write `research/trials/intraday_round1.md`.
+**Day trading (2026-12-07):** data is clean and in place (session 14b). Next:
+1. **Owner's call:** replace the matched plain trade with the exposure-matched intraday hold (see session 13)? Decide before phase 3.
+2. Phase 3: run the 4 setups on `research/intraday/universe_2016_alpaca.json` (4 ETFs + 100 stocks), log 4 trials, write `research/trials/intraday_round1.md` (year by year, double cost, SPY/QQQ 1+1 bp info line, gap-fade trades on event days counted).
+3. The downloader fixes (reused-ticker guard, one-by-one retry) reach the Pi with the next `live-v*` tag; not urgent.
 
 **Owner decisions, 2026-11-28:**
 1. Build stage B fully. The owner's view: LLM agents are the quants. They research, write code, backtest and trade actively, including deciding when to sell even if the base case is buy-and-hold.
@@ -58,6 +55,12 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-07 (session 14b): minute data checked and cleaned
+- Scan of all symbols, 2016-2023 (trading gaps > 5 days, overnight jumps outside 0.6-1.6x, thin days). Found: **EMC** reused ticker (original bought by Dell 2016-09-07; data again from 2023 for a different company). OXY 2020-03-09 −42% is real (oil price war). RTX 2020-04-03 (−70%, Carrier/Otis spin-off) and UA 2016-04-08 (−47%, class C shares) are corporate actions the split adjustment misses: a known limit for the gap fade only (PLAN.md). BKNG/CMG have many minutes with no trades (high-priced in 2016); normal.
+- **Guards:** downloader stops a symbol at its first empty year after data; loader ignores files after the first gap year in `missing.json`. EMC 2023-2025 moved to `research/data/raw/minute_quarantine/` (not deleted).
+- **Ranker bug:** Alpaca's multi-symbol request returned no rows for some symbols that single requests return. All 16 "missing" names were checked one by one under their 2016 tickers: only **DOW** (Dow Chemical, $508M/day) is above the #100 cutoff (HON, $415M), so **DOW replaces HON** (recorded in the list's `corrections`; no results existed yet). DOW downloaded on the Pi for 2016-2018 only (data ends 2017-08-31, the DowDuPont merger; the 2019+ DOW is Dow Inc.). The ranker now retries batch-missing symbols one at a time (test added). 15 names reported as missing (STI, SNDK, TE have no data under any ticker).
+- Pi: `~/minute_bars` and the DOW download deleted after checksum checks (972 + 2 files identical). The trading timers were untouched.
 
 ### 2026-12-07 (session 14): Pi side of day trading (over SSH, owner gave full rights)
 - The Pi had already switched to `live-v7` at 04:00 (64/64 Pi tests). Downloader runs as `python -m deploy.fetch_minute_bars` (running the file by path can't import `live`; usage note fixed in the repo, not yet released).

@@ -123,6 +123,34 @@ class TestFetchMinuteBars(unittest.TestCase):
             self.assertEqual(sleeps, [10, 30, 0.35, 0.35, 10, 30, 90, 0.35])
 
 
+    def test_reused_ticker_guard_stops_after_first_empty_year(self):
+        # EMC pattern: data in 2016, acquired (2017 empty), symbol reissued later (2019 has data).
+        def handler(sym, year, attempt):
+            if year == 2016:
+                return _alpaca_df(sym, ["2016-01-04T14:30:00Z"])
+            if year == 2017:
+                return pd.DataFrame()
+            if year == 2019:
+                return _alpaca_df(sym, ["2019-01-03T14:30:00Z"])
+            raise AssertionError(f"unexpected call {(sym, year)}")
+
+        client = _StubClient(handler)
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            summary = fetch_all(client, symbols=["EMC"], years=[2016, 2017, 2018, 2019],
+                                out_dir=out_dir, sleep=lambda s: None)
+            self.assertEqual(client.calls, [("EMC", 2016), ("EMC", 2017)])
+            self.assertEqual(summary["written"], 1)
+            self.assertFalse((out_dir / "EMC" / "2019.csv.gz").exists())
+            self.assertEqual(json.loads((out_dir / "missing.json").read_text(encoding="utf-8")),
+                             {"EMC": [2017]})
+
+            # Resume: the guard also holds when the data year was already on disk.
+            client2 = _StubClient(handler)
+            fetch_all(client2, symbols=["EMC"], years=[2016, 2017, 2018, 2019],
+                      out_dir=out_dir, sleep=lambda s: None)
+            self.assertEqual(client2.calls, [("EMC", 2017)])
+
 class _DailyStub:
     """Daily bars: SPY has a full 2015; the others only January 2016 (as if Alpaca starts in 2016)."""
 
@@ -166,6 +194,25 @@ class TestRankWithAlpaca(unittest.TestCase):
         self.assertEqual(out["stocks"][0]["ticker_now"], "AAA")
         self.assertTrue(all(year == 2015 for _, year in stub.requests))
 
+
+    def test_symbol_missing_from_batch_is_asked_for_alone(self):
+        class _BatchDrops(_DailyStub):
+            # Multi-symbol requests leave out CCC; a single-symbol request returns it (the DOW case).
+            def get_stock_bars(self, req):
+                syms = req.symbol_or_symbols if isinstance(req.symbol_or_symbols, list) else [req.symbol_or_symbols]
+                if len(syms) > 1:
+                    saved = self.volumes.pop("CCC", None)
+                    try:
+                        return super().get_stock_bars(req)
+                    finally:
+                        if saved is not None:
+                            self.volumes["CCC"] = saved
+                return super().get_stock_bars(req)
+
+        stub = _BatchDrops({"SPY": 1e6, "AAA": 1e3, "BRK.B": 5e3, "CCC": 2e3}, has_2015=False)
+        out = rank_with_alpaca(stub, self.UNIVERSE, sleep=lambda s: None)
+        self.assertEqual([x["ticker_now"] for x in out["stocks"]], ["BRK-B", "CCC", "AAA"])
+        self.assertEqual(out["missing"]["tickers"], ["GONE"])
 
 class TestLoadMinute(unittest.TestCase):
     def _write_year(self, root: Path, symbol: str, year: int, timestamps_utc: list[str]) -> None:
@@ -244,3 +291,21 @@ class TestLoadMinute(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_files_after_a_gap_year_are_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._write_year(root, "EMC", 2016, ["2016-03-01T15:00:00Z"])
+            self._write_year(root, "EMC", 2019, ["2019-03-01T15:00:00Z"])   # reissued ticker
+            self._write_year(root, "PXD", 2016, ["2016-03-01T15:00:00Z"])
+            self._write_year(root, "PXD", 2017, ["2017-03-01T15:00:00Z"])
+            (root / "missing.json").write_text(json.dumps({"EMC": [2017, 2018], "PXD": [2025]}),
+                                               encoding="utf-8")
+            emc = load_minute("EMC", "2016-01-01", "2023-12-31", minute_dir=root)
+            self.assertEqual(list(emc.index.year.unique()), [2016])
+            pxd = load_minute("PXD", "2016-01-01", "2023-12-31", minute_dir=root)
+            self.assertEqual(list(pxd.index.year.unique()), [2016, 2017])
+            # No missing.json -> every file is read.
+            (root / "missing.json").unlink()
+            emc_all = load_minute("EMC", "2016-01-01", "2023-12-31", minute_dir=root)
+            self.assertEqual(list(emc_all.index.year.unique()), [2016, 2019])
