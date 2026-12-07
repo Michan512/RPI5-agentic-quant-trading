@@ -47,7 +47,7 @@ TRIAL_NAME = "intraday_xgb_v1"
 def _source_sha() -> str:
     h = hashlib.sha256()
     for mod in (F, M):
-        h.update(Path(mod.__file__).read_bytes())
+        h.update(Path(mod.__file__).read_bytes().replace(b"\r\n", b"\n"))   # same on any checkout
     return h.hexdigest()[:12]
 
 
