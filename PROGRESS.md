@@ -26,7 +26,13 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 
 ## Next step
 
-**Day trading (2026-12-06):** phase 2 engine done on synthetic data. Waiting on (1) the owner: run the minute downloader on the Pi (`live-v7`) and copy the files over; (2) the owner's call on replacing the matched plain trade (see session 13). Then phase 3: run the 4 setups, log 4 trials, write `research/trials/intraday_round1.md`.
+**Day trading (paused 2026-12-07, resume here):** minute data downloaded and copied (session 14). Still to do, in order:
+1. Re-run the data scan (gaps > 5 trading days, overnight jumps outside 0.6-1.6x, thin days) over all 104 symbols, 2016-2023; it was stopped before finishing.
+2. **Reused tickers:** EMC (bought by Dell in Sep 2016) has files for 2023-2025 that belong to a different company, and 2023 is in the validation period. Move them out of `research/data/raw/minute/EMC/` (quarantine, don't delete) plus any others the scan finds; then make the downloader/loader stop a symbol at its first missing year so a re-download can't bring them back.
+3. Copy `research/data/raw/minute/universe_2016_alpaca.json` to `research/intraday/` and commit it (frozen list).
+4. Delete `~/minute_bars` and `~/minute_bars_fetch.log` on the Pi (the laptop copy was verified identical by checksum, all 972 files).
+5. Owner's call: replace the matched plain trade with the exposure-matched intraday hold (see session 13)? Decide before phase 3.
+6. Phase 3: run the 4 setups, log 4 trials, write `research/trials/intraday_round1.md`.
 
 **Owner decisions, 2026-11-28:**
 1. Build stage B fully. The owner's view: LLM agents are the quants. They research, write code, backtest and trade actively, including deciding when to sell even if the base case is buy-and-hold.
@@ -52,6 +58,13 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-07 (session 14): Pi side of day trading (over SSH, owner gave full rights)
+- The Pi had already switched to `live-v7` at 04:00 (64/64 Pi tests). Downloader runs as `python -m deploy.fetch_minute_bars` (running the file by path can't import `live`; usage note fixed in the repo, not yet released).
+- Alpaca ranked all 509 candidates on the first 20 trading days of Jan 2016 (it has no 2015 bars); 16 candidates have no Alpaca data (vs 113 missing on Yahoo). Top 5: AAPL, META, AMZN, MSFT, NFLX.
+- Full download: 104 symbols, 968 files, 107M rows, 1.8 GB, 0 errors, ~4 h. 11 symbols are partial because they were acquired or delisted (BRCM, BXLT, YHOO, TWX, AET, ESRX, APC, CELG, AGN, PXD, EMC). Copied to `research/data/raw/minute/` (1.4 MB/s over Tailscale); checksums identical. Loader check: SPY 2,012 days x 390 bars; holdout lock holds (data stops 2023-12-29).
+- Paper account (read-only check): **margin** (multiplier 2, shorting on). The Alpaca SDK says the pattern-day-trader fields were removed from Alpaca's responses on 2026-07-06 after FINRA's intraday-margin migration. The backtest keeps cash-account discipline anyway.
+- Found: reused ticker EMC (see Next step). Paused at the owner's request before the full data scan finished.
 
 ### 2026-12-06 (session 13): day trading phase 0 + phase 2 (engine)
 - **Owner confirmed phase 0:** costs 1 bp + 5 bp per side decide pass/fail (double cost also shown); a SPY/QQQ-only line at 1+1 bp is information only. Screen unchanged (but see the open question below). Alpaca cash-vs-margin / under-$25k rules: still the owner's check.
