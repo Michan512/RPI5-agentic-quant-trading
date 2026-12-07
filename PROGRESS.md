@@ -26,10 +26,10 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 
 ## Next step
 
-**Day trading (2026-12-07):** data is clean and in place (session 14b). Next:
-1. ~~Owner's call on the benchmark~~ **decided 2026-12-07: exposure-matched intraday hold** (built: `engine.exposure_matched_hold`, `run_setup()['hold']`; PLAN.md screen updated). **Waiting for the owner's go-ahead to run phase 3** (logs 4 trials, 31 -> 35).
-2. Phase 3: run the 4 setups on `research/intraday/universe_2016_alpaca.json` (4 ETFs + 100 stocks), log 4 trials, write `research/trials/intraday_round1.md` (year by year, double cost, SPY/QQQ 1+1 bp info line, gap-fade trades on event days counted).
-3. The downloader fixes (reused-ticker guard, one-by-one retry) reach the Pi with the next `live-v*` tag; not urgent.
+**Day trading: round 1 done (2026-12-07), none of the 4 setups passed** (`research/trials/intraday_round1.md`, trials 32-35). Open:
+1. **Owner decision before Sat 19 Dec 9:00 (next scheduled research session):** gate 1's luck test takes the spread of every trial's Sharpe. The intraday trials' Sharpes (down to -10, mostly cost drag) raise the luck bar from 0.49 to **3.70** at 35 trials, so no daily strategy could pass gate 1, and the session submits screen-passers automatically (a holdout attempt would be spent for nothing). Claude's proposal (blocked by the auto-mode safety check as a change to the final test, so it needs the owner): keep counting intraday trials in n_trials (35, stricter) but leave them out of the Sharpe spread in `research/gates/gate1.py` `_trial_sharpes_daily()`. Alternatives: leave it (gate 1 effectively closed), or run the session with `--no-submit` until decided.
+2. Day trading: closed unless the owner wants a different idea family (e.g. fewer, rarer trades; the cost per round trip is the wall). The intraday paper phase is not needed.
+3. The downloader fixes reach the Pi with the next `live-v*` tag; not urgent.
 
 **Owner decisions, 2026-11-28:**
 1. Build stage B fully. The owner's view: LLM agents are the quants. They research, write code, backtest and trade actively, including deciding when to sell even if the base case is buy-and-hold.
@@ -55,6 +55,12 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-07 (session 14c): day-trading round 1 (owner: run it)
+- Owner chose the exposure-matched intraday hold as the timing benchmark (built + tested; PLAN.md screen updated). Dry run first, then logged: **trials 32 orb, 33 gap_fade, 34 vwap_rev, 35 intraday_mom. None passed; every check failed in both periods** except that vwap_rev beat its hold.
+- After costs: orb −28.6%/−28.2%, gap_fade −10.2%/−16.9%, vwap_rev −24.1%/−21.6%, intraday_mom −27.2%/−28.4% (research 2016-19 / validation 2020-23), vs SPY +14.7%/+12.1%. Before costs: −0.6% to −3.7%/yr in research, so the edge before costs is about zero, and the 0.12% round-trip cost several times a day costs ~7-30%/yr. Not one profitable calendar year for any setup. SPY/QQQ only at 1+1 bp: −3.1% to +0.3%. Intraday momentum (Gao et al. 2018) wasn't there in 2016-2023 even at minimal cost.
+- Runner: `python -m research.run_intraday_round1` (loads one symbol at a time, ~150 MB RAM, ~15 min; skips trials already logged). `run_overfit` skips intraday trials (different data). The agent prompt (`knowledge._fmt`) crashed on intraday trials (no turnover field): fixed, and intraday trials are labelled there.
+- Found: intraday Sharpes inflate gate 1's luck bar 7x (see Next step; owner decision pending).
 
 ### 2026-12-07 (session 14b): minute data checked and cleaned
 - Scan of all symbols, 2016-2023 (trading gaps > 5 days, overnight jumps outside 0.6-1.6x, thin days). Found: **EMC** reused ticker (original bought by Dell 2016-09-07; data again from 2023 for a different company). OXY 2020-03-09 −42% is real (oil price war). RTX 2020-04-03 (−70%, Carrier/Otis spin-off) and UA 2016-04-08 (−47%, class C shares) are corporate actions the split adjustment misses: a known limit for the gap fade only (PLAN.md). BKNG/CMG have many minutes with no trades (high-priced in 2016); normal.

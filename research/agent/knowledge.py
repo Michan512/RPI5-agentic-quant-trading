@@ -222,8 +222,12 @@ wrong. 2-5 sentences.</hypothesis>
 
 
 def _fmt(m: dict) -> str:
-    return (f"CAGR {m['cagr']:+.1%}, worst fall {m['max_drawdown']:.1%}, Sharpe {m['sharpe_rf0']:.2f}, "
-            f"turnover {m['turnover_one_way_per_year']:.0%}/yr")
+    out = f"CAGR {m['cagr']:+.1%}, worst fall {m['max_drawdown']:.1%}, Sharpe {m['sharpe_rf0']:.2f}"
+    if "turnover_one_way_per_year" in m:
+        out += f", turnover {m['turnover_one_way_per_year']:.0%}/yr"
+    elif "trades_per_year" in m:                       # intraday trials (1-minute bars) have no turnover
+        out += f", {m['trades_per_year']:.0f} trades/yr"
+    return out
 
 
 def research_state(max_trials: int = 60) -> str:
@@ -242,7 +246,8 @@ def research_state(max_trials: int = 60) -> str:
     for t in trials[-max_trials:]:
         r = t.get("results", {})
         res = "; ".join(f"{p} {_fmt(r[p])}" for p in PERIODS if p in r)
-        lines.append(f"#{t['trial_id']} {t['strategy']} ({t.get('author', 'human')}): {res}")
+        tag = " [day trading on 1-minute bars, 2016-2023]" if (t.get("extra") or {}).get("kind") == "intraday" else ""
+        lines.append(f"#{t['trial_id']} {t['strategy']} ({t.get('author', 'human')}){tag}: {res}")
         deep_line = (t.get("extra") or {}).get("deep_line")
         if deep_line:
             lines.append(f"   deep: {deep_line}")

@@ -96,6 +96,9 @@ def collect(refresh: bool = False, panel=None, skip_slow: bool = False) -> tuple
     got, problems = {}, []
     for t in sorted(read_trials(), key=lambda t: t["class"] in SLOW):
         label = f"#{t['trial_id']} {t['strategy']}"
+        if t.get("extra", {}).get("kind") == "intraday":
+            problems.append(f"{label}: intraday trial (1-minute bars, 2016-2023, own engine); not part of PBO")
+            continue
         cached = (CACHE / f"{t['trial_id']:03d}_{t['code_version']['strategy_source_sha256']}.json").exists()
         if skip_slow and t["class"] in SLOW and not (cached and not refresh):
             problems.append(f"{label}: skipped (slow to rebuild; run without --skip-slow to include it)")

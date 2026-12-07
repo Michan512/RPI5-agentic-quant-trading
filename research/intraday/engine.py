@@ -400,13 +400,8 @@ def summarize(result: IntradayResult, start: Any, end: Any) -> dict[str, Any]:
     }
 
 
-def intraday_hold_returns(
-    bars: pd.DataFrame,
-    calendar: pd.DataFrame,
-    fee_bps: float = FEE_BPS,
-    slippage_bps: float = SLIPPAGE_BPS,
-) -> pd.Series:
-    """Net return of buying one symbol at the 09:30 open and selling at the forced flat, per day.
+def hold_ratios(bars: pd.DataFrame, calendar: pd.DataFrame) -> pd.Series:
+    """Per day, forced-flat price / 09:30 open for one symbol (gross, before costs).
 
     Days without a 09:30 bar and early-close days are absent.
     """
@@ -415,8 +410,18 @@ def intraday_hold_returns(
         if int(day.times[0]) != 570:
             continue
         _, flat_price, _ = _forced_flat(day)
-        out[day.date] = float(trade_return(float(day.open[0]), flat_price, fee_bps, slippage_bps))
-    return pd.Series(out, dtype=float, name="ret")
+        out[day.date] = flat_price / float(day.open[0])
+    return pd.Series(out, dtype=float, name="ratio")
+
+
+def intraday_hold_returns(
+    bars: pd.DataFrame,
+    calendar: pd.DataFrame,
+    fee_bps: float = FEE_BPS,
+    slippage_bps: float = SLIPPAGE_BPS,
+) -> pd.Series:
+    """Net return of buying one symbol at the 09:30 open and selling at the forced flat, per day."""
+    return trade_return(1.0, hold_ratios(bars, calendar), fee_bps, slippage_bps).rename("ret")
 
 
 def exposure_matched_hold(
@@ -440,13 +445,31 @@ def exposure_matched_hold(
     No day is chosen with information from later in that day, so a setup beats it only if its timing
     adds something beyond being in the same stocks during the day.
     """
+    traded = set(allocated["symbol"]) if not allocated.empty else set()
+    ratios = {sym: hold_ratios(bars_by_symbol[sym], calendar) for sym in traded if sym in bars_by_symbol}
+    return exposure_matched_hold_from_ratios(allocated, ratios, sessions_index, avg_invested, fee_bps,
+                                             slippage_bps, cost_multiplier, initial_cash, name)
+
+
+def exposure_matched_hold_from_ratios(
+    allocated: pd.DataFrame,
+    ratios: dict[str, pd.Series],
+    sessions_index: pd.DatetimeIndex,
+    avg_invested: float,
+    fee_bps: float = FEE_BPS,
+    slippage_bps: float = SLIPPAGE_BPS,
+    cost_multiplier: float = 1.0,
+    initial_cash: float = INITIAL_CASH,
+    name: str = "",
+) -> IntradayResult:
+    """exposure_matched_hold from precomputed hold_ratios (lets a runner load one symbol at a time)."""
     eff_fee = fee_bps * cost_multiplier
     eff_slip = slippage_bps * cost_multiplier
     sessions = pd.DatetimeIndex(sessions_index, name="date").sort_values()
     weights = allocated["symbol"].value_counts() if not allocated.empty else pd.Series(dtype=float)
 
-    rets = {sym: intraday_hold_returns(bars_by_symbol[sym], calendar, eff_fee, eff_slip)
-            for sym in weights.index if sym in bars_by_symbol}
+    rets = {sym: trade_return(1.0, ratios[sym], eff_fee, eff_slip)
+            for sym in weights.index if sym in ratios}
     if rets:
         panel = pd.DataFrame(rets).reindex(sessions)
         w = pd.Series({sym: float(weights[sym]) for sym in panel.columns})
