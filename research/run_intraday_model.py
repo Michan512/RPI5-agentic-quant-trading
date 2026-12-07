@@ -1,7 +1,8 @@
 """
 Day-trading model, round 2 (research/intraday/MODEL_PLAN.md): walk-forward XGBoost on 1-minute bars.
 
-    python -m research.run_intraday_model              # build rows, train 84 monthly models, report (no logging)
+    python -m research.run_intraday_model              # build rows, train 84 monthly models, report (no logging);
+                                                       # a stopped run resumes from its last finished month
     python -m research.run_intraday_model --cached     # reuse the saved rows + predictions (no retraining)
     python -m research.run_intraday_model --cached --log   # log the one trial (only after the owner has seen it)
 
@@ -78,6 +79,34 @@ def build_dataset(symbols: list[str]) -> tuple[pd.DataFrame, dict[str, pd.Series
     rows["exit_reason"] = rows["exit_reason"].astype("category")
     rows = F.add_market_features(rows, market)
     return rows, ratios, cal
+
+
+def _save(obj, path: Path) -> None:
+    """Write-then-rename, so a killed run never leaves a half-written checkpoint."""
+    tmp = path.with_suffix(".tmp")
+    pd.to_pickle(obj, tmp)
+    tmp.replace(path)
+
+
+def train_with_checkpoints(rows: pd.DataFrame, months: list[str], path: Path, params: dict = M.XGB_PARAMS,
+                           min_train_months: int = M.MIN_TRAIN_MONTHS) -> pd.Series:
+    """M.walk_forward one month at a time, saving after each. Every month's model depends only on the
+    rows before it and a fixed seed, so the result equals a single uninterrupted call."""
+    done: dict[str, pd.Series] = pd.read_pickle(path) if path.exists() else {}
+    if done:
+        print(f"  resuming: {len(done)} of {len(months)} months already trained", flush=True)
+    for m in months:
+        if m in done:
+            continue
+        pr = M.walk_forward(rows, F.FEATURE_COLUMNS, m, m, params=params, min_train_months=min_train_months,
+                            progress=lambda msg: print("   ", msg, flush=True))
+        done[m] = pr.dropna()
+        _save(done, path)
+        gc.collect()
+    preds = pd.Series(np.nan, index=rows.index, dtype=float)
+    for pr in done.values():
+        preds.loc[pr.index] = pr
+    return preds
 
 
 def spy_buy_hold(panel, start: str, end: str) -> dict:
@@ -197,12 +226,18 @@ def main() -> None:
         rows, preds, ratios, cal = pd.read_pickle(cache_file)
     else:
         t0 = time.time()
-        print(f"building rows for {len(symbols)} symbols ...", flush=True)
-        rows, ratios, cal = build_dataset(symbols)
-        print(f"  {len(rows):,} rows in {time.time() - t0:.0f}s; training 84 monthly models ...", flush=True)
-        preds = M.walk_forward(rows, F.FEATURE_COLUMNS, FIRST_MONTH, LAST_MONTH,
-                               progress=lambda msg: print("   ", msg, flush=True))
-        pd.to_pickle((rows, preds, ratios, cal), cache_file)
+        rows_file = CACHE / f"{sha}_rows.pkl"
+        if rows_file.exists():
+            print("rows already built; loading them", flush=True)
+            rows, ratios, cal = pd.read_pickle(rows_file)
+        else:
+            print(f"building rows for {len(symbols)} symbols ...", flush=True)
+            rows, ratios, cal = build_dataset(symbols)
+            _save((rows, ratios, cal), rows_file)
+        months = [str(m) for m in pd.period_range(FIRST_MONTH, LAST_MONTH, freq="M")]
+        print(f"  {len(rows):,} rows in {time.time() - t0:.0f}s; training {len(months)} monthly models ...", flush=True)
+        preds = train_with_checkpoints(rows, months, CACHE / f"{sha}_months.pkl")
+        _save((rows, preds, ratios, cal), cache_file)
         print(f"  done in {time.time() - t0:.0f}s; cached to {cache_file.name}", flush=True)
 
     panel = load_panel()
