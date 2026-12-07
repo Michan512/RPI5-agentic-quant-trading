@@ -57,6 +57,43 @@ class Checkpoints(unittest.TestCase):
         self.assertGreater(int(whole.notna().sum()), 0)
         pd.testing.assert_series_equal(resumed, whole)
 
+    def test_row_building_resumes_after_the_last_saved_symbol(self):
+        rng = np.random.default_rng(5)
+        mins = np.arange(570, 960)
+
+        def bars(seed_px):
+            out = []
+            for d in pd.bdate_range("2016-01-04", periods=8):
+                c = seed_px * np.exp(np.cumsum(rng.normal(0, 0.0005, len(mins))))
+                idx = pd.DatetimeIndex(d + pd.to_timedelta(mins, "min")).tz_localize("America/New_York")
+                out.append(pd.DataFrame({"open": c, "high": c, "low": c, "close": c, "volume": 100.0,
+                                         "vwap": np.nan, "trade_count": 1}, index=idx))
+            return pd.concat(out)
+
+        data = {"SPY": bars(200.0), "QQQ": bars(100.0), "AAA": bars(50.0)}
+        symbols = list(data)
+        whole, ratios, _ = None, None, None
+        with mock.patch.object(R, "load_minute", lambda sym, *a: data[sym]):
+            whole, ratios, _ = R.build_dataset(symbols)
+        with tempfile.TemporaryDirectory() as d:
+            ck = Path(d) / "symbols"
+
+            def stops_at_aaa(sym, *a):
+                if sym == "AAA":
+                    raise KeyboardInterrupt
+                return data[sym]
+
+            with mock.patch.object(R, "load_minute", stops_at_aaa), self.assertRaises(KeyboardInterrupt):
+                R.build_dataset(symbols, ck)
+            self.assertEqual(sorted(f.name for f in ck.iterdir()), ["QQQ.pkl", "SPY.pkl"])
+            loaded = []
+            with mock.patch.object(R, "load_minute", lambda sym, *a: (loaded.append(sym), data[sym])[1]):
+                resumed, ratios2, _ = R.build_dataset(symbols, ck)
+            self.assertEqual(loaded, ["SPY", "AAA"])           # SPY once for the calendar, then only AAA
+        pd.testing.assert_frame_equal(resumed, whole)
+        for sym in symbols:
+            pd.testing.assert_series_equal(ratios[sym], ratios2[sym])
+
 
 if __name__ == "__main__":
     unittest.main()

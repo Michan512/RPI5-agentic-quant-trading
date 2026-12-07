@@ -28,7 +28,8 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 
 **Day trading: round 1 done (2026-12-07), none of the 4 setups passed** (`research/trials/intraday_round1.md`, trials 32-35). Open:
 1. ~~Gate 1 luck spread~~ **owner approved 2026-12-07:** intraday trials still count in n_trials (35) but are left out of the Sharpe spread (`gate1._trial_sharpes_daily`, test in `tests/test_gate1.py`). Luck bar 0.49 at 35 trials (was ~0.48 at 31; would have been 3.70). The 19 Dec session can submit to gate 1 as before.
-2. Day trading: closed unless the owner wants a different idea family (e.g. fewer, rarer trades; the cost per round trip is the wall). The intraday paper phase is not needed.
+2. **Round 2, one ML model (owner: go ahead, 2026-12-07): built, NO RESULTS YET.** Rules fixed first in `research/intraday/MODEL_PLAN.md`. Run `python -m research.run_intraday_model` (resumes after the last saved symbol or month; cache in `research/trials/runs/intraday_model/`), show the owner the report (`research/trials/intraday_model.md`), and only then log the one trial with `--cached --log`.
+2b. Round 1's setups: closed unless the owner wants a different idea family (e.g. fewer, rarer trades; the cost per round trip is the wall). The intraday paper phase is not needed.
 3. The downloader fixes reach the Pi with the next `live-v*` tag; not urgent.
 
 **Owner decisions, 2026-11-28:**
@@ -55,6 +56,10 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-07 (session 14d): day-trading model (round 2) built, not yet run to the end
+- Plan committed before any code. Features + walk-forward XGBoost + trading rule built by Gemini 4 Hydrogen from Claude's spec, reviewed by Claude; runner by Claude. Tests on synthetic data (causality, no training on the predicted month, a planted signal is learned).
+- Two full runs were stopped by Claude Code because the laptop was low on memory: the first after 53 of 84 monthly models, the second after 80+ of 104 symbols. Neither had saved anything, and no results were seen. The runner now saves every symbol and every month (tests: a resumed run equals an uninterrupted one). Building rows peaks at ~1 GB for one symbol; the training stage's peak is not measured.
 
 ### 2026-12-07 (session 14c): day-trading round 1 (owner: run it)
 - Owner chose the exposure-matched intraday hold as the timing benchmark (built + tested; PLAN.md screen updated). Dry run first, then logged: **trials 32 orb, 33 gap_fade, 34 vwap_rev, 35 intraday_mom. None passed; every check failed in both periods** except that vwap_rev beat its hold.

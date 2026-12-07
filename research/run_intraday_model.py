@@ -2,7 +2,7 @@
 Day-trading model, round 2 (research/intraday/MODEL_PLAN.md): walk-forward XGBoost on 1-minute bars.
 
     python -m research.run_intraday_model              # build rows, train 84 monthly models, report (no logging);
-                                                       # a stopped run resumes from its last finished month
+                                                       # a stopped run resumes from its last symbol or month
     python -m research.run_intraday_model --cached     # reuse the saved rows + predictions (no retraining)
     python -m research.run_intraday_model --cached --log   # log the one trial (only after the owner has seen it)
 
@@ -43,6 +43,7 @@ PERIODS = {"research": ("2017-01-01", "2019-12-31"), "validation": ("2020-01-01"
 MIN_POSITIVE_YEARS = {"research": 2, "validation": 3}
 MIN_CAGR = 0.05
 TRIAL_NAME = "intraday_xgb_v1"
+EXIT_REASONS = ["forced", "forced_lastbar", ""]
 
 
 def _source_sha() -> str:
@@ -52,33 +53,47 @@ def _source_sha() -> str:
     return h.hexdigest()[:12]
 
 
-def build_dataset(symbols: list[str]) -> tuple[pd.DataFrame, dict[str, pd.Series], pd.DataFrame]:
-    """Load one symbol at a time; return feature rows (with market features), hold ratios, calendar."""
+def build_dataset(symbols: list[str], ckpt_dir: Path | None = None
+                  ) -> tuple[pd.DataFrame, dict[str, pd.Series], pd.DataFrame]:
+    """Load one symbol at a time; return feature rows (with market features), hold ratios, calendar.
+
+    With ckpt_dir, each finished symbol is saved there and a stopped run skips it next time.
+    """
     cal = E.session_days(load_minute("SPY", DATA_START, DATA_END))
+    if ckpt_dir is not None:
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
     frames, ratios, market = [], {}, {}
+    n_rows = reused = 0
     for i, sym in enumerate(symbols, 1):
-        try:
-            bars = load_minute(sym, DATA_START, DATA_END)
-        except FileNotFoundError:
-            continue
-        if bars.empty:
-            continue
-        rows = F.build_rows(sym, bars, cal)
-        if sym in F.MARKET_SYMBOLS:
-            market[sym] = rows
-        rows["symbol"] = rows["symbol"].astype("category")
-        rows["exit_reason"] = rows["exit_reason"].astype("category")
-        frames.append(rows)
-        ratios[sym] = E.hold_ratios(bars, cal)
-        del bars
-        if i % 10 == 0:
+        ckpt = ckpt_dir / f"{sym}.pkl" if ckpt_dir is not None else None
+        if ckpt is not None and ckpt.exists():
+            rows, ratio = pd.read_pickle(ckpt)
+            reused += 1
+        else:
+            try:
+                bars = load_minute(sym, DATA_START, DATA_END)
+            except FileNotFoundError:
+                continue
+            if bars.empty:
+                continue
+            rows, ratio = F.build_rows(sym, bars, cal), E.hold_ratios(bars, cal)
+            del bars
             gc.collect()
-            print(f"    {i}/{len(symbols)} symbols, {sum(len(f) for f in frames):,} rows", flush=True)
+            if ckpt is not None:
+                _save((rows, ratio), ckpt)
+        if sym in F.MARKET_SYMBOLS:
+            market[sym] = rows[["date", "decision_minute"] + F.MARKET_FEATURES].copy()
+        rows["symbol"] = pd.Categorical(rows["symbol"], categories=symbols)          # shared categories, so
+        rows["exit_reason"] = pd.Categorical(rows["exit_reason"], categories=EXIT_REASONS)  # concat stays small
+        frames.append(rows)
+        ratios[sym] = ratio
+        n_rows += len(rows)
+        if i % 10 == 0:
+            print(f"    {i}/{len(symbols)} symbols, {n_rows:,} rows ({reused} reused)", flush=True)
     rows = pd.concat(frames, ignore_index=True)
-    rows["symbol"] = rows["symbol"].astype("category")
-    rows["exit_reason"] = rows["exit_reason"].astype("category")
-    rows = F.add_market_features(rows, market)
-    return rows, ratios, cal
+    frames.clear()
+    gc.collect()
+    return F.add_market_features(rows, market), ratios, cal
 
 
 def _save(obj, path: Path) -> None:
@@ -232,7 +247,7 @@ def main() -> None:
             rows, ratios, cal = pd.read_pickle(rows_file)
         else:
             print(f"building rows for {len(symbols)} symbols ...", flush=True)
-            rows, ratios, cal = build_dataset(symbols)
+            rows, ratios, cal = build_dataset(symbols, CACHE / f"{sha}_symbols")
             _save((rows, ratios, cal), rows_file)
         months = [str(m) for m in pd.period_range(FIRST_MONTH, LAST_MONTH, freq="M")]
         print(f"  {len(rows):,} rows in {time.time() - t0:.0f}s; training {len(months)} monthly models ...", flush=True)
