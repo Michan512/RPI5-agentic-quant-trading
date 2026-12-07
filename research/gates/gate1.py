@@ -100,6 +100,12 @@ def previous_attempts(version: str, log: Path = GATE_LOG) -> list[dict]:
 def _trial_sharpes_daily() -> list[float]:
     out = []
     for t in read_trials():
+        # Owner decision 2026-12-07: intraday trials (1-minute bars, 2016-2023, own engine) still count in
+        # n_trials, but their Sharpe ratios come from a different experiment (mostly cost drag, down to -10)
+        # and would inflate the spread of luck for daily strategies about 7x (luck bar 0.49 -> 3.70 at 35
+        # trials), so they are left out of the spread only.
+        if (t.get("extra") or {}).get("kind") == "intraday":
+            continue
         for period in ("research", "validation"):
             s = t.get("results", {}).get(period, {}).get("sharpe_rf0")
             if s is not None and not math.isnan(s):

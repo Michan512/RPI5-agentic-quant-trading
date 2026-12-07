@@ -156,6 +156,31 @@ class PlantedStrategies(unittest.TestCase):
             self.assertFalse(c["deflated_sharpe"].passed)
 
 
+class TrialSharpeSpread(unittest.TestCase):
+    """Owner decision 2026-12-07: intraday trials count as trials but don't set the spread of luck."""
+
+    def test_intraday_trials_left_out_of_the_spread_but_still_counted(self):
+        from unittest import mock
+
+        from research.trials import log as trial_log
+
+        def rec(i, sharpe, kind=None):
+            r = {"trial_id": i, "strategy": f"s{i}", "results": {
+                "research": {"sharpe_rf0": sharpe}, "validation": {"sharpe_rf0": sharpe}}}
+            if kind:
+                r["extra"] = {"kind": kind}
+            return json.dumps(r)
+
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "trials.jsonl"
+            f.write_text("\n".join([rec(1, 0.5), rec(2, 0.8), rec(3, -10.0, "intraday")]) + "\n")
+            with mock.patch.object(trial_log, "TRIALS_FILE", f), \
+                 mock.patch.object(trial_log, "ANNOTATIONS_FILE", Path(d) / "none.json"):
+                sharpes = gate1._trial_sharpes_daily()
+                self.assertEqual(len(trial_log.read_trials()), 3)          # still counted as a trial
+        expected = [x / math.sqrt(252) for x in (0.5, 0.5, 0.8, 0.8)]
+        self.assertEqual(sorted(sharpes), sorted(expected))
+
 class DeflatedSharpe(unittest.TestCase):
     def test_one_trial_means_no_luck_penalty(self):
         self.assertEqual(expected_max_sharpe(1, 0.1), 0.0)
