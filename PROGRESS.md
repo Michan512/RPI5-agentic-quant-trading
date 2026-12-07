@@ -27,7 +27,7 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 ## Next step
 
 **Day trading (2026-12-07):** data is clean and in place (session 14b). Next:
-1. **Owner's call:** replace the matched plain trade with the exposure-matched intraday hold (see session 13)? Decide before phase 3.
+1. ~~Owner's call on the benchmark~~ **decided 2026-12-07: exposure-matched intraday hold** (built: `engine.exposure_matched_hold`, `run_setup()['hold']`; PLAN.md screen updated). **Waiting for the owner's go-ahead to run phase 3** (logs 4 trials, 31 -> 35).
 2. Phase 3: run the 4 setups on `research/intraday/universe_2016_alpaca.json` (4 ETFs + 100 stocks), log 4 trials, write `research/trials/intraday_round1.md` (year by year, double cost, SPY/QQQ 1+1 bp info line, gap-fade trades on event days counted).
 3. The downloader fixes (reused-ticker guard, one-by-one retry) reach the Pi with the next `live-v*` tag; not urgent.
 

@@ -10,6 +10,8 @@ import numpy as np
 import pandas as pd
 
 from research.intraday.engine import (
+    exposure_matched_hold,
+    intraday_hold_returns,
     allocate,
     candidate_trades,
     load_bars,
@@ -559,6 +561,39 @@ class TestIntradaySetupsAndEngine(unittest.TestCase):
             bars, missing = load_bars(["SPY", "NO_SUCH_SYM"], "2020-01-01", "2020-01-31", minute_dir=Path(tmpdir))
             self.assertEqual(bars, {})
             self.assertEqual(missing, ["SPY", "NO_SUCH_SYM"])
+
+
+    def test_15_exposure_matched_hold(self) -> None:
+        def day(date, open_px, flat_px, start=570):
+            bars = _full_day_bars(open_px, open_px, start_min=start)
+            for m in range(955, 960):  # 15:55 onwards opens at flat_px
+                bars[m - start] = (m, flat_px, flat_px, flat_px, flat_px, 1000.0)
+            return _make_day_df(date, bars)
+
+        a = pd.concat([day("2020-01-02", 100.0, 102.0), day("2020-01-03", 100.0, 99.0)])
+        b = pd.concat([day("2020-01-02", 50.0, 50.0), day("2020-01-03", 50.0, 51.0, start=571)])
+        cal = session_days(a)
+        sessions = cal.index
+
+        r_a = intraday_hold_returns(a, cal, 1.0, 5.0)
+        self.assertAlmostEqual(r_a.iloc[0], 102 / 100 * (1 - 0.0006) / (1 + 0.0006) - 1)
+        self.assertEqual(len(intraday_hold_returns(b, cal, 1.0, 5.0)), 1)  # no 09:30 bar on day 2
+
+        # The setup traded A twice and B once -> weights 2/3 and 1/3; it was 30% invested on average.
+        allocated = pd.DataFrame({"date": sessions[[0, 1, 1]], "symbol": ["A", "A", "B"]})
+        res = exposure_matched_hold(allocated, {"A": a, "B": b}, cal, sessions, avg_invested=0.3,
+                                    fee_bps=0.0, slippage_bps=0.0)
+        day1 = 0.3 * ((2 / 3) * 0.02 + (1 / 3) * 0.0)
+        day2 = 0.3 * (-0.01)  # B has no 09:30 bar -> A only, weight re-normalised
+        self.assertAlmostEqual(res.daily_returns.iloc[0], day1)
+        self.assertAlmostEqual(res.daily_returns.iloc[1], day2)
+        self.assertAlmostEqual(res.equity.iloc[-1], INITIAL_CASH * (1 + day1) * (1 + day2))
+
+        # It never depends on which days the setup traded, only on which symbols and how often.
+        other_days = pd.DataFrame({"date": sessions[[0, 0, 0]], "symbol": ["A", "A", "B"]})
+        res2 = exposure_matched_hold(other_days, {"A": a, "B": b}, cal, sessions, avg_invested=0.3,
+                                     fee_bps=0.0, slippage_bps=0.0)
+        pd.testing.assert_series_equal(res.daily_returns, res2.daily_returns)
 
 
 if __name__ == "__main__":

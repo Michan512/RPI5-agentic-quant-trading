@@ -36,9 +36,13 @@ everything else (costs always on, the 2024+ holdout locked, every attempt logged
 - **Judged by (screen, before any holdout attempt):** in BOTH research and validation, after costs:
   - beats buy-and-hold SPY and 5%/yr (the proposal's goal);
   - makes money in at least 3 of the 4 years, and is judged year by year (2022 included);
-  - beats the **matched plain trade**: buying the same stocks on the same days at the open and selling
-    at the close. This removes the "these stocks just went up" effect, so a setup only wins if its
-    timing adds something;
+  - beats the **exposure-matched intraday hold** (owner decision 2026-12-07, before any result): every
+    trading day, the stocks the setup traded, held from the 09:30 open to the 15:55 flat, weighted by how
+    often it traded each, at the setup's average invested share and the same costs. A setup only wins if
+    its timing adds something beyond being in those stocks during the day. (This replaces the matched
+    plain trade: buying the same stocks at the open on the days the setup traded. For setups that pick
+    days by what happens later in the day, that benchmark knows the day's outcome; on random prices it
+    made +134%/yr for the breakout setup and -95%/yr for VWAP reversion.)
   - still above 5%/yr at double cost.
   Passing the screen allows one gate-1 attempt on the holdout, only with the owner's OK.
 

@@ -400,6 +400,69 @@ def summarize(result: IntradayResult, start: Any, end: Any) -> dict[str, Any]:
     }
 
 
+def intraday_hold_returns(
+    bars: pd.DataFrame,
+    calendar: pd.DataFrame,
+    fee_bps: float = FEE_BPS,
+    slippage_bps: float = SLIPPAGE_BPS,
+) -> pd.Series:
+    """Net return of buying one symbol at the 09:30 open and selling at the forced flat, per day.
+
+    Days without a 09:30 bar and early-close days are absent.
+    """
+    out: dict[pd.Timestamp, float] = {}
+    for day in split_days(bars, calendar):
+        if int(day.times[0]) != 570:
+            continue
+        _, flat_price, _ = _forced_flat(day)
+        out[day.date] = float(trade_return(float(day.open[0]), flat_price, fee_bps, slippage_bps))
+    return pd.Series(out, dtype=float, name="ret")
+
+
+def exposure_matched_hold(
+    allocated: pd.DataFrame,
+    bars_by_symbol: dict[str, pd.DataFrame],
+    calendar: pd.DataFrame,
+    sessions_index: pd.DatetimeIndex,
+    avg_invested: float,
+    fee_bps: float = FEE_BPS,
+    slippage_bps: float = SLIPPAGE_BPS,
+    cost_multiplier: float = 1.0,
+    initial_cash: float = INITIAL_CASH,
+    name: str = "",
+) -> IntradayResult:
+    """
+    The screen's timing benchmark (owner decision 2026-12-07, replacing the matched plain trade).
+
+    Every session day, hold the symbols the setup traded in the period, from the 09:30 open to the
+    15:55 flat, weighted by how often the setup traded each one (re-normalised over the symbols with a
+    09:30 bar that day), at the setup's average invested share and with the same per-side costs.
+    No day is chosen with information from later in that day, so a setup beats it only if its timing
+    adds something beyond being in the same stocks during the day.
+    """
+    eff_fee = fee_bps * cost_multiplier
+    eff_slip = slippage_bps * cost_multiplier
+    sessions = pd.DatetimeIndex(sessions_index, name="date").sort_values()
+    weights = allocated["symbol"].value_counts() if not allocated.empty else pd.Series(dtype=float)
+
+    rets = {sym: intraday_hold_returns(bars_by_symbol[sym], calendar, eff_fee, eff_slip)
+            for sym in weights.index if sym in bars_by_symbol}
+    if rets:
+        panel = pd.DataFrame(rets).reindex(sessions)
+        w = pd.Series({sym: float(weights[sym]) for sym in panel.columns})
+        avail = panel.notna()
+        wsum = avail.mul(w, axis=1).sum(axis=1)
+        avg = panel.fillna(0.0).mul(w, axis=1).sum(axis=1) / wsum.where(wsum > 0)
+        daily_returns = (float(avg_invested) * avg.fillna(0.0)).astype(float)
+    else:
+        daily_returns = pd.Series(0.0, index=sessions, dtype=float)
+    daily_returns.index.name = "date"
+    equity = initial_cash * (1.0 + daily_returns).cumprod()
+    return IntradayResult(name=name, equity=equity, daily_returns=daily_returns,
+                          trades=pd.DataFrame(columns=["date", "symbol", "ret"]),
+                          costs_bps_per_side=float(eff_fee + eff_slip))
+
+
 def run_setup(
     setup: IntradaySetup,
     bars_by_symbol: dict[str, pd.DataFrame],
@@ -457,9 +520,23 @@ def run_setup(
     )
     plain_res.metrics = summarize(plain_res, start_ts, end_ts)
 
+    hold_res = exposure_matched_hold(
+        allocated,
+        bars_by_symbol,
+        calendar,
+        sessions_index,
+        avg_invested=setup_res.metrics["avg_invested"],
+        fee_bps=eff_fee,
+        slippage_bps=eff_slip,
+        cost_multiplier=cost_multiplier,
+        name=f"{setup.name}_hold",
+    )
+    hold_res.metrics = summarize(hold_res, start_ts, end_ts)
+
     return {
         "setup": setup_res,
-        "plain": plain_res,
+        "hold": hold_res,    # the screen's timing benchmark (owner decision 2026-12-07)
+        "plain": plain_res,  # superseded matched plain trade: look-ahead for intraday-picked days; not judged
         "candidates": n_candidates,
     }
 
