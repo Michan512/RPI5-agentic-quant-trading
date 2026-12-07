@@ -160,8 +160,20 @@ def evaluate(p: str, rows: pd.DataFrame, preds: pd.Series, trades: pd.DataFrame,
             "screen": {**checks, "passed": all(checks.values())},
             "ic_mean": float(ic.mean()), "ic_pos_share": float((ic > 0).mean()), "ic_months": int(ic.notna().sum()),
             "buckets": buckets, "gross_edge_per_trade": gross_edge,
+            "clustering": top_bucket_clustering(rows[in_p], preds[in_p], t),
             "by_time": t["decision_minute"].value_counts().sort_index().to_dict() if len(t) else {},
             "top_symbols": t["symbol"].astype(str).value_counts().head(8).to_dict() if len(t) else {}}
+
+
+def top_bucket_clustering(rows: pd.DataFrame, preds: pd.Series, trades: pd.DataFrame, n_days: int = 10) -> dict:
+    """How few days the top 1% of predictions come from, and what the actual trades did on those days."""
+    ok = preds.notna() & rows["target"].notna()
+    q = preds[ok]
+    days = rows.loc[q.index[q >= q.quantile(0.99)], "date"].value_counts()
+    busiest = days.index[:n_days]
+    t = trades[trades["date"].isin(busiest)]
+    return {"days": int(len(days)), "busiest_share": float(days.iloc[:n_days].sum() / days.sum()),
+            "trades": int(len(t)), "trade_mean": float((t["exit_price"] / t["entry_price"] - 1).mean())}
 
 
 def _pct(x: float, nd: int = 1) -> str:
@@ -207,7 +219,15 @@ def write_report(res: dict, spy: dict, n_rows: int, trial_id) -> None:
     row("Top 1% of predictions", lambda p: _pct(res[p]["buckets"]["top_1pct_mean"], 3))
     row("Top 10%", lambda p: _pct(res[p]["buckets"]["top_10pct_mean"], 3))
     row("Bottom 10%", lambda p: _pct(res[p]["buckets"]["bottom_10pct_mean"], 3))
-    L += ["", f"For comparison, one round trip costs {rt:.2%}.", ""]
+    row("Days the top 1% comes from", lambda p: f"{res[p]['clustering']['days']}")
+    row("Share of the top 1% on its 10 busiest days", lambda p: f"{res[p]['clustering']['busiest_share']:.0%}")
+    row("Actual trades on those 10 days, average", lambda p: f"{_pct(res[p]['clustering']['trade_mean'], 3)} "
+                                                             f"({res[p]['clustering']['trades']} trades)")
+    L += ["", f"For comparison, one round trip costs {rt:.2%}.", "",
+          "**The top-1% figure is not a tradable edge.** Those rows cluster on a few very volatile days (in "
+          "validation mostly March 2020), when many stocks moved together, so they are far fewer independent bets "
+          "than the row count suggests. The last three rows were added after seeing the result, to explain it; "
+          "they are not part of the screen.", ""]
     for p in PERIODS:
         years = sorted(spy[p]["yearly"])
         y = res[p]["base"].metrics["yearly"]

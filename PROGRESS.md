@@ -26,9 +26,9 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 
 ## Next step
 
-**Day trading: round 1 done (2026-12-07), none of the 4 setups passed** (`research/trials/intraday_round1.md`, trials 32-35). Open:
+**Day trading: rounds 1 and 2 done (2026-12-07), nothing passed** (`research/trials/intraday_round1.md`, trials 32-35; `research/trials/intraday_model.md`, trial 36). Open:
 1. ~~Gate 1 luck spread~~ **owner approved 2026-12-07:** intraday trials still count in n_trials (35) but are left out of the Sharpe spread (`gate1._trial_sharpes_daily`, test in `tests/test_gate1.py`). Luck bar 0.49 at 35 trials (was ~0.48 at 31; would have been 3.70). The 19 Dec session can submit to gate 1 as before.
-2. **Round 2, one ML model (owner: go ahead, 2026-12-07): built, NO RESULTS YET.** Rules fixed first in `research/intraday/MODEL_PLAN.md`. Run `python -m research.run_intraday_model` (resumes after the last saved symbol or month; cache in `research/trials/runs/intraday_model/`), show the owner the report (`research/trials/intraday_model.md`), and only then log the one trial with `--cached --log`.
+2. ~~Round 2, one ML model~~ **done, failed, logged as trial 36** (details in the history). Claude recommends stopping day trading at this cost level and not tuning the model to pass; **the owner hasn't decided that yet**.
 2b. Round 1's setups: closed unless the owner wants a different idea family (e.g. fewer, rarer trades; the cost per round trip is the wall). The intraday paper phase is not needed.
 3. The downloader fixes reach the Pi with the next `live-v*` tag; not urgent.
 
@@ -56,6 +56,13 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-07 (session 14e): day-trading model result (trial 36): failed
+- The owner ran `python -m research.run_intraday_model` in their own PowerShell window; it finished. Results were shown to the owner before logging; owner OK'd logging.
+- **After costs −9.6%/yr research (2017-19), −15.1% validation (2020-23)**, vs SPY +14.8%/+12.1% and the exposure-matched hold −12.3%/−12.2%. Before costs +1.6%/−4.0%. Profitable years 0 of 3 and 1 of 4; worst fall −54.3%. 1 of 8 checks passed (beat the hold in research).
+- Rank correlation +0.022/+0.016: close to nothing. Edge per trade before costs +0.025%/−0.024% vs a 0.12% round trip.
+- Checked: the top 1% of predictions gained +0.82% in validation while the trades lost money. Not a selection bug (every trade matches its row, price and prediction): 57% of those rows fall on 10 days, 8 of them in March 2020, and the 40 trades on those days averaged −0.42%. Report-only rows added. Don't build a crash-day rule from this; it would be fitted to days already seen.
+- Full suite 274 OK (before the report-only rows were added).
 
 ### 2026-12-07 (session 14d): day-trading model (round 2) built, not yet run to the end
 - Plan committed before any code. Features + walk-forward XGBoost + trading rule built by Gemini 4 Hydrogen from Claude's spec, reviewed by Claude; runner by Claude. Tests on synthetic data (causality, no training on the predicted month, a planted signal is learned).
