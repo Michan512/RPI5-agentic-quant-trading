@@ -1,7 +1,8 @@
 # Day-trading model on stocks in play (round 3): plan
 
-**Status: DRAFT, 2026-12-08. Waiting for the owner's approval. Nothing is downloaded, built or tested.**
-Once approved, every rule below is fixed; any change after a result is a new trial.
+**Status: approved by the owner 2026-12-08, before any data was downloaded.** The owner agreed to the measured
+entry cost and to two versions logged as two trials, and replaced the proposed stop rule with "If it fails" below.
+Every rule here is fixed; any change after a result is a new trial.
 
 **Question:** rounds 1 and 2 looked at the same ~100 most-traded stocks every day. Does a model do better when
 it looks only at the stocks with unusual volume that morning, chosen from the whole US market?
@@ -25,7 +26,7 @@ We take its stock selection, not its breakout rule.
 ## Feasibility check (2026-12-08, read-only, on the Pi)
 
 - **Delisted stocks:** Alpaca has bars for 11 of 12 delisted or bankrupt names tried (TWTR, SIVB, FRC, BBBY...;
-  the old HTZ is missing). Most are not in its asset list, so the list alone would leave out the losers.
+  the old HTZ only with symbol mapping off). Most are not in its asset list, so the list alone would leave out the losers.
   Fix: ask for every possible 1-4 letter ticker. Tested on "T": 18,279 tickers in 77 s, 733 with data, 269 of them
   not in the list. The full sweep is about 35 minutes. (5-letter tickers come from the asset list only.)
 - **Eligible stocks** (price > $5, > 1M shares that day): about 950-1,400 on three sample days.
@@ -38,8 +39,11 @@ We take its stock selection, not its breakout rule.
 ## Data
 
 - 2016-01-01 to 2023-12-31 only. **2024+ is not downloaded.**
-- Steps, all on the Pi with the data API only: ticker sweep; daily bars; the 09:30-09:34 bars of every eligible
+- Steps, all on the Pi with the data API only (plus one read of Alpaca's asset list for 5-letter tickers): ticker sweep; daily bars; the 09:30-09:34 bars of every eligible
   stock; 1-minute bars of each day's top 50; quotes for the picked trades. Estimate: 6-8 hours and about 1 GB.
+- Bars are requested with symbol mapping off (`asof='-'`), so each day is stored under the ticker used that day (this
+  also recovers the old HTZ). A renamed company starts a new 14-day history.
+- Alpaca fills days without trading with zero-volume rows that repeat the last price (EMC 2016-2023). They are dropped.
 - A ticker with a gap of more than 30 days is treated as a new company from then on (reused tickers).
 - Exchange test tickers are removed. ETFs are kept (delisted ones can't be identified); their share is reported.
 - Price and volume filters use raw values; returns and volume ratios use split-adjusted ones.
@@ -92,11 +96,22 @@ Reported, not judged: monthly rank correlation; return by prediction group, with
 before-cost results; results without the 10 best trades.
 
 A pass allows one gate-1 attempt on the holdout, only with the owner's OK, then at least 3 months on paper.
-**Proposed stop rule (owner to confirm):** if neither version passes, day-trading research ends.
+
+## If it fails (owner, 2026-12-08)
+
+No automatic stop. We work out why it failed and use that for the next model:
+
+- Write a short post-mortem in the report: was there a signal before costs, did costs remove it, was it a few days or
+  stocks, did it fade over time?
+- The detailed digging uses the **research period only** (2017-2019). Validation stays a yes/no check as far as
+  possible: each time a model is designed around what validation showed, it stops being an independent test.
+- The next model needs a stated reason from the post-mortem and its own plan, fixed before its results. Changing a
+  threshold or setting until something passes doesn't count.
+- Every model is logged as a trial, so the number of attempts is always visible.
 
 ## Known limits
 
 - The 2016-2023 period has been used for earlier trials, and the idea comes from a paper on the same years, so a
   pass here is weaker evidence than usual. Only the holdout and paper trading would be new.
-- Tickers with no Alpaca history stay missing (the old HTZ). 5-letter delisted tickers may be missing.
+- Tickers with no Alpaca history stay missing. 5-letter delisted tickers may be missing.
 - Minute bars don't show queueing or halts exactly; the double-cost run is the margin of safety.

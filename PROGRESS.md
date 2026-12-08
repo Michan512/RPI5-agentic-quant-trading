@@ -29,7 +29,7 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 **Day trading: rounds 1 and 2 done (2026-12-07), nothing passed** (`research/trials/intraday_round1.md`, trials 32-35; `research/trials/intraday_model.md`, trial 36). Open:
 1. ~~Gate 1 luck spread~~ **owner approved 2026-12-07:** intraday trials still count in n_trials (35) but are left out of the Sharpe spread (`gate1._trial_sharpes_daily`, test in `tests/test_gate1.py`). Luck bar 0.49 at 35 trials (was ~0.48 at 31; would have been 3.70). The 19 Dec session can submit to gate 1 as before.
 2. ~~Round 2, one ML model~~ **done, failed, logged as trial 36** (details in the history). Claude recommends stopping day trading at this cost level and not tuning the model to pass; the owner wants another model tried (2026-12-08).
-2a. **Round 3, a model on stocks in play: DRAFT plan `research/intraday/IN_PLAY_PLAN.md`, waiting for the owner's approval** (costs, two versions = two trials, stop rule). Nothing downloaded or built.
+2a. **Round 3, a model on stocks in play: plan approved and fixed 2026-12-08** (`research/intraday/IN_PLAY_PLAN.md`). Owner: no stop rule; after a failure, work out why and use that for the next model. Next: downloader (`deploy/fetch_in_play.py`) on the Pi, then features, model, results.
 2b. Round 1's setups: closed unless the owner wants a different idea family (e.g. fewer, rarer trades; the cost per round trip is the wall). The intraday paper phase is not needed.
 3. The downloader fixes reach the Pi with the next `live-v*` tag; not urgent.
 
