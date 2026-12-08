@@ -28,7 +28,8 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 
 **Day trading: rounds 1 and 2 done (2026-12-07), nothing passed** (`research/trials/intraday_round1.md`, trials 32-35; `research/trials/intraday_model.md`, trial 36). Open:
 1. ~~Gate 1 luck spread~~ **owner approved 2026-12-07:** intraday trials still count in n_trials (35) but are left out of the Sharpe spread (`gate1._trial_sharpes_daily`, test in `tests/test_gate1.py`). Luck bar 0.49 at 35 trials (was ~0.48 at 31; would have been 3.70). The 19 Dec session can submit to gate 1 as before.
-2. ~~Round 2, one ML model~~ **done, failed, logged as trial 36** (details in the history). Claude recommends stopping day trading at this cost level and not tuning the model to pass; **the owner hasn't decided that yet**.
+2. ~~Round 2, one ML model~~ **done, failed, logged as trial 36** (details in the history). Claude recommends stopping day trading at this cost level and not tuning the model to pass; the owner wants another model tried (2026-12-08).
+2a. **Round 3, a model on stocks in play: DRAFT plan `research/intraday/IN_PLAY_PLAN.md`, waiting for the owner's approval** (costs, two versions = two trials, stop rule). Nothing downloaded or built.
 2b. Round 1's setups: closed unless the owner wants a different idea family (e.g. fewer, rarer trades; the cost per round trip is the wall). The intraday paper phase is not needed.
 3. The downloader fixes reach the Pi with the next `live-v*` tag; not urgent.
 
@@ -56,6 +57,11 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-08 (session 15): round 3 plan (stocks in play), draft
+- Owner: surely a model can work; asked for another. Read the stocks-in-play paper in full: it charges no slippage or spread, and uses shorts and 4x leverage.
+- Read-only check on the Pi (no files written, no orders): Alpaca has most delisted stocks, but a ticker sweep is needed to find them; half-spreads at 09:35 were 0.7-19.7 bp on 10 names; news requests returned nothing; real-time full-market data costs $99 a month, so version B decides on the free 15-minute-delayed data.
+- Correction to round 1's summary: before costs vwap_rev made +4.8%/yr in validation (−0.6% in research). Still below 5%/yr and SPY.
 
 ### 2026-12-07 (session 14e): day-trading model result (trial 36): failed
 - The owner ran `python -m research.run_intraday_model` in their own PowerShell window; it finished. Results were shown to the owner before logging; owner OK'd logging.
