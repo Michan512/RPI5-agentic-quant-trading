@@ -65,6 +65,10 @@ Calendar years:
 - vwap_rev: 26901 candidate signals; exits {'vwap': 2399, 'stop': 931, 'forced': 528, 'forced_lastbar': 3}
 - intraday_mom: 48465 candidate signals; exits {'forced': 3975, 'forced_lastbar': 5}
 
+## Correction (2026-12-08)
+
+The plan said no trades on early-close days, but after-hours bars hid all 15 of them (2016-2023), so they were traded as full days. Fixed in `engine.session_days`. The logged trials and the tables here are unchanged. Re-run without those days (research / validation): orb -28.1% / -27.7%, gap_fade -9.8% / -16.8%, vwap_rev -24.1% / -21.5%, intraday_mom -27.0% / -28.3%. Every setup still fails. vwap_rev no longer beats its hold in research (-24.1% vs -23.9%); it still does in validation.
+
 ## Known limits
 
 - Fills at the next minute's open ignore queueing and partial fills; the double-cost column is the margin.

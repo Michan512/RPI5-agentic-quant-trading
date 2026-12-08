@@ -58,6 +58,10 @@ Trades by decision time (minute of day): {600: 613, 630: 178, 660: 136, 690: 54,
 
 Trades by decision time (minute of day): {600: 925, 630: 285, 660: 126, 690: 71, 720: 30, 750: 39, 780: 21, 810: 25, 840: 25, 870: 50, 900: 37}. Most traded: {'AAL': 111, 'OXY': 103, 'HAL': 89, 'UA': 70, 'SLB': 61, 'VLO': 59, 'DAL': 59, 'NFLX': 59}.
 
+## Correction (2026-12-08)
+
+The plan said no trades on early-close days, but after-hours bars hid all 15 of them (2016-2023), so they were traded as full days. Fixed in `engine.session_days`. The logged trials and the tables here are unchanged. With those days' trades removed (models not retrained): research -8.7% (before costs +2.5%), validation -15.4% (before costs -4.4%). It still fails.
+
 ## Known limits
 
 - Same as round 1: next-minute fills without queueing, split-only adjustment, 15 missing names.

@@ -29,7 +29,11 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 **Day trading: rounds 1 and 2 done (2026-12-07), nothing passed** (`research/trials/intraday_round1.md`, trials 32-35; `research/trials/intraday_model.md`, trial 36). Open:
 1. ~~Gate 1 luck spread~~ **owner approved 2026-12-07:** intraday trials still count in n_trials (35) but are left out of the Sharpe spread (`gate1._trial_sharpes_daily`, test in `tests/test_gate1.py`). Luck bar 0.49 at 35 trials (was ~0.48 at 31; would have been 3.70). The 19 Dec session can submit to gate 1 as before.
 2. ~~Round 2, one ML model~~ **done, failed, logged as trial 36** (details in the history). Claude recommends stopping day trading at this cost level and not tuning the model to pass; the owner wants another model tried (2026-12-08).
-2a. **Round 3, a model on stocks in play: plan approved and fixed 2026-12-08** (`research/intraday/IN_PLAY_PLAN.md`). Owner: no stop rule; after a failure, work out why and use that for the next model. Next: downloader (`deploy/fetch_in_play.py`) on the Pi, then features, model, results.
+2a. **Round 3, a model on stocks in play: plan approved and fixed 2026-12-08** (`research/intraday/IN_PLAY_PLAN.md`). Owner: no stop rule; after a failure, work out why and use that for the next model. **The download is running on the Pi** (started Tue 8 Dec 16:58 AEDT; log `~/in_play/log.txt`, ends with `ALL DONE`; code in `~/in_play_code/`, outside the trading repo). The model code was committed before any data was seen. Then, in order:
+   1. copy `~/in_play/` to `research/data/raw/in_play/`, compare checksums, check the data;
+   2. `python -m research.run_in_play_model picks` (counts only, no profit figures);
+   3. copy its `picks.csv` (`research/trials/runs/in_play_model/`) to the Pi, run `--stage quotes --picks`, copy `quotes.csv` back;
+   4. `python -m research.run_in_play_model score`, show the owner, and only then `score --log` (two trials).
 2b. Round 1's setups: closed unless the owner wants a different idea family (e.g. fewer, rarer trades; the cost per round trip is the wall). The intraday paper phase is not needed.
 3. The downloader fixes reach the Pi with the next `live-v*` tag; not urgent.
 
@@ -61,6 +65,9 @@ Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (op
 ### 2026-12-08 (session 15): round 3 plan (stocks in play), draft
 - Owner: surely a model can work; asked for another. Read the stocks-in-play paper's rules, costs and results (full text searched for slippage): it charges no slippage or spread, and uses shorts and 4x leverage.
 - Read-only check on the Pi (no files written, no orders): Alpaca has most delisted stocks, but a ticker sweep is needed to find them; half-spreads at 09:35 were 0.7-19.7 bp on 10 names; news requests returned nothing; real-time full-market data costs $99 a month, so version B decides on the free 15-minute-delayed data.
+- Owner approved the costs and the two versions; no stop rule: learn from each failure. Plan fixed, then downloader and model built by Gemini 4 Hydrogen, reviewed and fixed by Claude (row alignment across symbols, ticker NA, a duplicated feature). Seven deliberate look-ahead/rule breaks were all caught by the tests.
+- Alpaca data facts: `asof='-'` stores each day under the ticker used that day; days without trading come as zero-volume filler rows.
+- **Bug in rounds 1 and 2:** 15 half days were traded as full days (MISTAKES #21). Fixed, re-measured, all verdicts unchanged; correction notes are in both reports.
 - Correction to round 1's summary: before costs vwap_rev made +4.8%/yr in validation (−0.6% in research). Still below 5%/yr and SPY.
 
 ### 2026-12-07 (session 14e): day-trading model result (trial 36): failed
