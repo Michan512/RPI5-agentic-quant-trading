@@ -359,6 +359,13 @@ class TestIntradaySetupsAndEngine(unittest.TestCase):
         df_late_fill = _make_day_df("2020-01-02", bars_late_fill)
         self.assertTrue(candidate_trades(setup_late, "AAPL", df_late_fill, cal).empty)
 
+    def test_8b_early_close_with_after_hours_bars(self) -> None:
+        # Real data has after-hours bars up to 15:59 on a 13:00 close, so the last bar looks like a full day.
+        spy = pd.concat([_make_day_df(d, _full_day_bars(100.0, 100.0)) for d in ("2020-11-27", "2020-11-30")])
+        cal = session_days(spy)
+        self.assertEqual(cal["early_close"].tolist(), [True, False])
+        self.assertEqual([d.date for d in split_days(spy, cal)], [pd.Timestamp("2020-11-30")])
+
     def test_8_early_close_day(self) -> None:
         # Day 1: early close at 12:59 (779), last close = 105.0
         d1_spy = _make_day_df("2020-11-27", _full_day_bars(100.0, 105.0, end_min=779))

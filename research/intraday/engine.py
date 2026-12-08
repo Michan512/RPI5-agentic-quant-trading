@@ -4,7 +4,7 @@ Intraday backtest engine.
 Rules:
 - Decide on a bar's close; fill at the next bar's open.
 - Flat every day by 15:55 New York time (no overnight positions).
-- No trades on early-close days (last bar before 15:00 NY).
+- No trades on early-close days (NYSE's published 13:00 closes, or last bar before 15:00 NY).
 - Cash account, long only: 25% of start-of-day equity per slot, at most 4 slots
   per day, each dollar used at most once per day (no reuse after an exit).
 - Costs (fee + slippage) charged per side on every trade.
@@ -31,6 +31,7 @@ from research.intraday.settings import (
     FLAT_MINUTE,
     INITIAL_CASH,
     MAX_SLOTS,
+    NYSE_EARLY_CLOSES,
     SLIPPAGE_BPS,
     SLOT_FRACTION,
 )
@@ -80,7 +81,7 @@ def session_days(reference_bars: pd.DataFrame) -> pd.DataFrame:
 
     Returns a DataFrame indexed by tz-naive NY date with columns:
     - last_minute: minute-of-day of the last bar
-    - early_close: True if last_minute < EARLY_CLOSE_LAST_BAR_BEFORE
+    - early_close: True on a date in NYSE_EARLY_CLOSES or if last_minute < EARLY_CLOSE_LAST_BAR_BEFORE
     """
     if reference_bars.empty:
         return pd.DataFrame(
@@ -94,7 +95,8 @@ def session_days(reference_bars: pd.DataFrame) -> pd.DataFrame:
     cal = pd.DataFrame(
         {
             "last_minute": last_min,
-            "early_close": last_min < EARLY_CLOSE_LAST_BAR_BEFORE,
+            "early_close": (last_min < EARLY_CLOSE_LAST_BAR_BEFORE)
+            | last_min.index.strftime("%Y-%m-%d").isin(NYSE_EARLY_CLOSES),
         }
     )
     cal.index.name = "date"
