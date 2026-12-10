@@ -29,11 +29,11 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 **Day trading: rounds 1 and 2 done (2026-12-07), nothing passed** (`research/trials/intraday_round1.md`, trials 32-35; `research/trials/intraday_model.md`, trial 36). Open:
 1. ~~Gate 1 luck spread~~ **owner approved 2026-12-07:** intraday trials still count in n_trials (35) but are left out of the Sharpe spread (`gate1._trial_sharpes_daily`, test in `tests/test_gate1.py`). Luck bar 0.49 at 35 trials (was ~0.48 at 31; would have been 3.70). The 19 Dec session can submit to gate 1 as before.
 2. ~~Round 2, one ML model~~ **done, failed, logged as trial 36** (details in the history). Claude recommends stopping day trading at this cost level and not tuning the model to pass; the owner wants another model tried (2026-12-08).
-2a. **Round 3, a model on stocks in play: plan approved and fixed 2026-12-08** (`research/intraday/IN_PLAY_PLAN.md`). Owner: no stop rule; after a failure, work out why and use that for the next model. **The download is running on the Pi** (started Tue 8 Dec 16:58 AEDT; log `~/in_play/log.txt`, ends with `ALL DONE`; code in `~/in_play_code/`, outside the trading repo). The model code was committed before any data was seen. Then, in order:
-   1. copy `~/in_play/` to `research/data/raw/in_play/`, compare checksums, check the data;
-   2. `python -m research.run_in_play_model picks` (counts only, no profit figures);
-   3. copy its `picks.csv` (`research/trials/runs/in_play_model/`) to the Pi, run `--stage quotes --picks`, copy `quotes.csv` back;
-   4. `python -m research.run_in_play_model score`, show the owner, and only then `score --log` (two trials).
+2a. **Round 3, a model on stocks in play: plan approved and fixed 2026-12-08** (`research/intraday/IN_PLAY_PLAN.md`). Owner: no stop rule; after a failure, work out why and use that for the next model. The download finished on the Pi (Tue 8 Dec 23:05 AEDT, 0 errors; code in `~/in_play_code/`, outside the trading repo). The model code was committed before any data was seen. Then, in order:
+   1. ~~copy `~/in_play/` to `research/data/raw/in_play/`, compare checksums, check the data~~ **done 2026-12-09**;
+   2. `python -m research.run_in_play_model picks` (counts only, no profit figures): **done 2026-12-10** (the owner ran it after a low-memory stop on 2026-12-09);
+   3. copy its `picks.csv` (`research/trials/runs/in_play_model/`) to the Pi, run `--stage quotes --picks`, copy `quotes.csv` back: **done 2026-12-10**;
+   4. **Next:** `python -m research.run_in_play_model score`, show the owner, and only then `score --log` (two trials).
 2b. Round 1's setups: closed unless the owner wants a different idea family (e.g. fewer, rarer trades; the cost per round trip is the wall). The intraday paper phase is not needed.
 3. The downloader fixes reach the Pi with the next `live-v*` tag; not urgent.
 
@@ -61,6 +61,13 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-09 (session 16): round 3 data copied and checked
+- 400 files, 981 MB, checksums identical to the Pi's. Daily: 10.96M rows, 8,882 tickers (3,237 not in Alpaca's current list), no duplicates or bad prices. Minute: 37.8M rows, none missing for the 99,100 top-50 stock-days on full sessions. The top-50 list recomputed on the PC is identical. Nothing after 2023-12-29.
+- Opening bars are missing for 0.08% of eligible stock-days, mostly 2020-03-16 (market-wide halt at the open).
+- **Known limit, left in (rules are fixed):** about 10 top-50 stock-days have a false overnight gap from spin-offs, reused tickers with a short gap, or bad split records (e.g. GOLD 2019-01-02, BHVN 2022-10-04, IAC 2020-07-01, DB 2017-03-21, TGNA 2017-06-01). They distort the gap and past-return features, not the same-day target.
+- `picks` was stopped by low memory on the PC on 2026-12-09; the owner re-ran it on 2026-12-10 (297 s): 99,100 rows, 1,982 days, 4,445 symbols. Picks: 1,472 (09:36) and 1,735 (09:52), fewest in 2019 and 2023; 22/20 picks have no entry bar (no trade). Exits: 99,078 flat, 21 later day, 1 total loss (LFIN 2018-04-06, SEC suspension; never picked).
+- Quotes fetched on the Pi (`~/in_play_code/run_quotes.sh`, 41 min, 0 errors), checksums identical. Valid quotes for 94.8% (09:36) and 93.8% (09:52) of picks; the rest take the 20 bp fallback. Median half-spread 10.0 bp at 09:36 and 7.5 bp at 09:52 (mean 14.4 / 10.4; 90th percentile 31 / 22), so the flat 5 bp of rounds 1-2 would have been too low for about 70% of these trades. Spreads widen from 2021. No profit figure computed yet.
 
 ### 2026-12-08 (session 15): round 3 plan (stocks in play), draft
 - Owner: surely a model can work; asked for another. Read the stocks-in-play paper's rules, costs and results (full text searched for slippage): it charges no slippage or spread, and uses shorts and 4x leverage.
