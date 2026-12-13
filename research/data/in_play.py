@@ -233,3 +233,15 @@ def trade_prices(root: Path = IN_PLAY_DIR) -> pd.DataFrame:
     for col in ("open_0936", "open_0952", "exit_open", "exit_minute"):
         out[col] = pd.to_numeric(out[col], errors="coerce").astype(np.float64)
     return out[TRADE_PRICE_COLUMNS]
+
+
+ETF_DIRECTORY = IN_PLAY_DIR / "nasdaqtraded_2026-12-13.txt"
+
+
+def load_etf_symbols(path: Path = ETF_DIRECTORY) -> set[str]:
+    """Symbols flagged ETF in Nasdaq Trader's symbol directory (nasdaqtraded.txt, downloaded 2026-12-13).
+
+    Current listings only: delisted ETFs/ETNs (e.g. TVIX) are not flagged, so a share computed
+    from this set is a lower bound. Report use only (round 3 post-mortem)."""
+    nd = pd.read_csv(path, sep="|", dtype=str).dropna(subset=["Symbol"])
+    return set(nd.loc[nd["ETF"] == "Y", "Symbol"])

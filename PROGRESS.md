@@ -12,7 +12,7 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 - Biggest risk is overfitting, so: a locked holdout, every trial counted, deflated Sharpe, then a 6-month paper period before the first go-live.
 - Stages: **E** (published benchmarks, platform, paper trading on the Pi) → **D** (own research + gate 1) → **B** (autonomous agent). If nothing beats buy-and-hold out-of-sample after D, decide whether B is worth its cost before building it.
 
-## Where we are (2026-12-04)
+## Where we are (2026-12-13)
 
 | Stage | Exit checkpoint | Status |
 |---|---|---|
@@ -33,7 +33,8 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
    1. ~~copy `~/in_play/` to `research/data/raw/in_play/`, compare checksums, check the data~~ **done 2026-12-09**;
    2. `python -m research.run_in_play_model picks` (counts only, no profit figures): **done 2026-12-10** (the owner ran it after a low-memory stop on 2026-12-09);
    3. copy its `picks.csv` (`research/trials/runs/in_play_model/`) to the Pi, run `--stage quotes --picks`, copy `quotes.csv` back: **done 2026-12-10**;
-   4. **Next:** `python -m research.run_in_play_model score`, show the owner, and only then `score --log` (two trials).
+   4. ~~score~~ **done 2026-12-13: both versions failed** (report `research/trials/in_play_model.md`, post-mortem included). **Next: owner OK to log** with `python -m research.run_in_play_model score --log` (trials 37 and 38; the plan says both are logged whatever happens).
+   5. Then the owner picks whether there is a round 4, and which of the post-mortem's three leads (spread-aware model, cost-aware target, loser signal as a filter). Each needs its own fixed plan first.
 2b. Round 1's setups: closed unless the owner wants a different idea family (e.g. fewer, rarer trades; the cost per round trip is the wall). The intraday paper phase is not needed.
 3. The downloader fixes reach the Pi with the next `live-v*` tag; not urgent.
 
@@ -61,6 +62,13 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-13 (session 17): round 3 scored: both versions failed (owner away; not logged yet)
+- `score` (no `--log`): **inplay_xgb_0936** −9.3%/yr research, +0.1% validation after costs; **inplay_xgb_0952** −9.6% / +6.3%. SPY +14.8% / +12.1%. Before costs +2.1%/+11.7% and +2.5%/+18.0%. Both beat the candidate basket (−16% to −19%/yr) but failed SPY+5%, profitable years (except 0952 validation, 3 of 4) and double cost. Rank correlation +0.04 to +0.08, against ~0.02 in round 2. 09:36 with paid data: −42%/yr research; validation −100%, because $99 a month plus the losses use up $5,000.
+- **Post-mortem** (`research/intraday/IN_PLAY_POSTMORTEM.md`, research period only, numbers from `python -m research.run_in_play_postmortem`; the report writer now includes the file). The signal is mostly on the loser side: the lowest prediction tenth lost 1.0-1.5% by 15:55, and the rest were close to zero. Costs (17-20 bp a round trip) are about 3x the +0.06% average edge. Tight-spread trades (≤5 bp) made +0.11% after costs, and wide-spread ones (>20 bp) lost even before costs. Not concentrated in a few days, but it is in a few trades (without the best 10: −19%/−21%). Faded within research (2017 positive, 2018-19 negative).
+- ETF share (the plan says it is reported): 10.6%/12.9% of top-50 rows, 3.5-4.4% of trades. Flagged from Nasdaq Trader's current symbol directory (`research/data/raw/in_play/nasdaqtraded_2026-12-13.txt`), so it is a lower bound: delisted ETNs such as TVIX are missing.
+- Pi check (read-only): live-v7, running normally, SPY 6.75 sh, equity $4,788 (−4.2%, SPY's own fall). The 2026-12-09 run started 4 h late (12:57 AEDT, probably after a restart) and refused to trade on stale data. It wasn't a rebalance day, so there was no effect. The Pi restarted again on 2026-12-13, and its journal isn't kept across restarts, so the cause can't be traced. **Owner option:** `sudo mkdir -p /var/log/journal && sudo systemctl restart systemd-journald` keeps logs across restarts.
+- Laptop kept awake with a timed `SetThreadExecutionState` process while the owner was away.
 
 ### 2026-12-09 (session 16): round 3 data copied and checked
 - 400 files, 981 MB, checksums identical to the Pi's. Daily: 10.96M rows, 8,882 tickers (3,237 not in Alpaca's current list), no duplicates or bad prices. Minute: 37.8M rows, none missing for the 99,100 top-50 stock-days on full sessions. The top-50 list recomputed on the PC is identical. Nothing after 2023-12-29.

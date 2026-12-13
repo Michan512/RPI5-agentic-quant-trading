@@ -50,6 +50,7 @@ from shared.universe import SURVIVORSHIP_NOTE
 
 ROOT = Path(__file__).resolve().parent
 REPORT = ROOT / "trials" / "in_play_model.md"
+POSTMORTEM = ROOT / "intraday" / "IN_PLAY_POSTMORTEM.md"  # written after a failure; included in the report
 CACHE = ROOT / "trials" / "runs" / "in_play_model"
 FIRST_MONTH = "2017-01"
 LAST_MONTH = "2023-12"
@@ -354,6 +355,9 @@ def write_report(
             f"- Most traded symbols: {r_res['top_symbols']}",
             "",
         ]
+
+    if POSTMORTEM.exists():
+        lines += [POSTMORTEM.read_text(encoding="utf-8").rstrip(), ""]
 
     lines += [
         "## Known limits",
