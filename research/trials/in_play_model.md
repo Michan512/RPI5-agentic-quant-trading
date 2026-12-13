@@ -4,7 +4,7 @@ Plan (fixed before any result): `research/intraday/IN_PLAY_PLAN.md`. Runner: `py
 
 99,100 rows (rank <= 50 on full trading days), 20 features. Walk-forward XGBoost retrained monthly (2017-2023); trades top 20 with prediction > 0.25%, 25% slots, max 4/day.
 
-## inplay_xgb_0936 (entry 09:36): does not pass the screen (not logged)
+## inplay_xgb_0936 (entry 09:36): does not pass the screen (trial 37)
 
 | | Research 2017-2019 | Validation 2020-2023 |
 |---|---|---|
@@ -41,7 +41,7 @@ Plan (fixed before any result): `research/intraday/IN_PLAY_PLAN.md`. Runner: `py
 | Model | +6.5% | -21.0% | +31.9% | -9.6% |
 | SPY buy-and-hold | +18.5% | +28.7% | -18.2% | +26.2% |
 
-## inplay_xgb_0952 (entry 09:52): does not pass the screen (not logged)
+## inplay_xgb_0952 (entry 09:52): does not pass the screen (trial 38)
 
 | | Research 2017-2019 | Validation 2020-2023 |
 |---|---|---|
