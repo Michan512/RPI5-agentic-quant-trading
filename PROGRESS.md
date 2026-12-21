@@ -12,7 +12,7 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 - Biggest risk is overfitting, so: a locked holdout, every trial counted, deflated Sharpe, then a 6-month paper period before the first go-live.
 - Stages: **E** (published benchmarks, platform, paper trading on the Pi) → **D** (own research + gate 1) → **B** (autonomous agent). If nothing beats buy-and-hold out-of-sample after D, decide whether B is worth its cost before building it.
 
-## Where we are (2026-12-13)
+## Where we are (2026-12-22)
 
 | Stage | Exit checkpoint | Status |
 |---|---|---|
@@ -35,6 +35,7 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
    3. copy its `picks.csv` (`research/trials/runs/in_play_model/`) to the Pi, run `--stage quotes --picks`, copy `quotes.csv` back: **done 2026-12-10**;
    4. ~~score~~ **done 2026-12-13: both versions failed**, logged as **trials 37-38** with the owner's OK (report `research/trials/in_play_model.md`, post-mortem included).
 2c. **Rounds 4, 5, 6... (owner 2026-12-13):** keep going until day trading beats buy-and-hold SPY; the owner delegated each round's plan to Claude (fixed by committing it before its data and results; each round logged whatever happens; a gate-1 attempt still needs the owner's OK). **Round 4** plan `research/intraday/IN_PLAY_R4_PLAN.md` (committed 1a9683c): one trial `inplay_r4_net_0952`, the entry spread as a feature, trained on the after-cost return. Steps: (1) 09:36 quotes for all 39,640 top-20 stock-days, **running on the Pi since the afternoon of 2026-12-13 AEDT** (`~/in_play_code/run_quotes_r4.sh` -> `~/in_play_r4/`, log `~/in_play_r4/log.txt`, ~8 h); (2) when `~/in_play_r4/log.txt` ends with `QUOTES DONE` (if it says `GAVE UP`, re-run `~/in_play_code/run_quotes_r4.sh` with nohup; it resumes), copy `~/in_play_r4/quotes.csv` to `research/data/raw/in_play/r4/` and compare sha256 (expect ~39,640 rows at 09:36); (3) `python -m research.run_in_play_r4 picks`; (4) copy its `picks.csv` to the Pi, fetch the 09:52 quotes into the same folder, copy back; (5) `score --log`; (6) post-mortem, then the round 5 plan.
+2d. **2026-12-22:** the round 4 download had died on 13 Dec (Pi restart, 2,672 of 39,640 rows); resumed 01:49 AEDT, same command, about 9 h. Round 4 will be logged as **trial 40** (its plan says 39). A separate idea, the SPY intraday step-out overlay (`research/intraday/SPY_STEPOUT_PLAN.md`), was planned, tested and **failed as trial 39**.
 2b. Round 1's setups: closed unless the owner wants a different idea family (e.g. fewer, rarer trades; the cost per round trip is the wall). The intraday paper phase is not needed.
 3. The downloader fixes reach the Pi with the next `live-v*` tag; not urgent.
 
@@ -62,6 +63,11 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-22 (session 18, owner asleep): SPY step-out overlay failed (trial 39); round 4 download resumed
+- Owner OK'd: commits and pushes to `main` for the round 4/5 work, extra historical downloads on the Pi (free Alpaca paper keys, separate folder), and shutting WSL down if memory runs short. Not OK'd: any gate-1 attempt. Review mode is on.
+- **Overlay `spy_stepout_v1`:** hold SPY, step out when price breaks a volatility band with VIX >= 20, back in by 15:55. Plan reviewed by Gemini 4 Neon (5 changes, all accepted) and committed before code; code by Gemini Helium, reviewed, 13 tests, five planted rule breaks all caught.
+- **After costs +14.0%/yr research (SPY +14.3%) and +6.1% validation (SPY +12.0%)**; before costs +15.1% / +11.9%. 31 and 177 step-outs. All four checks failed in both periods. All 208 trades reproduced by an independent implementation. Post-mortem: `research/intraday/SPY_STEPOUT_POSTMORTEM.md`.
 
 ### 2026-12-13 (session 17): round 3 scored: both versions failed (owner away; not logged yet)
 - `score` (no `--log`): **inplay_xgb_0936** −9.3%/yr research, +0.1% validation after costs; **inplay_xgb_0952** −9.6% / +6.3%. SPY +14.8% / +12.1%. Before costs +2.1%/+11.7% and +2.5%/+18.0%. Both beat the candidate basket (−16% to −19%/yr) but failed SPY+5%, profitable years (except 0952 validation, 3 of 4) and double cost. Rank correlation +0.04 to +0.08, against ~0.02 in round 2. 09:36 with paid data: −42%/yr research; validation −100%, because $99 a month plus the losses use up $5,000.
