@@ -35,6 +35,7 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
    3. copy its `picks.csv` (`research/trials/runs/in_play_model/`) to the Pi, run `--stage quotes --picks`, copy `quotes.csv` back: **done 2026-12-10**;
    4. ~~score~~ **done 2026-12-13: both versions failed**, logged as **trials 37-38** with the owner's OK (report `research/trials/in_play_model.md`, post-mortem included).
 2c. **Rounds 4, 5, 6... (owner 2026-12-13):** keep going until day trading beats buy-and-hold SPY; the owner delegated each round's plan to Claude (fixed by committing it before its data and results; each round logged whatever happens; a gate-1 attempt still needs the owner's OK). **Round 4** plan `research/intraday/IN_PLAY_R4_PLAN.md` (committed 1a9683c): one trial `inplay_r4_net_0952`, the entry spread as a feature, trained on the after-cost return. Steps: (1) 09:36 quotes for all 39,640 top-20 stock-days, **running on the Pi since the afternoon of 2026-12-13 AEDT** (`~/in_play_code/run_quotes_r4.sh` -> `~/in_play_r4/`, log `~/in_play_r4/log.txt`, ~8 h); (2) when `~/in_play_r4/log.txt` ends with `QUOTES DONE` (if it says `GAVE UP`, re-run `~/in_play_code/run_quotes_r4.sh` with nohup; it resumes), copy `~/in_play_r4/quotes.csv` to `research/data/raw/in_play/r4/` and compare sha256 (expect ~39,640 rows at 09:36); (3) `python -m research.run_in_play_r4 picks`; (4) copy its `picks.csv` to the Pi, fetch the 09:52 quotes into the same folder, copy back; (5) `score --log`; (6) post-mortem, then the round 5 plan.
+2e. **Round 4 failed (trial 40, 2026-12-22).** Next intraday round waits for the owner's choice: short side, high-volatility days only, or pause (`research/intraday/IN_PLAY_R4_POSTMORTEM.md`).
 2d. **2026-12-22:** the round 4 download had died on 13 Dec (Pi restart, 2,672 of 39,640 rows); resumed 01:49 AEDT, same command, about 9 h. Round 4 will be logged as **trial 40** (its plan says 39). A separate idea, the SPY intraday step-out overlay (`research/intraday/SPY_STEPOUT_PLAN.md`), was planned, tested and **failed as trial 39**.
 2b. Round 1's setups: closed unless the owner wants a different idea family (e.g. fewer, rarer trades; the cost per round trip is the wall). The intraday paper phase is not needed.
 3. The downloader fixes reach the Pi with the next `live-v*` tag; not urgent.
@@ -63,6 +64,11 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-22 (session 18b): round 4 scored: failed (trial 40)
+- 09:36 quotes: 39,640 rows, checksums identical, 95.4% valid, median half-spread 8.4 bp; the 1,472 rows reused from round 3 are identical. `picks`: 2,257 picks (567 in 2017 down to 58 in 2023). 09:52 quotes for all picks (25 min on the Pi), checksums identical.
+- **inplay_r4_net_0952: −10.7%/yr research, +5.6% validation after costs** (SPY +14.8% / +12.1%); before costs +6.0% / +17.5%. Failed SPY+5%, profitable years and double cost in both periods; beat the candidate basket. Report `research/trials/in_play_r4.md`, post-mortem `research/intraday/IN_PLAY_R4_POSTMORTEM.md`: costs still about twice the edge, the strong signal is on the losing side, and the edge faded again within research. The next round needs the owner's choice (short side / high-volatility days / pause).
+- Owner: planner, reviewer fallback and executor fallback switched to Opus 5.6 / Sonnet 5.6 (global settings), and the research agent's researcher to `claude-opus-5-6` (same price; one test call OK).
 
 ### 2026-12-22 (session 18, owner asleep): SPY step-out overlay failed (trial 39); round 4 download resumed
 - Owner OK'd: commits and pushes to `main` for the round 4/5 work, extra historical downloads on the Pi (free Alpaca paper keys, separate folder), and shutting WSL down if memory runs short. Not OK'd: any gate-1 attempt. Review mode is on.
