@@ -55,7 +55,7 @@ Status (2026-11-29): all three stages are built. The Pi paper-trades on Alpaca f
 | **SQLite** | Ledger of orders, fills, positions, events and AUD/USD rates on the Pi (also the tax record) | A single file, no server, reliable | Postgres (too heavy for a Pi) |
 | **Raspberry Pi 5 (8 GB)**, Debian 13, systemd, Tailscale | The always-on live machine | Cheap, low power, physically separate from the research PC | Cloud VM |
 | **Docker (in WSL2)** | Sandbox for agent-written code: no network, read-only, no keys, resource caps | Strong isolation with ordinary tools | gVisor, Firecracker (heavier to run) |
-| **Anthropic API** (Claude Opus 5.5) | The Stage B researcher: hypothesis, code, lesson | Strong at code; prompt caching keeps a session to about $0.10–0.20 an idea | — |
+| **Anthropic API** (Claude Opus 5.6) | The Stage B researcher: hypothesis, code, lesson | Strong at code; prompt caching keeps a session to about $0.10–0.20 an idea | — |
 | **OpenAI + DeepSeek APIs** | Gate 2 reviewers, deliberately from other providers than the author | Independent blind spots | Gemini (supported, not configured) |
 
 **Hardware note:** all of Stage E runs on an ordinary laptop (i7, 16 GB). The heaviest job, a walk-forward XGBoost backtest, takes 46 seconds. A GPU would only matter for running local LLMs or deep-learning models in Stage B.

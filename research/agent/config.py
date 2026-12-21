@@ -31,8 +31,8 @@ class ModelSpec:
         return self.label or self.provider
 
 
-# Researcher: Claude Opus 5.5 ($4 / $20 per million tokens, cache reads $0.20).
-RESEARCHER = ModelSpec("anthropic", "claude-opus-5-5", "ANTHROPIC_API_KEY", 4.0, 20.0, label="anthropic")
+# Researcher: Claude Opus 5.6 ($4 / $20 per million tokens, cache reads $0.20; owner switched from 5.5 on 2026-12-22).
+RESEARCHER = ModelSpec("anthropic", "claude-opus-5-6", "ANTHROPIC_API_KEY", 4.0, 20.0, label="anthropic")
 
 # Gate 2 reviewers: other providers, any OpenAI-compatible chat API. Reviewers whose
 # key variable is unset are skipped, and promotion waits until at least MIN_REVIEWERS
