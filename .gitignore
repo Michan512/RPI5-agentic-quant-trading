@@ -69,3 +69,6 @@ research/agent/jobs/
 research/agent/sandbox_data/
 research/agent/state/
 research/gates/sandbox_data/
+
+# stock-selection working files (rebuilt from raw data)
+research/stocks/state/

@@ -1,0 +1,1960 @@
+symbol,seg,type,company_id,confidence,note,part,start,end,ending,eligible,security
+A,0,common,A,high,,0,2016-01-04,2023-12-29,,True,A#0.0
+AA,0,common,AA_before_2016-11-01,high,before: old Alcoa Inc (renamed Arconic; later HWM); after: new Alcoa Corp,0,2016-01-04,2016-10-31,other,True,AA#0.0
+AA,0,common,AA,high,before: old Alcoa Inc (renamed Arconic; later HWM); after: new Alcoa Corp,1,2016-11-01,2023-12-29,,True,AA#0.1
+AABA,0,fund,AABA,high,Altaba investment company (former Yahoo); delisted for liquidation,0,2017-06-19,2019-10-02,other,False,AABA#0.0
+AAL,0,common,AAL,high,,0,2016-01-04,2023-12-29,,True,AAL#0.0
+AAN,0,common,AAN_before_2020-12-01,medium,before: old Aaron's (became PRG Holdings); after: spun-off Aaron's Co,0,2016-01-04,2020-11-30,other,True,AAN#0.0
+AAN,0,common,PRG,medium,before: old Aaron's (became PRG Holdings); after: spun-off Aaron's Co,1,2020-12-01,2023-12-29,,True,AAN#0.1
+AAOI,0,common,AAOI,high,,0,2016-01-04,2023-12-29,,True,AAOI#0.0
+AAP,0,common,AAP,high,,0,2016-01-04,2023-12-29,,True,AAP#0.0
+AAPL,0,common,AAPL,high,,0,2016-01-04,2023-12-29,,True,AAPL#0.0
+AAXJ,0,fund,AAXJ,high,,0,2016-01-04,2023-12-29,,False,AAXJ#0.0
+AAXN,0,common,AXON,high,renamed to AXON,0,2017-04-06,2021-01-25,renamed,True,AAXN#0.0
+ABBV,0,common,ABBV,high,,0,2016-01-04,2023-12-29,,True,ABBV#0.0
+ABC,0,common,COR,high,AmerisourceBergen renamed Cencora; ticker COR,0,2016-01-04,2023-08-29,renamed,True,ABC#0.0
+ABCM,0,adr,ABCM,medium,Abcam; acquired by Danaher,0,2020-10-22,2023-12-05,acquired,True,ABCM#0.0
+ABEV,0,adr,ABEV,high,,0,2016-01-04,2023-12-29,,True,ABEV#0.0
+ABMD,0,common,ABMD,high,,0,2016-01-04,2022-12-21,acquired,True,ABMD#0.0
+ABNB,0,common,ABNB,high,,0,2020-12-10,2023-12-29,,True,ABNB#0.0
+ABT,0,common,ABT,high,,0,2016-01-04,2023-12-29,,True,ABT#0.0
+ABX,0,common,GOLD,high,Barrick Gold moved to ticker GOLD,0,2016-01-04,2018-12-31,renamed,True,ABX#0.0
+ACAD,0,common,ACAD,high,,0,2016-01-04,2023-12-29,,True,ACAD#0.0
+ACB,0,common,ACB,high,,0,2018-10-23,2023-12-29,,True,ACB#0.0
+ACC,0,common,ACC,high,,0,2016-01-04,2022-08-09,acquired,True,ACC#0.0
+ACGL,0,common,ACGL,high,,0,2016-01-04,2023-12-29,,True,ACGL#0.0
+ACHC,0,common,ACHC,high,,0,2016-01-04,2023-12-29,,True,ACHC#0.0
+ACI,1,common,ACI,high,,0,2020-06-26,2023-12-29,,True,ACI#1.0
+ACIA,0,common,ACIA,high,,0,2016-05-13,2021-02-26,acquired,True,ACIA#0.0
+ACLS,0,common,ACLS,high,,0,2016-01-04,2023-12-29,,True,ACLS#0.0
+ACM,0,common,ACM,high,,0,2016-01-04,2023-12-29,,True,ACM#0.0
+ACN,0,common,ACN,high,,0,2016-01-04,2023-12-29,,True,ACN#0.0
+ACWI,0,fund,ACWI,high,,0,2016-01-04,2023-12-29,,False,ACWI#0.0
+ACWX,0,fund,ACWX,high,,0,2016-01-04,2023-12-29,,False,ACWX#0.0
+ADBE,0,common,ADBE,high,,0,2016-01-04,2023-12-29,,True,ADBE#0.0
+ADI,0,common,ADI,high,,0,2016-01-04,2023-12-29,,True,ADI#0.0
+ADM,0,common,ADM,high,,0,2016-01-04,2023-12-29,,True,ADM#0.0
+ADNT,0,common,ADNT,high,,0,2016-10-31,2023-12-29,,True,ADNT#0.0
+ADP,0,common,ADP,high,,0,2016-01-04,2023-12-29,,True,ADP#0.0
+ADS,0,common,BFH,high,Alliance Data renamed Bread Financial; ticker BFH,0,2016-01-04,2022-04-01,renamed,True,ADS#0.0
+ADSK,0,common,ADSK,high,,0,2016-01-04,2023-12-29,,True,ADSK#0.0
+ADT,0,common,ADT,high,ADT Corp taken private by Apollo,0,2016-01-04,2016-04-29,acquired,True,ADT#0.0
+AEE,0,common,AEE,high,,0,2016-01-04,2023-12-29,,True,AEE#0.0
+AEM,0,common,AEM,high,,0,2016-01-04,2023-12-29,,True,AEM#0.0
+AEO,0,common,AEO,high,,0,2016-01-04,2023-12-29,,True,AEO#0.0
+AEP,0,common,AEP,high,,0,2016-01-04,2023-12-29,,True,AEP#0.0
+AER,0,common,AER,high,,0,2016-01-04,2023-12-29,,True,AER#0.0
+AES,0,common,AES,high,,0,2016-01-04,2023-12-29,,True,AES#0.0
+AET,0,common,AET,high,,0,2016-01-04,2018-11-28,acquired,True,AET#0.0
+AFL,0,common,AFL,high,,0,2016-01-04,2023-12-29,,True,AFL#0.0
+AFRM,0,common,AFRM,high,,0,2021-01-13,2023-12-29,,True,AFRM#0.0
+AG,0,common,AG,high,,0,2016-01-04,2023-12-29,,True,AG#0.0
+AGCO,0,common,AGCO,high,,0,2016-01-04,2023-12-29,,True,AGCO#0.0
+AGG,0,fund,AGG,high,,0,2016-01-04,2023-12-29,,False,AGG#0.0
+AGN,0,common,AGN,high,,0,2016-01-04,2020-05-08,acquired,True,AGN#0.0
+AGNC,0,common,AGNC,high,,0,2016-01-04,2023-12-29,,True,AGNC#0.0
+AGQ,0,fund,AGQ,high,,0,2016-01-04,2023-12-29,,False,AGQ#0.0
+AGU,0,common,AGU,high,merged with Potash into Nutrien,0,2016-01-04,2017-12-29,acquired,True,AGU#0.0
+AHT,0,common,AHT,high,,0,2016-01-04,2023-12-29,,True,AHT#0.0
+AI,1,common,AI,high,,0,2020-12-09,2023-12-29,,True,AI#1.0
+AIG,0,common,AIG,high,,0,2016-01-04,2023-12-29,,True,AIG#0.0
+AIMC,0,common,AIMC,high,,0,2016-01-04,2023-03-24,acquired,True,AIMC#0.0
+AIV,0,common,AIV,high,,0,2016-01-04,2023-12-29,,True,AIV#0.0
+AIZ,0,common,AIZ,high,,0,2016-01-04,2023-12-29,,True,AIZ#0.0
+AJG,0,common,AJG,high,,0,2016-01-04,2023-12-29,,True,AJG#0.0
+AKAM,0,common,AKAM,high,,0,2016-01-04,2023-12-29,,True,AKAM#0.0
+AKRX,0,common,AKRX,high,Akorn bankruptcy,0,2016-01-04,2020-05-29,failed,True,AKRX#0.0
+AKS,0,common,AKS,high,,0,2016-01-04,2020-03-12,acquired,True,AKS#0.0
+ALB,0,common,ALB,high,,0,2016-01-04,2023-12-29,,True,ALB#0.0
+ALC,0,common,ALC,high,,0,2019-04-09,2023-12-29,,True,ALC#0.0
+ALGN,0,common,ALGN,high,,0,2016-01-04,2023-12-29,,True,ALGN#0.0
+ALK,0,common,ALK,high,,0,2016-01-04,2023-12-29,,True,ALK#0.0
+ALKS,0,common,ALKS,high,,0,2016-01-04,2023-12-29,,True,ALKS#0.0
+ALL,0,common,ALL,high,,0,2016-01-04,2023-12-29,,True,ALL#0.0
+ALLE,0,common,ALLE,high,,0,2016-01-04,2023-12-29,,True,ALLE#0.0
+ALLY,0,common,ALLY,high,,0,2016-01-04,2023-12-29,,True,ALLY#0.0
+ALNY,0,common,ALNY,high,,0,2016-01-04,2023-12-29,,True,ALNY#0.0
+ALR,0,common,ALR,high,,0,2016-01-04,2017-10-02,acquired,True,ALR#0.0
+ALSN,0,common,ALSN,high,,0,2016-01-04,2023-12-29,,True,ALSN#0.0
+ALV,0,common,ALV,high,,0,2016-01-04,2023-12-29,,True,ALV#0.0
+ALXN,0,common,ALXN,high,,0,2016-01-04,2021-07-20,acquired,True,ALXN#0.0
+AM,0,common,AM_before_2019-03-13,medium,before: Antero Midstream Partners LP; after: Antero Midstream Corp (former AMGP),0,2016-01-04,2019-03-12,other,True,AM#0.0
+AM,0,common,AM,medium,before: Antero Midstream Partners LP; after: Antero Midstream Corp (former AMGP),1,2019-03-13,2023-12-29,,True,AM#0.1
+AMAT,0,common,AMAT,high,,0,2016-01-04,2023-12-29,,True,AMAT#0.0
+AMBA,0,common,AMBA,high,,0,2016-01-04,2023-12-29,,True,AMBA#0.0
+AMC,0,common,AMC,high,,0,2016-01-04,2023-12-29,,True,AMC#0.0
+AMCR,0,common,AMCR,high,,0,2019-06-11,2023-12-29,,True,AMCR#0.0
+AMCX,0,common,AMCX,high,,0,2016-01-04,2023-12-29,,True,AMCX#0.0
+AMD,0,common,AMD,high,,0,2016-01-04,2023-12-29,,True,AMD#0.0
+AME,0,common,AME,high,,0,2016-01-04,2023-12-29,,True,AME#0.0
+AMED,0,common,AMED,high,,0,2016-01-04,2023-12-29,,True,AMED#0.0
+AMG,0,common,AMG,high,,0,2016-01-04,2023-12-29,,True,AMG#0.0
+AMGN,0,common,AMGN,high,,0,2016-01-04,2023-12-29,,True,AMGN#0.0
+AMH,0,common,AMH,high,,0,2016-01-04,2023-12-29,,True,AMH#0.0
+AMJ,0,fund,AMJ,high,JPMorgan Alerian MLP ETN,0,2016-01-04,2023-12-29,,False,AMJ#0.0
+AMLP,0,fund,AMLP,high,,0,2016-01-04,2023-12-29,,False,AMLP#0.0
+AMN,0,common,AMN,high,,0,2016-10-27,2023-12-29,,True,AMN#0.0
+AMP,0,common,AMP,high,,0,2016-01-04,2023-12-29,,True,AMP#0.0
+AMR,1,common,AMR,high,,0,2021-02-04,2023-12-29,,True,AMR#1.0
+AMRN,0,adr,AMRN,high,,0,2016-01-04,2023-12-29,,True,AMRN#0.0
+AMSG,0,common,EVHC,medium,merged with Envision Healthcare; new ticker EVHC,0,2016-01-04,2016-12-01,renamed,True,AMSG#0.0
+AMT,0,common,AMT,high,,0,2016-01-04,2023-12-29,,True,AMT#0.0
+AMTD,0,common,AMTD,high,TD Ameritrade acquired by Schwab,0,2016-01-04,2020-10-05,acquired,True,AMTD#0.0
+AMWL,0,common,AMWL,high,,0,2020-09-17,2023-12-29,,True,AMWL#0.0
+AMX,0,adr,AMX,high,,0,2016-01-04,2023-12-29,,True,AMX#0.0
+AMZN,0,common,AMZN,high,,0,2016-01-04,2023-12-29,,True,AMZN#0.0
+AN,0,common,AN,high,,0,2016-01-04,2023-12-29,,True,AN#0.0
+ANAC,0,common,ANAC,high,,0,2016-01-04,2016-06-23,acquired,True,ANAC#0.0
+ANDV,0,common,ANDV,high,Andeavor acquired by Marathon Petroleum,0,2017-08-01,2018-09-28,acquired,True,ANDV#0.0
+ANET,0,common,ANET,high,,0,2016-01-04,2023-12-29,,True,ANET#0.0
+ANF,0,common,ANF,high,,0,2016-01-04,2023-12-29,,True,ANF#0.0
+ANSS,0,common,ANSS,high,,0,2016-01-04,2023-12-29,,True,ANSS#0.0
+ANTM,0,common,ELV,high,renamed Elevance Health; ticker ELV,0,2016-01-04,2022-06-27,renamed,True,ANTM#0.0
+ANY,0,common,ANY,medium,Sphere 3D,0,2016-01-04,2023-12-29,,True,ANY#0.0
+AON,0,common,AON,high,,0,2016-01-04,2023-12-29,,True,AON#0.0
+AOS,0,common,AOS,high,,0,2016-01-04,2023-12-29,,True,AOS#0.0
+APA,0,common,APA,high,,0,2016-01-04,2023-12-29,,True,APA#0.0
+APC,0,common,APC,high,Anadarko acquired by Occidental,0,2016-01-04,2019-08-08,acquired,True,APC#0.0
+APD,0,common,APD,high,,0,2016-01-04,2023-12-29,,True,APD#0.0
+APH,0,common,APH,high,,0,2016-01-04,2023-12-29,,True,APH#0.0
+APHA,0,common,APHA,medium,Aphria merged with Tilray (TLRY),0,2018-11-02,2021-04-30,acquired,True,APHA#0.0
+APLS,0,common,APLS,high,,0,2017-11-09,2023-12-29,,True,APLS#0.0
+APO,0,common,APO,high,,0,2016-01-04,2023-12-29,,True,APO#0.0
+APP,0,common,APP,high,,0,2021-04-15,2023-12-29,,True,APP#0.0
+APPN,0,common,APPN,high,,0,2017-05-25,2023-12-29,,True,APPN#0.0
+APPS,0,common,APPS,high,,0,2016-01-04,2023-12-29,,True,APPS#0.0
+APTV,0,common,APTV,high,,0,2017-12-05,2023-12-29,,True,APTV#0.0
+AR,0,common,AR,high,,0,2016-01-04,2023-12-29,,True,AR#0.0
+ARCH,0,common,ARCH,high,,0,2016-10-05,2023-12-29,,True,ARCH#0.0
+ARCT,0,common,ARCT,high,,0,2017-11-16,2023-12-29,,True,ARCT#0.0
+ARE,0,common,ARE,high,,0,2016-01-04,2023-12-29,,True,ARE#0.0
+ARES,0,common,ARES,high,,0,2016-01-04,2023-12-29,,True,ARES#0.0
+ARG,0,common,ARG,high,,0,2016-01-04,2016-05-20,acquired,True,ARG#0.0
+ARGX,0,adr,ARGX,high,,0,2017-05-18,2023-12-29,,True,ARGX#0.0
+ARIA,0,common,ARIA,high,Ariad acquired by Takeda,0,2016-01-04,2017-02-15,acquired,True,ARIA#0.0
+ARKF,0,fund,ARKF,high,,0,2019-02-04,2023-12-29,,False,ARKF#0.0
+ARKG,0,fund,ARKG,high,,0,2016-01-04,2023-12-29,,False,ARKG#0.0
+ARKK,0,fund,ARKK,high,,0,2016-01-04,2023-12-29,,False,ARKK#0.0
+ARKQ,0,fund,ARKQ,high,,0,2016-01-04,2023-12-29,,False,ARKQ#0.0
+ARKW,0,fund,ARKW,high,,0,2016-01-04,2023-12-29,,False,ARKW#0.0
+ARM,0,adr,ARM,high,,0,2023-09-14,2023-12-29,,True,ARM#0.0
+ARMH,0,adr,ARMH,high,ARM Holdings acquired by SoftBank,0,2016-01-04,2016-09-02,acquired,True,ARMH#0.0
+ARMK,0,common,ARMK,high,,0,2016-01-04,2023-12-29,,True,ARMK#0.0
+ARNA,0,common,ARNA,high,,0,2016-01-04,2022-03-10,acquired,True,ARNA#0.0
+ARNC,0,common,ARNC_before_2020-04-01,high,before: Arconic Inc (became Howmet HWM); after: new Arconic Corp (bought by Apollo 2023),0,2016-11-01,2020-03-31,other,True,ARNC#0.0
+ARNC,0,common,HWM,high,before: Arconic Inc (became Howmet HWM); after: new Arconic Corp (bought by Apollo 2023),1,2020-04-01,2023-08-17,acquired,True,ARNC#0.1
+ARRS,0,common,ARRS,high,,0,2016-01-04,2019-04-03,acquired,True,ARRS#0.0
+ARRY,0,common,ARRY_BIOPHARMA,high,Array BioPharma acquired by Pfizer,0,2016-01-04,2019-07-29,acquired,True,ARRY#0.0
+ARRY,1,common,ARRY,high,Array Technologies,0,2020-10-15,2023-12-29,,True,ARRY#1.0
+ARWR,0,common,ARWR,high,,0,2016-01-04,2023-12-29,,True,ARWR#0.0
+ASAN,0,common,ASAN,high,,0,2020-09-30,2023-12-29,,True,ASAN#0.0
+ASH,0,common,ASH,high,,0,2016-01-04,2023-12-29,,True,ASH#0.0
+ASHR,0,fund,ASHR,high,,0,2016-01-04,2023-12-29,,False,ASHR#0.0
+ASML,0,adr,ASML,medium,New York registry shares,0,2016-01-04,2023-12-29,,True,ASML#0.0
+ASO,0,common,ASO,high,,0,2020-10-02,2023-12-29,,True,ASO#0.0
+ATER,0,common,ATER,high,,0,2021-04-30,2023-12-29,,True,ATER#0.0
+ATH,0,common,ATH,high,Athene merged with Apollo,0,2016-12-09,2021-12-31,acquired,True,ATH#0.0
+ATHM,0,adr,ATHM,high,,0,2016-01-04,2023-12-29,,True,ATHM#0.0
+ATHN,0,common,ATHN,high,,0,2016-01-04,2019-02-11,acquired,True,ATHN#0.0
+ATO,0,common,ATO,high,,0,2016-01-04,2023-12-29,,True,ATO#0.0
+ATUS,0,common,ATUS,high,,0,2017-06-22,2023-12-29,,True,ATUS#0.0
+ATVI,0,common,ATVI,high,,0,2016-01-04,2023-10-12,acquired,True,ATVI#0.0
+AU,0,adr,AU,medium,ADS until 2023 redomicile then ordinary shares,0,2016-01-04,2023-12-29,,True,AU#0.0
+AUPH,0,common,AUPH,high,,0,2016-01-04,2023-12-29,,True,AUPH#0.0
+AUY,0,common,AUY,high,,0,2016-01-04,2023-03-31,acquired,True,AUY#0.0
+AVB,0,common,AVB,high,,0,2016-01-04,2023-12-29,,True,AVB#0.0
+AVGO,0,common,AVGO,high,,0,2016-01-04,2023-12-29,,True,AVGO#0.0
+AVLR,0,common,AVLR,high,,0,2018-06-15,2022-10-18,acquired,True,AVLR#0.0
+AVT,0,common,AVT,high,,0,2016-01-04,2023-12-29,,True,AVT#0.0
+AVTR,0,common,AVTR,high,,0,2019-05-17,2023-12-29,,True,AVTR#0.0
+AVY,0,common,AVY,high,,0,2016-01-04,2023-12-29,,True,AVY#0.0
+AWK,0,common,AWK,high,,0,2016-01-04,2023-12-29,,True,AWK#0.0
+AXON,1,common,AXON,high,,0,2021-01-26,2023-12-29,,True,AXON#1.0
+AXP,0,common,AXP,high,,0,2016-01-04,2023-12-29,,True,AXP#0.0
+AXS,0,common,AXS,high,,0,2016-01-04,2023-12-29,,True,AXS#0.0
+AXSM,0,common,AXSM,high,,0,2016-01-04,2023-12-29,,True,AXSM#0.0
+AXTA,0,common,AXTA,high,,0,2016-01-04,2023-12-29,,True,AXTA#0.0
+AYI,0,common,AYI,high,,0,2016-01-04,2023-12-29,,True,AYI#0.0
+AYX,0,common,AYX,high,,0,2017-03-24,2023-12-29,,True,AYX#0.0
+AZN,0,adr,AZN,high,,0,2016-01-04,2023-12-29,,True,AZN#0.0
+AZO,0,common,AZO,high,,0,2016-01-04,2023-12-29,,True,AZO#0.0
+AZPN,0,common,AZPN,high,,0,2016-01-04,2023-12-29,,True,AZPN#0.0
+BA,0,common,BA,high,,0,2016-01-04,2023-12-29,,True,BA#0.0
+BABA,0,adr,BABA,high,,0,2016-01-04,2023-12-29,,True,BABA#0.0
+BAC,0,common,BAC,high,,0,2016-01-04,2023-12-29,,True,BAC#0.0
+BAH,0,common,BAH,high,,0,2016-01-04,2023-12-29,,True,BAH#0.0
+BALL,0,common,BALL,high,,0,2022-05-10,2023-12-29,,True,BALL#0.0
+BAM,0,common,BAM_before_2022-12-12,high,before: Brookfield Asset Management Inc (now BN); after: spun-off asset manager BAM,0,2016-01-04,2022-12-11,other,True,BAM#0.0
+BAM,0,common,BN,high,before: Brookfield Asset Management Inc (now BN); after: spun-off asset manager BAM,1,2022-12-12,2023-12-29,,True,BAM#0.1
+BAND,0,common,BAND,high,,0,2017-11-10,2023-12-29,,True,BAND#0.0
+BAP,0,common,BAP,high,,0,2016-01-04,2023-12-29,,True,BAP#0.0
+BAX,0,common,BAX,high,,0,2016-01-04,2023-12-29,,True,BAX#0.0
+BB,0,common,BB,high,,0,2017-10-16,2023-12-29,,True,BB#0.0
+BBBY,0,common,BBBY,high,Bed Bath & Beyond bankruptcy,0,2016-01-04,2023-05-02,failed,True,BBBY#0.0
+BBD,0,adr,BBD,high,,0,2016-01-04,2023-12-29,,True,BBD#0.0
+BBIG,0,common,BBIG,medium,Vinco Ventures collapse and delisting,0,2020-11-12,2023-07-27,failed,True,BBIG#0.0
+BBL,0,adr,BHP,high,BHP Plc ADR ended on unification into BHP Group Ltd,0,2016-01-04,2022-01-28,other,True,BBL#0.0
+BBRY,0,common,BB,high,renamed to BB,0,2016-01-04,2017-10-13,renamed,True,BBRY#0.0
+BBT,0,common,TFC,high,BB&T became Truist; ticker TFC,0,2016-01-04,2019-12-06,renamed,True,BBT#0.0
+BBWI,0,common,BBWI,high,,0,2021-08-03,2023-12-29,,True,BBWI#0.0
+BBY,0,common,BBY,high,,0,2016-01-04,2023-12-29,,True,BBY#0.0
+BC,0,common,BC,high,,0,2016-01-04,2023-12-29,,True,BC#0.0
+BCR,0,common,BCR,high,,0,2016-01-04,2017-12-28,acquired,True,BCR#0.0
+BCS,0,adr,BCS,high,,0,2016-01-04,2023-12-29,,True,BCS#0.0
+BDX,0,common,BDX,high,,0,2016-01-04,2023-12-29,,True,BDX#0.0
+BE,0,common,BE,high,,0,2018-07-25,2023-12-29,,True,BE#0.0
+BEAM,0,common,BEAM,high,,0,2020-02-06,2023-12-29,,True,BEAM#0.0
+BEAV,0,common,BEAV,high,,0,2016-01-04,2017-04-12,acquired,True,BEAV#0.0
+BEKE,0,adr,BEKE,high,,0,2020-08-13,2023-12-29,,True,BEKE#0.0
+BEN,0,common,BEN,high,,0,2016-01-04,2023-12-29,,True,BEN#0.0
+BERY,0,common,BERY,high,,0,2016-01-04,2023-12-29,,True,BERY#0.0
+BFAM,0,common,BFAM,high,,0,2016-01-04,2023-12-29,,True,BFAM#0.0
+BFT,0,other,BFT,high,SPAC Foley Trasimene II; became Paysafe PSFE,0,2020-10-09,2021-03-30,renamed,False,BFT#0.0
+BG,0,common,BG,high,,0,2016-01-04,2023-12-29,,True,BG#0.0
+BGNE,0,adr,BGNE,high,,0,2016-02-03,2023-12-29,,True,BGNE#0.0
+BHC,0,common,BHC,high,,0,2018-07-16,2023-12-29,,True,BHC#0.0
+BHF,0,common,BHF,high,,0,2017-08-07,2023-12-29,,True,BHF#0.0
+BHGE,0,common,BKR,high,renamed to BKR,0,2017-07-05,2019-10-17,renamed,True,BHGE#0.0
+BHI,0,common,BKR,medium,merged with GE Oil & Gas into BHGE (now BKR),0,2016-01-04,2017-07-03,renamed,True,BHI#0.0
+BHP,0,adr,BHP,high,,0,2016-01-04,2023-12-29,,True,BHP#0.0
+BHVN,0,common,BHVN_before_2022-10-04,high,before: old Biohaven (bought by Pfizer); after: spun-off new Biohaven Ltd,0,2017-05-04,2022-10-03,other,True,BHVN#0.0
+BHVN,0,common,BHVN,high,before: old Biohaven (bought by Pfizer); after: spun-off new Biohaven Ltd,1,2022-10-04,2023-12-29,,True,BHVN#0.1
+BIDU,0,adr,BIDU,high,,0,2016-01-04,2023-12-29,,True,BIDU#0.0
+BIG,0,common,BIG,high,,0,2016-01-04,2023-12-29,,True,BIG#0.0
+BIGC,0,common,BIGC,high,,0,2020-08-05,2023-12-29,,True,BIGC#0.0
+BIIB,0,common,BIIB,high,,0,2016-01-04,2023-12-29,,True,BIIB#0.0
+BIL,0,fund,BIL,high,,0,2016-01-04,2023-12-29,,False,BIL#0.0
+BILI,0,adr,BILI,high,,0,2018-03-28,2023-12-29,,True,BILI#0.0
+BILL,0,common,BILL,high,,0,2019-12-12,2023-12-29,,True,BILL#0.0
+BIO,0,common,BIO,high,,0,2016-01-04,2023-12-29,,True,BIO#0.0
+BITA,0,adr,BITA,high,Bitauto taken private,0,2016-01-04,2020-11-04,acquired,True,BITA#0.0
+BITO,0,fund,BITO,high,,0,2021-10-19,2023-12-29,,False,BITO#0.0
+BIV,0,fund,BIV,high,,0,2016-01-04,2023-12-29,,False,BIV#0.0
+BIVV,0,common,BIVV,high,,0,2017-02-02,2018-03-08,acquired,True,BIVV#0.0
+BJ,0,common,BJ,high,,0,2018-06-28,2023-12-29,,True,BJ#0.0
+BK,0,common,BK,high,,0,2016-01-04,2023-12-29,,True,BK#0.0
+BKD,0,common,BKD,high,,0,2016-01-04,2023-12-29,,True,BKD#0.0
+BKI,0,common,BKI,high,,0,2017-10-02,2023-09-01,acquired,True,BKI#0.0
+BKLN,0,fund,BKLN,high,,0,2016-01-04,2023-12-29,,False,BKLN#0.0
+BKNG,0,common,BKNG,high,,0,2018-02-27,2023-12-29,,True,BKNG#0.0
+BKR,0,common,BKR,high,,0,2019-10-18,2023-12-29,,True,BKR#0.0
+BLDP,0,common,BLDP,high,,0,2016-01-04,2023-12-29,,True,BLDP#0.0
+BLDR,0,common,BLDR,high,,0,2016-01-04,2023-12-29,,True,BLDR#0.0
+BLK,0,common,BLK,high,,0,2016-01-04,2023-12-29,,True,BLK#0.0
+BLL,0,common,BALL,high,renamed to BALL,0,2016-01-04,2022-05-09,renamed,True,BLL#0.0
+BLNK,0,common,BLNK,high,,0,2018-02-14,2023-12-29,,True,BLNK#0.0
+BLUE,0,common,BLUE,high,,0,2016-01-04,2023-12-29,,True,BLUE#0.0
+BMRN,0,common,BMRN,high,,0,2016-01-04,2023-12-29,,True,BMRN#0.0
+BMY,0,common,BMY,high,,0,2016-01-04,2023-12-29,,True,BMY#0.0
+BN,0,common,BN,high,,0,2022-12-12,2023-12-29,,True,BN#0.0
+BND,0,fund,BND,high,,0,2016-01-04,2023-12-29,,False,BND#0.0
+BNDX,0,fund,BNDX,high,,0,2016-01-04,2023-12-29,,False,BNDX#0.0
+BNGO,0,common,BNGO,high,,0,2018-09-21,2023-12-29,,True,BNGO#0.0
+BNS,0,common,BNS,high,,0,2016-01-04,2023-12-29,,True,BNS#0.0
+BNTX,0,adr,BNTX,high,,0,2019-10-10,2023-12-29,,True,BNTX#0.0
+BOIL,0,fund,BOIL,high,,0,2016-01-04,2023-12-29,,False,BOIL#0.0
+BOX,0,common,BOX,high,,0,2016-01-04,2023-12-29,,True,BOX#0.0
+BP,0,adr,BP,high,,0,2016-01-04,2023-12-29,,True,BP#0.0
+BPL,0,common,BPL,high,,0,2016-01-04,2019-10-31,acquired,True,BPL#0.0
+BR,0,common,BR,high,,0,2016-01-04,2023-12-29,,True,BR#0.0
+BRCD,0,common,BRCD,high,,0,2016-01-04,2017-11-16,acquired,True,BRCD#0.0
+BRO,0,common,BRO,high,,0,2016-01-04,2023-12-29,,True,BRO#0.0
+BROS,0,common,BROS,high,,0,2021-09-15,2023-12-29,,True,BROS#0.0
+BRX,0,common,BRX,high,,0,2016-01-04,2023-12-29,,True,BRX#0.0
+BRZU,0,fund,BRZU,high,,0,2016-01-04,2023-12-29,,False,BRZU#0.0
+BSFT,0,common,BSFT,high,,0,2016-01-04,2018-02-01,acquired,True,BSFT#0.0
+BSV,0,fund,BSV,high,,0,2016-01-04,2023-12-29,,False,BSV#0.0
+BSX,0,common,BSX,high,,0,2016-01-04,2023-12-29,,True,BSX#0.0
+BSY,0,common,BSY,high,,0,2020-09-23,2023-12-29,,True,BSY#0.0
+BTBT,0,common,BTBT,high,,0,2020-08-07,2023-12-29,,True,BTBT#0.0
+BTI,0,adr,BTI,high,,0,2016-01-04,2023-12-29,,True,BTI#0.0
+BTU,1,common,BTU,high,,0,2017-04-04,2023-12-29,,True,BTU#1.0
+BTX,1,common,BTX,medium,Brooklyn ImmunoTherapeutics; renamed Eterna ERNA,0,2021-03-26,2022-10-14,renamed,True,BTX#1.0
+BUD,0,adr,BUD,high,,0,2016-01-04,2023-12-29,,True,BUD#0.0
+BURL,0,common,BURL,high,,0,2016-01-04,2023-12-29,,True,BURL#0.0
+BWA,0,common,BWA,high,,0,2016-01-04,2023-12-29,,True,BWA#0.0
+BWLD,0,common,BWLD,high,,0,2016-01-04,2018-02-02,acquired,True,BWLD#0.0
+BX,0,common,BX,high,,0,2016-01-04,2023-12-29,,True,BX#0.0
+BXLT,0,common,BXLT,high,,0,2016-01-04,2016-06-02,acquired,True,BXLT#0.0
+BXP,0,common,BXP,high,,0,2016-01-04,2023-12-29,,True,BXP#0.0
+BYND,0,common,BYND,high,,0,2019-05-02,2023-12-29,,True,BYND#0.0
+BZ,0,adr,BZ,high,,0,2021-06-11,2023-12-29,,True,BZ#0.0
+BZUN,0,adr,BZUN,high,,0,2016-01-04,2023-12-29,,True,BZUN#0.0
+C,0,common,C,high,,0,2016-01-04,2023-12-29,,True,C#0.0
+CA,0,common,CA,high,,0,2016-01-04,2018-11-02,acquired,True,CA#0.0
+CAA,0,common,CAA,high,CalAtlantic merged into Lennar,0,2016-01-04,2018-02-12,acquired,True,CAA#0.0
+CACC,0,common,CACC,high,,0,2016-01-04,2023-12-29,,True,CACC#0.0
+CAG,0,common,CAG,high,,0,2016-01-04,2023-12-29,,True,CAG#0.0
+CAH,0,common,CAH,high,,0,2016-01-04,2023-12-29,,True,CAH#0.0
+CAKE,0,common,CAKE,high,,0,2016-01-04,2023-12-29,,True,CAKE#0.0
+CAN,0,adr,CAN,high,,0,2019-11-21,2023-12-29,,True,CAN#0.0
+CAR,0,common,CAR,high,,0,2016-01-04,2023-12-29,,True,CAR#0.0
+CARR,0,common,CARR,high,,0,2020-04-03,2023-12-29,,True,CARR#0.0
+CASY,0,common,CASY,high,,0,2016-01-04,2023-12-29,,True,CASY#0.0
+CAT,0,common,CAT,high,,0,2016-01-04,2023-12-29,,True,CAT#0.0
+CAVM,0,common,CAVM,high,,0,2016-01-04,2018-07-05,acquired,True,CAVM#0.0
+CB,0,common,CB_before_2016-01-15,medium,before: old Chubb Corp; after: ACE Ltd renamed Chubb Ltd,0,2016-01-04,2016-01-14,other,True,CB#0.0
+CB,0,common,CB,medium,before: old Chubb Corp; after: ACE Ltd renamed Chubb Ltd,1,2016-01-15,2023-12-29,,True,CB#0.1
+CBG,0,common,CBRE,high,renamed to CBRE,0,2016-01-04,2018-03-19,renamed,True,CBG#0.0
+CBI,0,common,CBI,high,merged into McDermott,0,2016-01-04,2018-05-10,acquired,True,CBI#0.0
+CBOE,0,common,CBOE,high,,0,2016-01-04,2023-12-29,,True,CBOE#0.0
+CBRE,0,common,CBRE,high,,0,2018-03-20,2023-12-29,,True,CBRE#0.0
+CBRL,0,common,CBRL,high,,0,2016-01-04,2023-12-29,,True,CBRL#0.0
+CBS,0,common,PARA,high,merged with Viacom; renamed VIAC then PARA,0,2016-01-04,2019-12-04,renamed,True,CBS#0.0
+CC,0,common,CC,high,,0,2016-01-04,2023-12-29,,True,CC#0.0
+CCE,0,common,CCEP,medium,Coca-Cola Enterprises became CCEP in 2016; ticker later CCEP,0,2016-01-04,2018-11-06,renamed,True,CCE#0.0
+CCEP,0,common,CCEP,high,,0,2018-11-07,2023-12-29,,True,CCEP#0.0
+CCI,0,common,CCI,high,,0,2016-01-04,2023-12-29,,True,CCI#0.0
+CCIV,0,other,CCIV,high,SPAC Churchill Capital IV; became Lucid LCID,0,2020-09-18,2021-07-23,renamed,False,CCIV#0.0
+CCJ,0,common,CCJ,high,,0,2016-01-04,2023-12-29,,True,CCJ#0.0
+CCK,0,common,CCK,high,,0,2016-01-04,2023-12-29,,True,CCK#0.0
+CCL,0,common,CCL,high,,0,2016-01-04,2023-12-29,,True,CCL#0.0
+CDAY,0,common,CDAY,high,,0,2018-04-26,2023-12-29,,True,CDAY#0.0
+CDE,0,common,CDE,high,,0,2016-01-04,2023-12-29,,True,CDE#0.0
+CDK,0,common,CDK,high,,0,2016-01-04,2022-07-05,acquired,True,CDK#0.0
+CDNS,0,common,CDNS,high,,0,2016-01-04,2023-12-29,,True,CDNS#0.0
+CDW,0,common,CDW,high,,0,2016-01-04,2023-12-29,,True,CDW#0.0
+CE,0,common,CE,high,,0,2016-01-04,2023-12-29,,True,CE#0.0
+CEG,0,common,CEG,high,,0,2022-02-02,2023-12-29,,True,CEG#0.0
+CELG,0,common,CELG,high,,0,2016-01-04,2019-11-20,acquired,True,CELG#0.0
+CELH,0,common,CELH,high,,0,2017-05-24,2023-12-29,,True,CELH#0.0
+CERN,0,common,CERN,high,,0,2016-01-04,2022-06-07,acquired,True,CERN#0.0
+CF,0,common,CF,high,,0,2016-01-04,2023-12-29,,True,CF#0.0
+CFG,0,common,CFG,high,,0,2016-01-04,2023-12-29,,True,CFG#0.0
+CFLT,0,common,CFLT,high,,0,2021-06-24,2023-12-29,,True,CFLT#0.0
+CFR,0,common,CFR,high,,0,2016-01-04,2023-12-29,,True,CFR#0.0
+CG,0,common,CG,high,,0,2016-01-04,2023-12-29,,True,CG#0.0
+CGC,0,common,CGC,high,,0,2018-05-24,2023-12-29,,True,CGC#0.0
+CGNX,0,common,CGNX,high,,0,2016-01-04,2023-12-29,,True,CGNX#0.0
+CHD,0,common,CHD,high,,0,2016-01-04,2023-12-29,,True,CHD#0.0
+CHGG,0,common,CHGG,high,,0,2016-01-04,2023-12-29,,True,CHGG#0.0
+CHK,0,common,CHK,high,Chesapeake bankruptcy 2020,0,2016-01-04,2020-06-26,failed,True,CHK#0.0
+CHK,1,common,CHK,high,,0,2021-02-10,2023-12-29,,True,CHK#1.0
+CHKP,0,common,CHKP,high,,0,2016-01-04,2023-12-29,,True,CHKP#0.0
+CHNG,0,common,CHNG,high,,0,2019-06-27,2022-09-30,acquired,True,CHNG#0.0
+CHPT,0,common,CHPT,high,,0,2021-03-01,2023-12-29,,True,CHPT#0.0
+CHRD,0,common,CHRD,high,,0,2022-07-05,2023-12-29,,True,CHRD#0.0
+CHRW,0,common,CHRW,high,,0,2016-01-04,2023-12-29,,True,CHRW#0.0
+CHTR,0,common,CHTR,high,,0,2016-01-04,2023-12-29,,True,CHTR#0.0
+CHWY,0,common,CHWY,high,,0,2019-06-14,2023-12-29,,True,CHWY#0.0
+CI,0,common,CI,high,,0,2016-01-04,2023-12-29,,True,CI#0.0
+CIEN,0,common,CIEN,high,,0,2016-01-04,2023-12-29,,True,CIEN#0.0
+CINF,0,common,CINF,high,,0,2016-01-04,2023-12-29,,True,CINF#0.0
+CIT,0,common,CIT,high,,0,2016-01-04,2022-01-03,acquired,True,CIT#0.0
+CIU,0,fund,CIU,medium,iShares intermediate credit ETF; renamed IGIB,0,2016-01-04,2018-07-31,renamed,False,CIU#0.0
+CIVI,1,common,CIVI,high,,0,2021-11-02,2023-12-29,,True,CIVI#1.0
+CL,0,common,CL,high,,0,2016-01-04,2023-12-29,,True,CL#0.0
+CLB,0,common,CLB,high,,0,2016-01-04,2023-12-29,,True,CLB#0.0
+CLF,0,common,CLF,high,,0,2016-01-04,2023-12-29,,True,CLF#0.0
+CLGX,0,common,CLGX,high,,0,2016-01-04,2021-06-03,acquired,True,CLGX#0.0
+CLNE,0,common,CLNE,high,,0,2016-01-04,2023-12-29,,True,CLNE#0.0
+CLNS,0,common,DBRG,medium,Colony NorthStar renamed CLNY; later DBRG,0,2017-01-11,2018-06-22,renamed,True,CLNS#0.0
+CLOV,0,common,CLOV,high,,0,2021-01-08,2023-12-29,,True,CLOV#0.0
+CLR,0,common,CLR,high,,0,2016-01-04,2022-11-22,acquired,True,CLR#0.0
+CLSK,0,common,CLSK,high,,0,2020-01-24,2023-12-29,,True,CLSK#0.0
+CLVS,0,common,CLVS,high,Clovis bankruptcy,0,2016-01-04,2022-12-20,failed,True,CLVS#0.0
+CLVT,0,common,CLVT,high,,0,2021-02-01,2023-12-29,,True,CLVT#0.0
+CLX,0,common,CLX,high,,0,2016-01-04,2023-12-29,,True,CLX#0.0
+CM,0,common,CM,high,,0,2016-01-04,2023-12-29,,True,CM#0.0
+CMA,0,common,CMA,high,,0,2016-01-04,2023-12-29,,True,CMA#0.0
+CMC,0,common,CMC,high,,0,2016-01-04,2023-12-29,,True,CMC#0.0
+CMCSA,0,common,CMCSA,high,,0,2016-01-04,2023-12-29,,True,CMCSA#0.0
+CME,0,common,CME,high,,0,2016-01-04,2023-12-29,,True,CME#0.0
+CMG,0,common,CMG,high,,0,2016-01-04,2023-12-29,,True,CMG#0.0
+CMI,0,common,CMI,high,,0,2016-01-04,2023-12-29,,True,CMI#0.0
+CMS,0,common,CMS,high,,0,2016-01-04,2023-12-29,,True,CMS#0.0
+CNC,0,common,CNC,high,,0,2016-01-04,2023-12-29,,True,CNC#0.0
+CNHI,0,common,CNHI,high,,0,2016-01-04,2023-12-29,,True,CNHI#0.0
+CNI,0,common,CNI,high,,0,2016-01-04,2023-12-29,,True,CNI#0.0
+CNK,0,common,CNK,high,,0,2016-01-04,2023-12-29,,True,CNK#0.0
+CNP,0,common,CNP,high,,0,2016-01-04,2023-12-29,,True,CNP#0.0
+CNQ,0,common,CNQ,high,,0,2016-01-04,2023-12-29,,True,CNQ#0.0
+CNX,0,common,CNX,high,,0,2016-01-04,2023-12-29,,True,CNX#0.0
+COF,0,common,COF,high,,0,2016-01-04,2023-12-29,,True,COF#0.0
+COG,0,common,CTRA,high,renamed Coterra; ticker CTRA,0,2016-01-04,2021-10-01,renamed,True,COG#0.0
+COH,0,common,TPR,high,Coach renamed Tapestry; ticker TPR,0,2016-01-04,2017-10-30,renamed,True,COH#0.0
+COHR,0,common,COHR_OLD,high,old Coherent Inc acquired by II-VI,0,2016-01-04,2022-06-30,acquired,True,COHR#0.0
+COHR,1,common,COHR,high,II-VI renamed Coherent Corp,0,2022-09-08,2023-12-29,,True,COHR#1.0
+COIN,0,common,COIN,high,,0,2021-04-14,2023-12-29,,True,COIN#0.0
+COL,0,common,COL,high,,0,2016-01-04,2018-11-26,acquired,True,COL#0.0
+COLD,0,common,COLD,high,,0,2018-01-19,2023-12-29,,True,COLD#0.0
+COMM,0,common,COMM,high,,0,2016-01-04,2023-12-29,,True,COMM#0.0
+CONE,0,common,CONE,high,,0,2016-01-04,2022-03-24,acquired,True,CONE#0.0
+COO,0,common,COO,high,,0,2016-01-04,2023-12-29,,True,COO#0.0
+COP,0,common,COP,high,,0,2016-01-04,2023-12-29,,True,COP#0.0
+COR,0,common,COR_CORESITE,high,CoreSite Realty acquired by American Tower,0,2016-01-04,2021-12-27,acquired,True,COR#0.0
+COR,1,common,COR,high,Cencora (former ABC),0,2023-08-30,2023-12-29,,True,COR#1.0
+COST,0,common,COST,high,,0,2016-01-04,2023-12-29,,True,COST#0.0
+COTY,0,common,COTY,high,,0,2016-01-04,2023-12-29,,True,COTY#0.0
+COUP,0,common,COUP,high,,0,2016-10-06,2023-02-27,acquired,True,COUP#0.0
+COWZ,0,fund,COWZ,high,,0,2016-12-19,2023-12-29,,False,COWZ#0.0
+CP,0,common,CP,high,,0,2016-01-04,2023-12-29,,True,CP#0.0
+CPB,0,common,CPB,high,,0,2016-01-04,2023-12-29,,True,CPB#0.0
+CPE,0,common,CPE,high,,0,2016-01-04,2023-12-29,,True,CPE#0.0
+CPG,0,common,CPG,high,,0,2016-01-04,2023-12-29,,True,CPG#0.0
+CPGX,0,common,CPGX,high,,0,2016-01-04,2016-06-30,acquired,True,CPGX#0.0
+CPHD,0,common,CPHD,high,,0,2016-01-04,2016-11-04,acquired,True,CPHD#0.0
+CPN,0,common,CPN,high,,0,2016-01-04,2018-03-08,acquired,True,CPN#0.0
+CPNG,0,common,CPNG,high,,0,2021-03-11,2023-12-29,,True,CPNG#0.0
+CPRI,0,common,CPRI,high,,0,2019-01-02,2023-12-29,,True,CPRI#0.0
+CPRT,0,common,CPRT,high,,0,2016-01-04,2023-12-29,,True,CPRT#0.0
+CPT,0,common,CPT,high,,0,2016-01-04,2023-12-29,,True,CPT#0.0
+CRC,0,common,CRC,high,California Resources bankruptcy 2020,0,2016-01-04,2020-07-15,failed,True,CRC#0.0
+CREE,0,common,WOLF,high,renamed Wolfspeed; ticker WOLF,0,2016-01-04,2021-10-01,renamed,True,CREE#0.0
+CRH,0,adr,CRH,medium,ADS until 2023 then ordinary shares,0,2016-01-04,2023-12-29,,True,CRH#0.0
+CRI,0,common,CRI,high,,0,2016-01-04,2023-12-29,,True,CRI#0.0
+CRL,0,common,CRL,high,,0,2016-01-04,2023-12-29,,True,CRL#0.0
+CRM,0,common,CRM,high,,0,2016-01-04,2023-12-29,,True,CRM#0.0
+CRON,0,common,CRON,high,,0,2018-02-27,2023-12-29,,True,CRON#0.0
+CROX,0,common,CROX,high,,0,2016-01-04,2023-12-29,,True,CROX#0.0
+CRSP,0,common,CRSP,high,,0,2016-10-19,2023-12-29,,True,CRSP#0.0
+CRSR,0,common,CRSR,high,,0,2020-09-23,2023-12-29,,True,CRSR#0.0
+CRUS,0,common,CRUS,high,,0,2016-01-04,2023-12-29,,True,CRUS#0.0
+CRWD,0,common,CRWD,high,,0,2019-06-12,2023-12-29,,True,CRWD#0.0
+CRZO,0,common,CRZO,high,,0,2016-01-04,2019-12-20,acquired,True,CRZO#0.0
+CS,0,adr,CS,high,Credit Suisse collapse; absorbed by UBS; override: Credit Suisse holders received UBS shares; exit at last close,0,2016-01-04,2023-06-09,other,True,CS#0.0
+CSC,0,common,DXC,medium,merged with HPE services into DXC,0,2016-01-04,2017-03-31,renamed,True,CSC#0.0
+CSCO,0,common,CSCO,high,,0,2016-01-04,2023-12-29,,True,CSCO#0.0
+CSGP,0,common,CSGP,high,,0,2016-01-04,2023-12-29,,True,CSGP#0.0
+CSIQ,0,common,CSIQ,high,,0,2016-01-04,2023-12-29,,True,CSIQ#0.0
+CSJ,0,fund,CSJ,medium,iShares short credit ETF; renamed IGSB,0,2016-01-04,2018-07-31,renamed,False,CSJ#0.0
+CSL,0,common,CSL,high,,0,2016-01-04,2023-12-29,,True,CSL#0.0
+CSRA,0,common,CSRA,high,CSRA Inc acquired by General Dynamics,0,2016-01-04,2018-04-03,acquired,True,CSRA#0.0
+CSX,0,common,CSX,high,,0,2016-01-04,2023-12-29,,True,CSX#0.0
+CTAS,0,common,CTAS,high,,0,2016-01-04,2023-12-29,,True,CTAS#0.0
+CTL,0,common,LUMN,high,renamed Lumen; ticker LUMN,0,2016-01-04,2020-09-17,renamed,True,CTL#0.0
+CTLT,0,common,CTLT,high,,0,2016-01-04,2023-12-29,,True,CTLT#0.0
+CTRA,1,common,CTRA,high,,0,2021-10-04,2023-12-29,,True,CTRA#1.0
+CTRP,0,adr,TCOM,high,renamed Trip.com; ticker TCOM,0,2016-01-04,2019-11-04,renamed,True,CTRP#0.0
+CTSH,0,common,CTSH,high,,0,2016-01-04,2023-12-29,,True,CTSH#0.0
+CTVA,0,common,CTVA,high,,0,2019-06-03,2023-12-29,,True,CTVA#0.0
+CTXS,0,common,CTXS,high,,0,2016-01-04,2022-09-29,acquired,True,CTXS#0.0
+CUBE,0,common,CUBE,high,,0,2016-01-04,2023-12-29,,True,CUBE#0.0
+CUZ,0,common,CUZ,high,,0,2016-01-04,2023-12-29,,True,CUZ#0.0
+CVAC,0,common,CVAC,high,,0,2020-08-14,2023-12-29,,True,CVAC#0.0
+CVC,0,common,CVC,high,,0,2016-01-04,2016-06-20,acquired,True,CVC#0.0
+CVE,0,common,CVE,high,,0,2016-01-04,2023-12-29,,True,CVE#0.0
+CVNA,0,common,CVNA,high,,0,2017-04-28,2023-12-29,,True,CVNA#0.0
+CVS,0,common,CVS,high,,0,2016-01-04,2023-12-29,,True,CVS#0.0
+CVX,0,common,CVX,high,,0,2016-01-04,2023-12-29,,True,CVX#0.0
+CWB,0,fund,CWB,high,,0,2016-01-04,2023-12-29,,False,CWB#0.0
+CWH,0,common,CWH,high,,0,2016-10-07,2023-12-29,,True,CWH#0.0
+CX,0,adr,CX,high,,0,2016-01-04,2023-12-29,,True,CX#0.0
+CXO,0,common,CXO,high,,0,2016-01-04,2021-01-15,acquired,True,CXO#0.0
+CXW,0,common,CXW,high,,0,2016-01-04,2023-12-29,,True,CXW#0.0
+CY,0,common,CY,high,,0,2016-01-04,2020-04-15,acquired,True,CY#0.0
+CYBR,0,common,CYBR,high,,0,2016-01-04,2023-12-29,,True,CYBR#0.0
+CYH,0,common,CYH,high,,0,2016-01-04,2023-12-29,,True,CYH#0.0
+CZR,0,common,CZR_before_2020-07-21,high,before: old Caesars Entertainment Corp; after: Eldorado Resorts renamed Caesars,0,2016-01-04,2020-07-20,other,True,CZR#0.0
+CZR,0,common,CZR,high,before: old Caesars Entertainment Corp; after: Eldorado Resorts renamed Caesars,1,2020-07-21,2023-12-29,,True,CZR#0.1
+D,0,common,D,high,,0,2016-01-04,2023-12-29,,True,D#0.0
+DADA,0,adr,DADA,high,,0,2020-06-05,2023-12-29,,True,DADA#0.0
+DAL,0,common,DAL,high,,0,2016-01-04,2023-12-29,,True,DAL#0.0
+DAR,0,common,DAR,high,,0,2016-01-04,2023-12-29,,True,DAR#0.0
+DASH,0,common,DASH,high,,0,2020-12-09,2023-12-29,,True,DASH#0.0
+DATA,0,common,DATA,high,,0,2016-01-04,2019-07-31,acquired,True,DATA#0.0
+DB,0,common,DB,high,,0,2016-01-04,2023-12-29,,True,DB#0.0
+DBC,0,fund,DBC,high,,0,2016-01-04,2023-12-29,,False,DBC#0.0
+DBEF,0,fund,DBEF,high,,0,2016-01-04,2023-12-29,,False,DBEF#0.0
+DBX,0,common,DBX,high,,0,2018-03-23,2023-12-29,,True,DBX#0.0
+DD,0,common,DD,medium,old E.I. du Pont merged into DowDuPont,0,2016-01-04,2017-08-31,acquired,True,DD#0.0
+DD,1,common,DD,high,DowDuPont renamed DuPont de Nemours,0,2019-06-03,2023-12-29,,True,DD#1.0
+DDD,0,common,DDD,high,,0,2016-01-04,2023-12-29,,True,DDD#0.0
+DDOG,0,common,DDOG,high,,0,2019-09-19,2023-12-29,,True,DDOG#0.0
+DDR,0,common,SITC,high,renamed SITE Centers; ticker SITC,0,2016-01-04,2018-10-11,renamed,True,DDR#0.0
+DDS,0,common,DDS,high,,0,2016-01-04,2023-12-29,,True,DDS#0.0
+DE,0,common,DE,high,,0,2016-01-04,2023-12-29,,True,DE#0.0
+DECK,0,common,DECK,high,,0,2016-01-04,2023-12-29,,True,DECK#0.0
+DELL,0,common,DELL,high,,0,2018-12-28,2023-12-29,,True,DELL#0.0
+DEN,0,common,DEN,high,,0,2020-09-21,2023-11-01,acquired,True,DEN#0.0
+DEO,0,adr,DEO,high,,0,2016-01-04,2023-12-29,,True,DEO#0.0
+DFS,0,common,DFS,high,,0,2016-01-04,2023-12-29,,True,DFS#0.0
+DFT,0,common,DFT,high,,0,2016-01-04,2017-09-13,acquired,True,DFT#0.0
+DG,0,common,DG,high,,0,2016-01-04,2023-12-29,,True,DG#0.0
+DGAZ,0,fund,DGAZ,high,leveraged ETN delisted by issuer,0,2016-01-04,2020-07-10,other,False,DGAZ#0.0
+DGRO,0,fund,DGRO,high,,0,2016-01-04,2023-12-29,,False,DGRO#0.0
+DGX,0,common,DGX,high,,0,2016-01-04,2023-12-29,,True,DGX#0.0
+DHI,0,common,DHI,high,,0,2016-01-04,2023-12-29,,True,DHI#0.0
+DHR,0,common,DHR,high,,0,2016-01-04,2023-12-29,,True,DHR#0.0
+DIA,0,fund,DIA,high,,0,2016-01-04,2023-12-29,,False,DIA#0.0
+DIDI,0,adr,DIDI,high,delisted from NYSE to OTC,0,2021-06-30,2022-06-10,other,True,DIDI#0.0
+DINO,0,common,DINO,high,,0,2022-03-15,2023-12-29,,True,DINO#0.0
+DIS,0,common,DIS,high,,0,2016-01-04,2023-12-29,,True,DIS#0.0
+DISCK,0,common,WBD,high,became Warner Bros Discovery; ticker WBD,0,2016-01-04,2022-04-08,renamed,True,DISCK#0.0
+DISH,0,common,DISH,high,,0,2016-01-04,2023-12-29,,True,DISH#0.0
+DK,0,common,DK,high,,0,2016-01-04,2023-12-29,,True,DK#0.0
+DKNG,0,common,DKNG,high,,0,2020-04-24,2023-12-29,,True,DKNG#0.0
+DKS,0,common,DKS,high,,0,2016-01-04,2023-12-29,,True,DKS#0.0
+DLO,0,common,DLO,high,,0,2021-06-03,2023-12-29,,True,DLO#0.0
+DLPH,0,common,DLPH_before_2017-12-05,high,Before date Delphi Automotive (now APTV); from date spin-off Delphi Technologies; bought by BorgWarner 2020,0,2016-01-04,2017-12-04,other,True,DLPH#0.0
+DLPH,0,common,DLPH,high,Before date Delphi Automotive (now APTV); from date spin-off Delphi Technologies; bought by BorgWarner 2020,1,2017-12-05,2020-10-01,acquired,True,DLPH#0.1
+DLR,0,common,DLR,high,,0,2016-01-04,2023-12-29,,True,DLR#0.0
+DLTR,0,common,DLTR,high,,0,2016-01-04,2023-12-29,,True,DLTR#0.0
+DNB,0,common,DNB,high,,0,2016-01-04,2019-02-07,acquired,True,DNB#0.0
+DNKN,0,common,DNKN,high,,0,2016-01-04,2020-12-14,acquired,True,DNKN#0.0
+DNMR,0,common,DNMR,high,,0,2020-12-30,2023-12-29,,True,DNMR#0.0
+DO,0,common,DO,high,Chapter 11 April 2020,0,2016-01-04,2020-04-24,failed,True,DO#0.0
+DOCN,0,common,DOCN,high,,0,2021-03-24,2023-12-29,,True,DOCN#0.0
+DOCS,0,common,DOCS,high,,0,2021-06-24,2023-12-29,,True,DOCS#0.0
+DOCU,0,common,DOCU,high,,0,2018-04-27,2023-12-29,,True,DOCU#0.0
+DOG,0,fund,DOG,high,,0,2016-01-04,2023-12-29,,False,DOG#0.0
+DOV,0,common,DOV,high,,0,2016-01-04,2023-12-29,,True,DOV#0.0
+DOW,0,common,DOW,medium,Old Dow Chemical; merged into DowDuPont 2017; id shared with 2019 Dow Inc spin-off,0,2016-01-04,2017-08-31,acquired,True,DOW#0.0
+DOW,1,common,DOW,high,,0,2019-04-02,2023-12-29,,True,DOW#1.0
+DOX,0,common,DOX,high,,0,2016-01-04,2023-12-29,,True,DOX#0.0
+DPS,0,common,KDP,high,Merged with Keurig; now KDP,0,2016-01-04,2018-07-09,renamed,True,DPS#0.0
+DPST,0,fund,DPST,high,,0,2016-01-04,2023-12-29,,False,DPST#0.0
+DPZ,0,common,DPZ,high,,0,2016-01-04,2023-12-29,,True,DPZ#0.0
+DQ,0,adr,DQ,high,,0,2016-01-04,2023-12-29,,True,DQ#0.0
+DRE,0,common,DRE,high,,0,2016-01-04,2022-09-30,acquired,True,DRE#0.0
+DRI,0,common,DRI,high,,0,2016-01-04,2023-12-29,,True,DRI#0.0
+DST,0,common,DST,high,,0,2016-01-04,2018-04-16,acquired,True,DST#0.0
+DT,0,common,DT,high,,0,2019-08-01,2023-12-29,,True,DT#0.0
+DTE,0,common,DTE,high,,0,2016-01-04,2023-12-29,,True,DTE#0.0
+DUK,0,common,DUK,high,,0,2016-01-04,2023-12-29,,True,DUK#0.0
+DUOL,0,common,DUOL,high,,0,2021-07-28,2023-12-29,,True,DUOL#0.0
+DUST,0,fund,DUST,high,,0,2016-01-04,2023-12-29,,False,DUST#0.0
+DVA,0,common,DVA,high,,0,2016-01-04,2023-12-29,,True,DVA#0.0
+DVMT,0,common,DELL,high,Dell tracking stock; exchanged into DELL class C or cash Dec 2018,0,2016-09-07,2018-12-27,acquired,True,DVMT#0.0
+DVN,0,common,DVN,high,,0,2016-01-04,2023-12-29,,True,DVN#0.0
+DVY,0,fund,DVY,high,,0,2016-01-04,2023-12-29,,False,DVY#0.0
+DWA,0,common,DWA,high,,0,2016-01-04,2016-08-22,acquired,True,DWA#0.0
+DWAC,1,other,DWAC,high,SPAC not yet merged by end 2023,0,2021-09-30,2023-12-29,,False,DWAC#1.0
+DWDP,0,common,DD,high,DowDuPont renamed DD June 2019,0,2017-09-01,2019-05-31,renamed,True,DWDP#0.0
+DWT,0,fund,DWT,medium,3x inverse crude ETN delisted 2020,0,2016-12-09,2020-04-02,other,False,DWT#0.0
+DWTI,0,fund,DWTI,high,3x inverse crude ETN closed Dec 2016,0,2016-01-04,2016-12-08,other,False,DWTI#0.0
+DXC,0,common,DXC,high,,0,2017-04-03,2023-12-29,,True,DXC#0.0
+DXCM,0,common,DXCM,high,,0,2016-01-04,2023-12-29,,True,DXCM#0.0
+DXD,0,fund,DXD,high,,0,2016-01-04,2023-12-29,,False,DXD#0.0
+DXJ,0,fund,DXJ,high,,0,2016-01-04,2023-12-29,,False,DXJ#0.0
+DY,0,common,DY,high,,0,2016-01-04,2023-12-29,,True,DY#0.0
+DYN,0,common,DYN_OLD,high,Dynegy bought by Vistra 2018; not Dyne Therapeutics; suffix avoids false join,0,2016-01-04,2018-04-06,acquired,True,DYN#0.0
+EA,0,common,EA,high,,0,2016-01-04,2023-12-29,,True,EA#0.0
+EAT,0,common,EAT,high,,0,2016-01-04,2023-12-29,,True,EAT#0.0
+EBAY,0,common,EBAY,high,,0,2016-01-04,2023-12-29,,True,EBAY#0.0
+EBON,0,common,EBON,high,,0,2020-06-26,2023-12-29,,True,EBON#0.0
+EBS,0,common,EBS,high,,0,2016-01-04,2023-12-29,,True,EBS#0.0
+ECA,0,common,OVV,high,Encana became Ovintiv (OVV) Jan 2020,0,2016-01-04,2020-01-24,renamed,True,ECA#0.0
+ECL,0,common,ECL,high,,0,2016-01-04,2023-12-29,,True,ECL#0.0
+ED,0,common,ED,high,,0,2016-01-04,2023-12-29,,True,ED#0.0
+EDC,0,fund,EDC,high,,0,2016-01-04,2023-12-29,,False,EDC#0.0
+EDIT,0,common,EDIT,high,,0,2016-02-03,2023-12-29,,True,EDIT#0.0
+EDU,0,adr,EDU,high,,0,2016-01-04,2023-12-29,,True,EDU#0.0
+EEFT,0,common,EEFT,high,,0,2016-01-04,2023-12-29,,True,EEFT#0.0
+EEM,0,fund,EEM,high,,0,2016-01-04,2023-12-29,,False,EEM#0.0
+EFA,0,fund,EFA,high,,0,2016-01-04,2023-12-29,,False,EFA#0.0
+EFAV,0,fund,EFAV,high,,0,2016-01-04,2023-12-29,,False,EFAV#0.0
+EFG,0,fund,EFG,high,,0,2016-01-04,2023-12-29,,False,EFG#0.0
+EFV,0,fund,EFV,high,,0,2016-01-04,2023-12-29,,False,EFV#0.0
+EFX,0,common,EFX,high,,0,2016-01-04,2023-12-29,,True,EFX#0.0
+EG,0,common,EG,high,Previously traded as RE,0,2023-07-10,2023-12-29,,True,EG#0.0
+EGN,0,common,EGN,high,,0,2016-01-04,2018-11-29,acquired,True,EGN#0.0
+EH,0,adr,EH,high,,0,2019-12-12,2023-12-29,,True,EH#0.0
+EHTH,0,common,EHTH,high,,0,2016-01-04,2023-12-29,,True,EHTH#0.0
+EIX,0,common,EIX,high,,0,2016-01-04,2023-12-29,,True,EIX#0.0
+EL,0,common,EL,high,,0,2016-01-04,2023-12-29,,True,EL#0.0
+ELAN,0,common,ELAN,high,,0,2018-09-20,2023-12-29,,True,ELAN#0.0
+ELF,0,common,ELF,high,,0,2016-09-22,2023-12-29,,True,ELF#0.0
+ELLI,0,common,ELLI,high,,0,2016-01-04,2019-04-16,acquired,True,ELLI#0.0
+ELS,0,common,ELS,high,,0,2016-01-04,2023-12-29,,True,ELS#0.0
+ELV,0,common,ELV,high,Previously traded as ANTM,0,2022-06-28,2023-12-29,,True,ELV#0.0
+EMB,0,fund,EMB,high,,0,2016-01-04,2023-12-29,,False,EMB#0.0
+EMC,0,common,EMC,high,EMC Corp bought by Dell Sept 2016,0,2016-01-04,2016-09-06,acquired,True,EMC#0.0
+EMLC,0,fund,EMLC,high,,0,2016-01-04,2023-12-29,,False,EMLC#0.0
+EMN,0,common,EMN,high,,0,2016-01-04,2023-12-29,,True,EMN#0.0
+EMR,0,common,EMR,high,,0,2016-01-04,2023-12-29,,True,EMR#0.0
+ENB,0,common,ENB,high,,0,2016-01-04,2023-12-29,,True,ENB#0.0
+ENDP,0,common,ENDP,high,Endo Chapter 11 Aug 2022,0,2016-01-04,2022-08-25,failed,True,ENDP#0.0
+ENH,0,common,ENH,high,,0,2016-01-04,2017-03-28,acquired,True,ENH#0.0
+ENPH,0,common,ENPH,high,,0,2016-01-04,2023-12-29,,True,ENPH#0.0
+ENTG,0,common,ENTG,high,,0,2016-01-04,2023-12-29,,True,ENTG#0.0
+ENVX,0,common,ENVX,high,,0,2021-07-15,2023-12-29,,True,ENVX#0.0
+EOG,0,common,EOG,high,,0,2016-01-04,2023-12-29,,True,EOG#0.0
+EPAM,0,common,EPAM,high,,0,2016-01-04,2023-12-29,,True,EPAM#0.0
+EPD,0,common,EPD,high,,0,2016-01-04,2023-12-29,,True,EPD#0.0
+EPI,0,fund,EPI,high,,0,2016-01-04,2023-12-29,,False,EPI#0.0
+EQH,0,common,EQH,high,,0,2018-05-10,2023-12-29,,True,EQH#0.0
+EQIX,0,common,EQIX,high,,0,2016-01-04,2023-12-29,,True,EQIX#0.0
+EQNR,0,adr,EQNR,high,Previously traded as STO,0,2018-05-17,2023-12-29,,True,EQNR#0.0
+EQR,0,common,EQR,high,,0,2016-01-04,2023-12-29,,True,EQR#0.0
+EQT,0,common,EQT,high,,0,2016-01-04,2023-12-29,,True,EQT#0.0
+ERI,0,common,CZR,high,Eldorado Resorts took the Caesars name and ticker CZR July 2020,0,2016-01-04,2020-07-20,renamed,True,ERI#0.0
+ERIC,0,adr,ERIC,high,,0,2016-01-04,2023-12-29,,True,ERIC#0.0
+ERX,0,fund,ERX,high,,0,2016-01-04,2023-12-29,,False,ERX#0.0
+ERY,0,fund,ERY,high,,0,2016-01-04,2023-12-29,,False,ERY#0.0
+ES,0,common,ES,high,,0,2016-01-04,2023-12-29,,True,ES#0.0
+ESGU,0,fund,ESGU,high,,0,2016-12-06,2023-12-29,,False,ESGU#0.0
+ESL,0,common,ESL,high,,0,2016-01-04,2019-03-13,acquired,True,ESL#0.0
+ESRX,0,common,ESRX,high,,0,2016-01-04,2018-12-20,acquired,True,ESRX#0.0
+ESS,0,common,ESS,high,,0,2016-01-04,2023-12-29,,True,ESS#0.0
+ESTC,0,common,ESTC,high,,0,2018-10-05,2023-12-29,,True,ESTC#0.0
+ESV,0,common,VAL,high,Ensco became Valaris (VAL) July 2019,0,2016-01-04,2019-07-30,renamed,True,ESV#0.0
+ET,0,common,ET,high,,0,2018-10-19,2023-12-29,,True,ET#0.0
+ETE,0,common,ET,high,Now ET,0,2016-01-04,2018-10-18,renamed,True,ETE#0.0
+ETFC,0,common,ETFC,high,,0,2016-01-04,2020-10-01,acquired,True,ETFC#0.0
+ETN,0,common,ETN,high,,0,2016-01-04,2023-12-29,,True,ETN#0.0
+ETP,0,common,ETP_before_2017-05-01,medium,Before date old Energy Transfer Partners; from date Sunoco Logistics took name and ticker; merged into ET 2018,0,2016-01-04,2017-04-30,other,True,ETP#0.0
+ETP,0,common,ETP,medium,Before date old Energy Transfer Partners; from date Sunoco Logistics took name and ticker; merged into ET 2018,1,2017-05-01,2018-10-18,acquired,True,ETP#0.1
+ETR,0,common,ETR,high,,0,2016-01-04,2023-12-29,,True,ETR#0.0
+ETSY,0,common,ETSY,high,,0,2016-01-04,2023-12-29,,True,ETSY#0.0
+EV,0,common,EV,high,,0,2016-01-04,2021-02-26,acquired,True,EV#0.0
+EVBG,0,common,EVBG,high,,0,2016-09-16,2023-12-29,,True,EVBG#0.0
+EVHC,0,common,EVHC,medium,Merged with AmSurg Dec 2016 keeping name and ticker; taken private by KKR 2018,0,2016-01-04,2018-10-10,acquired,True,EVHC#0.0
+EVRG,0,common,EVRG,high,,0,2018-06-05,2023-12-29,,True,EVRG#0.0
+EW,0,common,EW,high,,0,2016-01-04,2023-12-29,,True,EW#0.0
+EWA,0,fund,EWA,high,,0,2016-01-04,2023-12-29,,False,EWA#0.0
+EWBC,0,common,EWBC,high,,0,2016-01-04,2023-12-29,,True,EWBC#0.0
+EWC,0,fund,EWC,high,,0,2016-01-04,2023-12-29,,False,EWC#0.0
+EWG,0,fund,EWG,high,,0,2016-01-04,2023-12-29,,False,EWG#0.0
+EWH,0,fund,EWH,high,,0,2016-01-04,2023-12-29,,False,EWH#0.0
+EWJ,0,fund,EWJ,high,,0,2016-01-04,2023-12-29,,False,EWJ#0.0
+EWL,0,fund,EWL,high,,0,2016-01-04,2023-12-29,,False,EWL#0.0
+EWT,0,fund,EWT,high,,0,2016-01-04,2023-12-29,,False,EWT#0.0
+EWU,0,fund,EWU,high,,0,2016-01-04,2023-12-29,,False,EWU#0.0
+EWW,0,fund,EWW,high,,0,2016-01-04,2023-12-29,,False,EWW#0.0
+EWY,0,fund,EWY,high,,0,2016-01-04,2023-12-29,,False,EWY#0.0
+EWZ,0,fund,EWZ,high,,0,2016-01-04,2023-12-29,,False,EWZ#0.0
+EXAS,0,common,EXAS,high,,0,2016-01-04,2023-12-29,,True,EXAS#0.0
+EXC,0,common,EXC,high,,0,2016-01-04,2023-12-29,,True,EXC#0.0
+EXEL,0,common,EXEL,high,,0,2016-01-04,2023-12-29,,True,EXEL#0.0
+EXP,0,common,EXP,high,,0,2016-01-04,2023-12-29,,True,EXP#0.0
+EXPD,0,common,EXPD,high,,0,2016-01-04,2023-12-29,,True,EXPD#0.0
+EXPE,0,common,EXPE,high,,0,2016-01-04,2023-12-29,,True,EXPE#0.0
+EXPI,0,common,EXPI,high,,0,2018-05-21,2023-12-29,,True,EXPI#0.0
+EXR,0,common,EXR,high,,0,2016-01-04,2023-12-29,,True,EXR#0.0
+EZU,0,fund,EZU,high,,0,2016-01-04,2023-12-29,,False,EZU#0.0
+F,0,common,F,high,,0,2016-01-04,2023-12-29,,True,F#0.0
+FANG,0,common,FANG,high,,0,2016-01-04,2023-12-29,,True,FANG#0.0
+FAS,0,fund,FAS,high,,0,2016-01-04,2023-12-29,,False,FAS#0.0
+FAST,0,common,FAST,high,,0,2016-01-04,2023-12-29,,True,FAST#0.0
+FATE,0,common,FATE,high,,0,2016-01-04,2023-12-29,,True,FATE#0.0
+FAZ,0,fund,FAZ,high,,0,2016-01-04,2023-12-29,,False,FAZ#0.0
+FB,0,common,META,high,Now META,0,2016-01-04,2022-06-08,renamed,True,FB#0.0
+FBHS,0,common,FBIN,high,Now FBIN,0,2016-01-04,2022-12-14,renamed,True,FBHS#0.0
+FCAU,0,common,STLA,high,Now STLA after PSA merger Jan 2021,0,2016-01-04,2021-01-15,renamed,True,FCAU#0.0
+FCEL,0,common,FCEL,high,,0,2016-01-04,2023-12-29,,True,FCEL#0.0
+FCNCA,0,common,FCNCA,high,,0,2016-01-04,2023-12-29,,True,FCNCA#0.0
+FCX,0,common,FCX,high,,0,2016-01-04,2023-12-29,,True,FCX#0.0
+FDC,0,common,FDC,high,,0,2016-01-04,2019-07-26,acquired,True,FDC#0.0
+FDN,0,fund,FDN,high,,0,2016-01-04,2023-12-29,,False,FDN#0.0
+FDS,0,common,FDS,high,,0,2016-01-04,2023-12-29,,True,FDS#0.0
+FDX,0,common,FDX,high,,0,2016-01-04,2023-12-29,,True,FDX#0.0
+FE,0,common,FE,high,,0,2016-01-04,2023-12-29,,True,FE#0.0
+FERG,0,common,FERG,medium,,0,2021-03-08,2023-12-29,,True,FERG#0.0
+FEYE,0,common,MNDT,high,FireEye renamed Mandiant (MNDT) Oct 2021,0,2016-01-04,2021-10-04,renamed,True,FEYE#0.0
+FEZ,0,fund,FEZ,high,,0,2016-01-04,2023-12-29,,False,FEZ#0.0
+FFIV,0,common,FFIV,high,,0,2016-01-04,2023-12-29,,True,FFIV#0.0
+FHN,0,common,FHN,high,,0,2016-01-04,2023-12-29,,True,FHN#0.0
+FI,1,common,FI,high,Fiserv; previously FISV,0,2023-06-07,2023-12-29,,True,FI#1.0
+FICO,0,common,FICO,high,,0,2016-01-04,2023-12-29,,True,FICO#0.0
+FIS,0,common,FIS,high,,0,2016-01-04,2023-12-29,,True,FIS#0.0
+FISV,0,common,FI,high,Now FI,0,2016-01-04,2023-06-06,renamed,True,FISV#0.0
+FIT,0,common,FIT,high,,0,2016-01-04,2021-01-13,acquired,True,FIT#0.0
+FITB,0,common,FITB,high,,0,2016-01-04,2023-12-29,,True,FITB#0.0
+FIVE,0,common,FIVE,high,,0,2016-01-04,2023-12-29,,True,FIVE#0.0
+FIVN,0,common,FIVN,high,,0,2016-01-04,2023-12-29,,True,FIVN#0.0
+FL,0,common,FL,high,,0,2016-01-04,2023-12-29,,True,FL#0.0
+FLEX,0,common,FLEX,high,,0,2016-01-04,2023-12-29,,True,FLEX#0.0
+FLGT,0,common,FLGT,high,,0,2016-09-29,2023-12-29,,True,FLGT#0.0
+FLIR,0,common,FLIR,high,,0,2016-01-04,2021-05-13,acquired,True,FLIR#0.0
+FLOT,0,fund,FLOT,high,,0,2016-01-04,2023-12-29,,False,FLOT#0.0
+FLR,0,common,FLR,high,,0,2016-01-04,2023-12-29,,True,FLR#0.0
+FLS,0,common,FLS,high,,0,2016-01-04,2023-12-29,,True,FLS#0.0
+FLT,0,common,FLT,high,,0,2016-01-04,2023-12-29,,True,FLT#0.0
+FMC,0,common,FMC,high,,0,2016-01-04,2023-12-29,,True,FMC#0.0
+FMX,0,adr,FMX,high,,0,2016-01-04,2023-12-29,,True,FMX#0.0
+FND,0,common,FND,high,,0,2017-04-27,2023-12-29,,True,FND#0.0
+FNF,0,common,FNF,high,,0,2016-01-04,2023-12-29,,True,FNF#0.0
+FNGD,0,fund,FNGD,high,,0,2018-01-23,2023-12-29,,False,FNGD#0.0
+FNGU,0,fund,FNGU,high,,0,2018-01-23,2023-12-29,,False,FNGU#0.0
+FNSR,0,common,FNSR,high,,0,2016-01-04,2019-09-23,acquired,True,FNSR#0.0
+FNV,0,common,FNV,high,,0,2016-01-04,2023-12-29,,True,FNV#0.0
+FOUR,0,common,FOUR,high,,0,2020-06-05,2023-12-29,,True,FOUR#0.0
+FOX,0,common,FOX_before_2019-03-19,high,Before date 21st Century Fox class B (bought by Disney); from date new Fox Corp,0,2016-01-04,2019-03-18,other,True,FOX#0.0
+FOX,0,common,FOXA,high,Before date 21st Century Fox class B (bought by Disney); from date new Fox Corp,1,2019-03-19,2023-12-29,,True,FOX#0.1
+FOXA,0,common,FOXA_before_2019-03-19,high,Before date 21st Century Fox class A (bought by Disney); from date new Fox Corp,0,2016-01-04,2019-03-18,other,True,FOXA#0.0
+FOXA,0,common,FOXA,high,Before date 21st Century Fox class A (bought by Disney); from date new Fox Corp,1,2019-03-19,2023-12-29,,True,FOXA#0.1
+FRC,0,common,FRC,high,Bank failure 2023,0,2016-01-04,2023-04-28,failed,True,FRC#0.0
+FROG,0,common,FROG,high,,0,2020-09-16,2023-12-29,,True,FROG#0.0
+FRT,0,common,FRT,high,,0,2016-01-04,2023-12-29,,True,FRT#0.0
+FSLR,0,common,FSLR,high,,0,2016-01-04,2023-12-29,,True,FSLR#0.0
+FSLY,0,common,FSLY,high,,0,2019-05-17,2023-12-29,,True,FSLY#0.0
+FSR,0,common,FSR,high,,0,2020-10-30,2023-12-29,,True,FSR#0.0
+FTCH,0,common,FTCH,high,Farfetch collapse; assets sold to Coupang Dec 2023,0,2018-09-21,2023-12-15,failed,True,FTCH#0.0
+FTI,0,common,FTI,medium,FMC Technologies merged with Technip Jan 2017 keeping ticker,0,2016-01-04,2023-12-29,,True,FTI#0.0
+FTNT,0,common,FTNT,high,,0,2016-01-04,2023-12-29,,True,FTNT#0.0
+FTR,0,common,FTR,high,Frontier Communications Chapter 11 April 2020,0,2016-01-04,2020-04-23,failed,True,FTR#0.0
+FTSM,0,fund,FTSM,high,,0,2016-01-04,2023-12-29,,False,FTSM#0.0
+FTV,0,common,FTV,high,,0,2016-07-05,2023-12-29,,True,FTV#0.0
+FUBO,0,common,FUBO,high,,0,2020-10-08,2023-12-29,,True,FUBO#0.0
+FUTU,0,adr,FUTU,high,,0,2019-10-17,2023-12-29,,True,FUTU#0.0
+FVD,0,fund,FVD,high,,0,2016-01-04,2023-12-29,,False,FVD#0.0
+FVRR,0,common,FVRR,high,,0,2019-06-13,2023-12-29,,True,FVRR#0.0
+FWONK,0,common,FWONK,high,Liberty Formula One tracking stock,0,2017-01-25,2023-12-29,,True,FWONK#0.0
+FXE,0,fund,FXE,high,,0,2016-01-04,2023-12-29,,False,FXE#0.0
+FXI,0,fund,FXI,high,,0,2016-01-04,2023-12-29,,False,FXI#0.0
+GAS,0,common,GAS,high,AGL Resources bought by Southern Co,0,2016-01-04,2016-06-30,acquired,True,GAS#0.0
+GBT,0,common,GBT,high,,0,2016-01-04,2022-10-04,acquired,True,GBT#0.0
+GD,0,common,GD,high,,0,2016-01-04,2023-12-29,,True,GD#0.0
+GDDY,0,common,GDDY,high,,0,2016-01-04,2023-12-29,,True,GDDY#0.0
+GDRX,0,common,GDRX,high,,0,2020-09-23,2023-12-29,,True,GDRX#0.0
+GDS,0,adr,GDS,high,,0,2016-11-02,2023-12-29,,True,GDS#0.0
+GDX,0,fund,GDX,high,,0,2016-01-04,2023-12-29,,False,GDX#0.0
+GDXJ,0,fund,GDXJ,high,,0,2016-01-04,2023-12-29,,False,GDXJ#0.0
+GE,0,common,GE,high,,0,2016-01-04,2023-12-29,,True,GE#0.0
+GEHC,0,common,GEHC,high,,0,2023-01-04,2023-12-29,,True,GEHC#0.0
+GEN,1,common,GEN,high,Previously NLOK,0,2022-11-08,2023-12-29,,True,GEN#1.0
+GEVO,0,common,GEVO,high,,0,2016-01-04,2023-12-29,,True,GEVO#0.0
+GFI,0,adr,GFI,high,,0,2016-01-04,2023-12-29,,True,GFI#0.0
+GFS,0,common,GFS,high,,0,2021-10-28,2023-12-29,,True,GFS#0.0
+GG,0,common,GG,high,Goldcorp bought by Newmont 2019,0,2016-01-04,2019-04-17,acquired,True,GG#0.0
+GGB,0,adr,GGB,high,,0,2016-01-04,2023-12-29,,True,GGB#0.0
+GGP,0,common,GGP,high,,0,2016-01-04,2018-08-27,acquired,True,GGP#0.0
+GH,0,common,GH,high,,0,2018-10-04,2023-12-29,,True,GH#0.0
+GILD,0,common,GILD,high,,0,2016-01-04,2023-12-29,,True,GILD#0.0
+GIS,0,common,GIS,high,,0,2016-01-04,2023-12-29,,True,GIS#0.0
+GLBE,0,common,GLBE,high,,0,2021-05-12,2023-12-29,,True,GLBE#0.0
+GLD,0,fund,GLD,high,,0,2016-01-04,2023-12-29,,False,GLD#0.0
+GLDM,0,fund,GLDM,high,,0,2018-06-26,2023-12-29,,False,GLDM#0.0
+GLOB,0,common,GLOB,high,,0,2016-01-04,2023-12-29,,True,GLOB#0.0
+GLPI,0,common,GLPI,high,,0,2016-01-04,2023-12-29,,True,GLPI#0.0
+GLW,0,common,GLW,high,,0,2016-01-04,2023-12-29,,True,GLW#0.0
+GM,0,common,GM,high,,0,2016-01-04,2023-12-29,,True,GM#0.0
+GME,0,common,GME,high,,0,2016-01-04,2023-12-29,,True,GME#0.0
+GNRC,0,common,GNRC,high,,0,2016-01-04,2023-12-29,,True,GNRC#0.0
+GOLD,0,common,GOLD_before_2019-01-02,high,Before date Randgold ADR; from date Barrick Gold took ticker GOLD,0,2016-01-04,2019-01-01,other,True,GOLD#0.0
+GOLD,0,common,GOLD,high,Before date Randgold ADR; from date Barrick Gold took ticker GOLD,1,2019-01-02,2023-12-29,,True,GOLD#0.1
+GOOG,0,common,GOOGL,high,,0,2016-01-04,2023-12-29,,True,GOOG#0.0
+GOOGL,0,common,GOOGL,high,,0,2016-01-04,2023-12-29,,True,GOOGL#0.0
+GOOS,0,common,GOOS,high,,0,2017-03-16,2023-12-29,,True,GOOS#0.0
+GOVT,0,fund,GOVT,high,,0,2016-01-04,2023-12-29,,False,GOVT#0.0
+GPC,0,common,GPC,high,,0,2016-01-04,2023-12-29,,True,GPC#0.0
+GPK,0,common,GPK,high,,0,2016-01-04,2023-12-29,,True,GPK#0.0
+GPN,0,common,GPN,high,,0,2016-01-04,2023-12-29,,True,GPN#0.0
+GPOR,0,common,GPOR,high,Chapter 11 Nov 2020,0,2016-01-04,2020-11-25,failed,True,GPOR#0.0
+GPRO,0,common,GPRO,high,,0,2016-01-04,2023-12-29,,True,GPRO#0.0
+GPS,0,common,GPS,high,,0,2016-01-04,2023-12-29,,True,GPS#0.0
+GRA,0,common,GRA,high,,0,2016-01-04,2021-09-21,acquired,True,GRA#0.0
+GRMN,0,common,GRMN,high,,0,2016-01-04,2023-12-29,,True,GRMN#0.0
+GRUB,0,common,GRUB_before_2021-06-15,medium,Before date Grubhub; from date Just Eat Takeaway ADS used ticker GRUB until its delisting 2022,0,2016-01-04,2021-06-14,other,True,GRUB#0.0
+GRUB,0,common,GRUB,medium,Before date Grubhub; from date Just Eat Takeaway ADS used ticker GRUB until its delisting 2022,1,2021-06-15,2022-03-11,other,True,GRUB#0.1
+GRWG,0,common,GRWG,high,,0,2019-12-02,2023-12-29,,True,GRWG#0.0
+GS,0,common,GS,high,,0,2016-01-04,2023-12-29,,True,GS#0.0
+GSK,0,adr,GSK,high,,0,2016-01-04,2023-12-29,,True,GSK#0.0
+GSX,0,adr,GOTU,high,Now GOTU,0,2019-06-06,2021-05-05,renamed,True,GSX#0.0
+GT,0,common,GT,high,,0,2016-01-04,2023-12-29,,True,GT#0.0
+GTLB,0,common,GTLB,high,,0,2021-10-14,2023-12-29,,True,GTLB#0.0
+GTLS,0,common,GTLS,high,,0,2016-01-04,2023-12-29,,True,GTLS#0.0
+GUSH,0,fund,GUSH,high,,0,2016-01-04,2023-12-29,,False,GUSH#0.0
+GWPH,0,adr,GWPH,high,,0,2016-01-04,2021-05-04,acquired,True,GWPH#0.0
+GWR,0,common,GWR,high,,0,2016-01-04,2019-12-27,acquired,True,GWR#0.0
+GWRE,0,common,GWRE,high,,0,2016-01-04,2023-12-29,,True,GWRE#0.0
+GWW,0,common,GWW,high,,0,2016-01-04,2023-12-29,,True,GWW#0.0
+GXO,0,common,GXO,high,,0,2021-08-02,2023-12-29,,True,GXO#0.0
+GXP,0,common,GXP,high,Great Plains Energy merged with Westar into Evergy,0,2016-01-04,2018-06-04,acquired,True,GXP#0.0
+H,0,common,H,high,,0,2016-01-04,2023-12-29,,True,H#0.0
+HA,0,common,HA,high,,0,2016-01-04,2023-12-29,,True,HA#0.0
+HAE,0,common,HAE,high,,0,2016-01-04,2023-12-29,,True,HAE#0.0
+HAIN,0,common,HAIN,high,,0,2016-01-04,2023-12-29,,True,HAIN#0.0
+HAL,0,common,HAL,high,,0,2016-01-04,2023-12-29,,True,HAL#0.0
+HAR,0,common,HAR,high,,0,2016-01-04,2017-03-10,acquired,True,HAR#0.0
+HAS,0,common,HAS,high,,0,2016-01-04,2023-12-29,,True,HAS#0.0
+HAWK,0,common,HAWK,high,Blackhawk Network taken private 2018,0,2016-01-04,2018-06-14,acquired,True,HAWK#0.0
+HBAN,0,common,HBAN,high,,0,2016-01-04,2023-12-29,,True,HBAN#0.0
+HBI,0,common,HBI,high,,0,2016-01-04,2023-12-29,,True,HBI#0.0
+HCA,0,common,HCA,high,,0,2016-01-04,2023-12-29,,True,HCA#0.0
+HCN,0,common,WELL,high,Now WELL,0,2016-01-04,2018-02-27,renamed,True,HCN#0.0
+HCP,0,common,PEAK,high,Now PEAK,0,2016-01-04,2019-11-04,renamed,True,HCP#0.0
+HD,0,common,HD,high,,0,2016-01-04,2023-12-29,,True,HD#0.0
+HDB,0,adr,HDB,high,,0,2016-01-04,2023-12-29,,True,HDB#0.0
+HDS,0,common,HDS,high,,0,2016-01-04,2020-12-23,acquired,True,HDS#0.0
+HDV,0,fund,HDV,high,,0,2016-01-04,2023-12-29,,False,HDV#0.0
+HEDJ,0,fund,HEDJ,high,,0,2016-01-04,2023-12-29,,False,HEDJ#0.0
+HEI,0,common,HEI,high,,0,2016-01-04,2023-12-29,,True,HEI#0.0
+HES,0,common,HES,high,,0,2016-01-04,2023-12-29,,True,HES#0.0
+HFC,0,common,DINO,high,HollyFrontier became HF Sinclair (DINO),0,2016-01-04,2022-03-14,renamed,True,HFC#0.0
+HIG,0,common,HIG,high,,0,2016-01-04,2023-12-29,,True,HIG#0.0
+HII,0,common,HII,high,,0,2016-01-04,2023-12-29,,True,HII#0.0
+HIMX,0,adr,HIMX,high,,0,2016-01-04,2023-12-29,,True,HIMX#0.0
+HL,0,common,HL,high,,0,2016-01-04,2023-12-29,,True,HL#0.0
+HLF,0,common,HLF,high,,0,2016-01-04,2023-12-29,,True,HLF#0.0
+HLS,0,common,EHC,high,HealthSouth became Encompass Health (EHC),0,2016-01-04,2017-12-29,renamed,True,HLS#0.0
+HLT,0,common,HLT,high,,0,2016-01-04,2023-12-29,,True,HLT#0.0
+HMNY,0,common,HMNY,high,Helios and Matheson (MoviePass) collapse,0,2016-01-05,2019-02-12,failed,True,HMNY#0.0
+HOG,0,common,HOG,high,,0,2016-01-04,2023-12-29,,True,HOG#0.0
+HOLX,0,common,HOLX,high,,0,2016-01-04,2023-12-29,,True,HOLX#0.0
+HON,0,common,HON,high,,0,2016-01-04,2023-12-29,,True,HON#0.0
+HOOD,0,common,HOOD,high,,0,2021-07-29,2023-12-29,,True,HOOD#0.0
+HOT,0,common,HOT,high,,0,2016-01-04,2016-09-22,acquired,True,HOT#0.0
+HP,0,common,HP,high,,0,2016-01-04,2023-12-29,,True,HP#0.0
+HPE,0,common,HPE,high,,0,2016-01-04,2023-12-29,,True,HPE#0.0
+HPQ,0,common,HPQ,high,,0,2016-01-04,2023-12-29,,True,HPQ#0.0
+HQY,0,common,HQY,high,,0,2016-01-04,2023-12-29,,True,HQY#0.0
+HR,0,common,HR_before_2022-07-21,medium,From date HTA is legal survivor of merger and took the Healthcare Realty name and ticker,0,2016-01-04,2022-07-20,other,True,HR#0.0
+HR,0,common,HR,medium,From date HTA is legal survivor of merger and took the Healthcare Realty name and ticker,1,2022-07-21,2023-12-29,,True,HR#0.1
+HRB,0,common,HRB,high,,0,2016-01-04,2023-12-29,,True,HRB#0.0
+HRC,0,common,HRC,high,,0,2016-01-04,2021-12-10,acquired,True,HRC#0.0
+HRL,0,common,HRL,high,,0,2016-01-04,2023-12-29,,True,HRL#0.0
+HRS,0,common,LHX,high,Now LHX after L3 merger,0,2016-01-04,2019-06-28,renamed,True,HRS#0.0
+HSBC,0,adr,HSBC,high,,0,2016-01-04,2023-12-29,,True,HSBC#0.0
+HSIC,0,common,HSIC,high,,0,2016-01-04,2023-12-29,,True,HSIC#0.0
+HST,0,common,HST,high,,0,2016-01-04,2023-12-29,,True,HST#0.0
+HSY,0,common,HSY,high,,0,2016-01-04,2023-12-29,,True,HSY#0.0
+HTA,0,common,HR,medium,Merged with Healthcare Realty 2022; continues as HR,0,2016-01-04,2022-07-20,renamed,True,HTA#0.0
+HTHT,0,adr,HTHT,high,,0,2016-01-04,2023-12-29,,True,HTHT#0.0
+HTZ,0,common,HTZ_before_2016-07-01,medium,Before date old Hertz Holdings (became Herc HRI); from date new Hertz; Chapter 11 2020; override: old Hertz equity was paid out at emergence; exit at last close,0,2016-01-04,2016-06-30,other,True,HTZ#0.0
+HTZ,0,common,HTZ,medium,Before date old Hertz Holdings (became Herc HRI); from date new Hertz; Chapter 11 2020; override: old Hertz equity was paid out at emergence; exit at last close,1,2016-07-01,2020-10-29,other,True,HTZ#0.1
+HTZ,1,common,HTZ,high,Relisted after bankruptcy,0,2021-11-09,2023-12-29,,True,HTZ#1.0
+HUBB,0,common,HUBB,high,,0,2016-01-04,2023-12-29,,True,HUBB#0.0
+HUBS,0,common,HUBS,high,,0,2016-01-04,2023-12-29,,True,HUBS#0.0
+HUM,0,common,HUM,high,,0,2016-01-04,2023-12-29,,True,HUM#0.0
+HUN,0,common,HUN,high,,0,2016-01-04,2023-12-29,,True,HUN#0.0
+HUT,0,common,HUT,high,,0,2021-06-15,2023-12-29,,True,HUT#0.0
+HUYA,0,adr,HUYA,high,,0,2018-05-11,2023-12-29,,True,HUYA#0.0
+HWM,0,common,HWM,high,Previously ARNC,0,2020-04-01,2023-12-29,,True,HWM#0.0
+HYD,0,fund,HYD,high,,0,2016-01-04,2023-12-29,,False,HYD#0.0
+HYG,0,fund,HYG,high,,0,2016-01-04,2023-12-29,,False,HYG#0.0
+HYLB,0,fund,HYLB,high,,0,2016-12-07,2023-12-29,,False,HYLB#0.0
+HYLN,0,common,HYLN,high,,0,2020-10-02,2023-12-29,,True,HYLN#0.0
+HZNP,0,common,HZNP,high,,0,2016-01-04,2023-10-05,acquired,True,HZNP#0.0
+I,0,common,I,high,Intelsat Chapter 11 May 2020,0,2016-01-04,2020-05-18,failed,True,I#0.0
+IAA,0,common,IAA,high,,0,2019-06-28,2023-03-20,acquired,True,IAA#0.0
+IAC,0,common,IAC_before_2020-07-01,high,Before date old IAC/InterActiveCorp (became MTCH); from date new IAC spin-off,0,2016-01-21,2020-06-30,other,True,IAC#0.0
+IAC,0,common,IAC,high,Before date old IAC/InterActiveCorp (became MTCH); from date new IAC spin-off,1,2020-07-01,2023-12-29,,True,IAC#0.1
+IAU,0,fund,IAU,high,,0,2016-01-04,2023-12-29,,False,IAU#0.0
+IBB,0,fund,IBB,high,,0,2016-01-04,2023-12-29,,False,IBB#0.0
+IBKR,0,common,IBKR,high,,0,2016-01-04,2023-12-29,,True,IBKR#0.0
+IBM,0,common,IBM,high,,0,2016-01-04,2023-12-29,,True,IBM#0.0
+IBN,0,adr,IBN,high,,0,2016-01-04,2023-12-29,,True,IBN#0.0
+ICE,0,common,ICE,high,,0,2016-01-04,2023-12-29,,True,ICE#0.0
+ICLN,0,fund,ICLN,high,,0,2016-01-04,2023-12-29,,False,ICLN#0.0
+ICLR,0,common,ICLR,high,,0,2016-01-04,2023-12-29,,True,ICLR#0.0
+ICPT,0,common,ICPT,high,,0,2016-01-04,2023-11-07,acquired,True,ICPT#0.0
+IDTI,0,common,IDTI,high,,0,2016-01-04,2019-03-29,acquired,True,IDTI#0.0
+IDXX,0,common,IDXX,high,,0,2016-01-04,2023-12-29,,True,IDXX#0.0
+IEF,0,fund,IEF,high,,0,2016-01-04,2023-12-29,,False,IEF#0.0
+IEFA,0,fund,IEFA,high,,0,2016-01-04,2023-12-29,,False,IEFA#0.0
+IEI,0,fund,IEI,high,,0,2016-01-04,2023-12-29,,False,IEI#0.0
+IEMG,0,fund,IEMG,high,,0,2016-01-04,2023-12-29,,False,IEMG#0.0
+IEX,0,common,IEX,high,,0,2016-01-04,2023-12-29,,True,IEX#0.0
+IFF,0,common,IFF,high,,0,2016-01-04,2023-12-29,,True,IFF#0.0
+IGIB,0,fund,IGIB,high,,0,2018-08-01,2023-12-29,,False,IGIB#0.0
+IGSB,0,fund,IGSB,high,,0,2018-08-01,2023-12-29,,False,IGSB#0.0
+IGT,0,common,IGT,high,,0,2016-01-04,2023-12-29,,True,IGT#0.0
+IGV,0,fund,IGV,high,,0,2016-01-04,2023-12-29,,False,IGV#0.0
+IHI,0,fund,IHI,high,,0,2016-01-04,2023-12-29,,False,IHI#0.0
+IIPR,0,common,IIPR,high,,0,2016-12-01,2023-12-29,,True,IIPR#0.0
+IIVI,0,common,COHR,high,Now COHR,0,2016-01-04,2022-09-07,renamed,True,IIVI#0.0
+IJH,0,fund,IJH,high,,0,2016-01-04,2023-12-29,,False,IJH#0.0
+IJR,0,fund,IJR,high,,0,2016-01-04,2023-12-29,,False,IJR#0.0
+ILF,0,fund,ILF,high,,0,2016-01-04,2023-12-29,,False,ILF#0.0
+ILMN,0,common,ILMN,high,,0,2016-01-04,2023-12-29,,True,ILMN#0.0
+IM,0,common,IM,high,,0,2016-01-04,2016-12-05,acquired,True,IM#0.0
+IMGN,0,common,IMGN,high,,0,2016-01-04,2023-12-29,,True,IMGN#0.0
+IMMU,0,common,IMMU,high,,0,2016-01-04,2020-10-22,acquired,True,IMMU#0.0
+INCY,0,common,INCY,high,,0,2016-01-04,2023-12-29,,True,INCY#0.0
+INDA,0,fund,INDA,high,,0,2016-01-04,2023-12-29,,False,INDA#0.0
+INFO,0,common,INFO,high,IHS Markit merged into S&P Global 2022,0,2016-07-13,2022-02-25,acquired,True,INFO#0.0
+INFY,0,adr,INFY,high,,0,2016-01-04,2023-12-29,,True,INFY#0.0
+ING,0,adr,ING,high,,0,2016-01-04,2023-12-29,,True,ING#0.0
+INGN,0,common,INGN,high,,0,2016-01-04,2023-12-29,,True,INGN#0.0
+INGR,0,common,INGR,high,,0,2016-01-04,2023-12-29,,True,INGR#0.0
+INMD,0,common,INMD,high,,0,2019-08-08,2023-12-29,,True,INMD#0.0
+INO,0,common,INO,high,,0,2016-01-04,2023-12-29,,True,INO#0.0
+INSP,0,common,INSP,high,,0,2018-05-03,2023-12-29,,True,INSP#0.0
+INTC,0,common,INTC,high,,0,2016-01-04,2023-12-29,,True,INTC#0.0
+INTU,0,common,INTU,high,,0,2016-01-04,2023-12-29,,True,INTU#0.0
+INVH,0,common,INVH,high,,0,2017-02-01,2023-12-29,,True,INVH#0.0
+INXN,0,common,INXN,high,,0,2016-01-04,2020-03-12,acquired,True,INXN#0.0
+IONQ,0,common,IONQ,high,,0,2021-10-01,2023-12-29,,True,IONQ#0.0
+IONS,0,common,IONS,high,,0,2016-01-04,2023-12-29,,True,IONS#0.0
+IOT,1,common,IOT,high,,0,2021-12-15,2023-12-29,,True,IOT#1.0
+IP,0,common,IP,high,,0,2016-01-04,2023-12-29,,True,IP#0.0
+IPG,0,common,IPG,high,,0,2016-01-04,2023-12-29,,True,IPG#0.0
+IPGP,0,common,IPGP,high,,0,2016-01-04,2023-12-29,,True,IPGP#0.0
+IPHI,0,common,IPHI,high,,0,2016-01-04,2021-04-20,acquired,True,IPHI#0.0
+IPOE,0,other,IPOE,high,SPAC; became SOFI June 2021,0,2020-11-30,2021-05-28,renamed,False,IPOE#0.0
+IQ,0,adr,IQ,high,,0,2018-03-29,2023-12-29,,True,IQ#0.0
+IQV,0,common,IQV,high,Previously Q,0,2017-11-15,2023-12-29,,True,IQV#0.0
+IR,0,common,IR_before_2020-03-02,high,Before date Ingersoll-Rand plc (now TT); from date Gardner Denver as Ingersoll Rand,0,2016-01-04,2020-03-01,other,True,IR#0.0
+IR,0,common,IR,high,Before date Ingersoll-Rand plc (now TT); from date Gardner Denver as Ingersoll Rand,1,2020-03-02,2023-12-29,,True,IR#0.1
+IRBT,0,common,IRBT,high,,0,2016-01-04,2023-12-29,,True,IRBT#0.0
+IRM,0,common,IRM,high,,0,2016-01-04,2023-12-29,,True,IRM#0.0
+IRT,0,common,IRT,high,,0,2016-01-04,2023-12-29,,True,IRT#0.0
+IRTC,0,common,IRTC,high,,0,2016-10-20,2023-12-29,,True,IRTC#0.0
+ISEE,0,common,ISEE,high,,0,2019-04-17,2023-07-10,acquired,True,ISEE#0.0
+ISIL,0,common,ISIL,high,,0,2016-01-04,2017-02-23,acquired,True,ISIL#0.0
+ISRG,0,common,ISRG,high,,0,2016-01-04,2023-12-29,,True,ISRG#0.0
+IT,0,common,IT,high,,0,2016-01-04,2023-12-29,,True,IT#0.0
+ITA,0,fund,ITA,high,,0,2016-01-04,2023-12-29,,False,ITA#0.0
+ITB,0,fund,ITB,high,,0,2016-01-04,2023-12-29,,False,ITB#0.0
+ITC,0,common,ITC,high,,0,2016-01-04,2016-10-13,acquired,True,ITC#0.0
+ITOT,0,fund,ITOT,high,,0,2016-01-04,2023-12-29,,False,ITOT#0.0
+ITUB,0,adr,ITUB,high,,0,2016-01-04,2023-12-29,,True,ITUB#0.0
+ITW,0,common,ITW,high,,0,2016-01-04,2023-12-29,,True,ITW#0.0
+IUSB,0,fund,IUSB,high,,0,2016-01-04,2023-12-29,,False,IUSB#0.0
+IUSG,0,fund,IUSG,high,,0,2016-01-04,2023-12-29,,False,IUSG#0.0
+IVE,0,fund,IVE,high,,0,2016-01-04,2023-12-29,,False,IVE#0.0
+IVV,0,fund,IVV,high,,0,2016-01-04,2023-12-29,,False,IVV#0.0
+IVW,0,fund,IVW,high,,0,2016-01-04,2023-12-29,,False,IVW#0.0
+IVZ,0,common,IVZ,high,,0,2016-01-04,2023-12-29,,True,IVZ#0.0
+IWB,0,fund,IWB,high,,0,2016-01-04,2023-12-29,,False,IWB#0.0
+IWD,0,fund,IWD,high,,0,2016-01-04,2023-12-29,,False,IWD#0.0
+IWF,0,fund,IWF,high,,0,2016-01-04,2023-12-29,,False,IWF#0.0
+IWM,0,fund,IWM,high,,0,2016-01-04,2023-12-29,,False,IWM#0.0
+IWN,0,fund,IWN,high,,0,2016-01-04,2023-12-29,,False,IWN#0.0
+IWO,0,fund,IWO,high,,0,2016-01-04,2023-12-29,,False,IWO#0.0
+IWP,0,fund,IWP,high,,0,2016-01-04,2023-12-29,,False,IWP#0.0
+IWR,0,fund,IWR,high,,0,2016-01-04,2023-12-29,,False,IWR#0.0
+IWS,0,fund,IWS,high,,0,2016-01-04,2023-12-29,,False,IWS#0.0
+IWV,0,fund,IWV,high,,0,2016-01-04,2023-12-29,,False,IWV#0.0
+IXUS,0,fund,IXUS,high,,0,2016-01-04,2023-12-29,,False,IXUS#0.0
+IYE,0,fund,IYE,high,,0,2016-01-04,2023-12-29,,False,IYE#0.0
+IYR,0,fund,IYR,high,,0,2016-01-04,2023-12-29,,False,IYR#0.0
+IYT,0,fund,IYT,high,,0,2016-01-04,2023-12-29,,False,IYT#0.0
+J,0,common,J,high,Previously JEC,0,2019-12-10,2023-12-29,,True,J#0.0
+JACK,0,common,JACK,high,,0,2016-01-04,2023-12-29,,True,JACK#0.0
+JAZZ,0,common,JAZZ,high,,0,2016-01-04,2023-12-29,,True,JAZZ#0.0
+JBHT,0,common,JBHT,high,,0,2016-01-04,2023-12-29,,True,JBHT#0.0
+JBL,0,common,JBL,high,,0,2016-01-04,2023-12-29,,True,JBL#0.0
+JBLU,0,common,JBLU,high,,0,2016-01-04,2023-12-29,,True,JBLU#0.0
+JCI,0,common,JCI_before_2016-09-06,medium,Before date old Johnson Controls Inc; from date Tyco merger entity under JCI,0,2016-01-04,2016-09-05,other,True,JCI#0.0
+JCI,0,common,JCI,medium,Before date old Johnson Controls Inc; from date Tyco merger entity under JCI,1,2016-09-06,2023-12-29,,True,JCI#0.1
+JCP,0,common,JCP,high,Chapter 11 May 2020,0,2016-01-04,2020-05-18,failed,True,JCP#0.0
+JD,0,adr,JD,high,,0,2016-01-04,2023-12-29,,True,JD#0.0
+JDST,0,fund,JDST,high,,0,2016-01-04,2023-12-29,,False,JDST#0.0
+JEC,0,common,J,high,Now J,0,2016-01-04,2019-12-09,renamed,True,JEC#0.0
+JEPI,0,fund,JEPI,high,,0,2020-05-21,2023-12-29,,False,JEPI#0.0
+JEPQ,0,fund,JEPQ,high,,0,2022-05-04,2023-12-29,,False,JEPQ#0.0
+JETS,0,fund,JETS,high,,0,2016-01-04,2023-12-29,,False,JETS#0.0
+JKHY,0,common,JKHY,high,,0,2016-01-04,2023-12-29,,True,JKHY#0.0
+JKS,0,adr,JKS,high,,0,2016-01-04,2023-12-29,,True,JKS#0.0
+JLL,0,common,JLL,high,,0,2016-01-04,2023-12-29,,True,JLL#0.0
+JMIA,0,adr,JMIA,high,,0,2019-04-12,2023-12-29,,True,JMIA#0.0
+JNJ,0,common,JNJ,high,,0,2016-01-04,2023-12-29,,True,JNJ#0.0
+JNK,0,fund,JNK,high,,0,2016-01-04,2023-12-29,,False,JNK#0.0
+JNPR,0,common,JNPR,high,,0,2016-01-04,2023-12-29,,True,JNPR#0.0
+JNUG,0,fund,JNUG,high,,0,2016-01-04,2023-12-29,,False,JNUG#0.0
+JOY,0,common,JOY,high,,0,2016-01-04,2017-04-05,acquired,True,JOY#0.0
+JPM,0,common,JPM,high,,0,2016-01-04,2023-12-29,,True,JPM#0.0
+JPST,0,fund,JPST,high,,0,2017-05-19,2023-12-29,,False,JPST#0.0
+JUNO,0,common,JUNO,high,,0,2016-01-04,2018-03-05,acquired,True,JUNO#0.0
+JWN,0,common,JWN,high,,0,2016-01-04,2023-12-29,,True,JWN#0.0
+K,0,common,K,high,,0,2016-01-04,2023-12-29,,True,K#0.0
+KAR,0,common,KAR,high,,0,2016-01-04,2023-12-29,,True,KAR#0.0
+KATE,0,common,KATE,high,,0,2016-01-04,2017-07-11,acquired,True,KATE#0.0
+KBE,0,fund,KBE,high,,0,2016-01-04,2023-12-29,,False,KBE#0.0
+KBH,0,common,KBH,high,,0,2016-01-04,2023-12-29,,True,KBH#0.0
+KBR,0,common,KBR,high,,0,2016-01-04,2023-12-29,,True,KBR#0.0
+KBWB,0,fund,KBWB,high,,0,2016-01-04,2023-12-29,,False,KBWB#0.0
+KDP,0,common,KDP,high,,0,2018-07-10,2023-12-29,,True,KDP#0.0
+KEY,0,common,KEY,high,,0,2016-01-04,2023-12-29,,True,KEY#0.0
+KEYS,0,common,KEYS,high,,0,2016-01-04,2023-12-29,,True,KEYS#0.0
+KGC,0,common,KGC,high,,0,2016-01-04,2023-12-29,,True,KGC#0.0
+KHC,0,common,KHC,high,,0,2016-01-04,2023-12-29,,True,KHC#0.0
+KIM,0,common,KIM,high,,0,2016-01-04,2023-12-29,,True,KIM#0.0
+KITE,0,common,KITE,high,,0,2016-01-04,2017-10-02,acquired,True,KITE#0.0
+KKR,0,common,KKR,high,,0,2016-01-04,2023-12-29,,True,KKR#0.0
+KL,0,common,KL,high,Kirkland Lake merged into Agnico Eagle 2022,0,2017-08-16,2022-02-08,acquired,True,KL#0.0
+KLAC,0,common,KLAC,high,,0,2016-01-04,2023-12-29,,True,KLAC#0.0
+KMB,0,common,KMB,high,,0,2016-01-04,2023-12-29,,True,KMB#0.0
+KMI,0,common,KMI,high,,0,2016-01-04,2023-12-29,,True,KMI#0.0
+KMX,0,common,KMX,high,,0,2016-01-04,2023-12-29,,True,KMX#0.0
+KNX,0,common,KNX,medium,Knight merged with Swift Sept 2017 keeping ticker KNX,0,2016-01-04,2023-12-29,,True,KNX#0.0
+KO,0,common,KO,high,,0,2016-01-04,2023-12-29,,True,KO#0.0
+KODK,0,common,KODK,high,,0,2016-01-04,2023-12-29,,True,KODK#0.0
+KOLD,0,fund,KOLD,high,,0,2016-01-04,2023-12-29,,False,KOLD#0.0
+KORS,0,common,CPRI,high,Now CPRI,0,2016-01-04,2018-12-31,renamed,True,KORS#0.0
+KR,0,common,KR,high,,0,2016-01-04,2023-12-29,,True,KR#0.0
+KRC,0,common,KRC,high,,0,2016-01-04,2023-12-29,,True,KRC#0.0
+KRE,0,fund,KRE,high,,0,2016-01-04,2023-12-29,,False,KRE#0.0
+KRTX,0,common,KRTX,high,,0,2019-06-28,2023-12-29,,True,KRTX#0.0
+KSS,0,common,KSS,high,,0,2016-01-04,2023-12-29,,True,KSS#0.0
+KSU,0,common,KSU,high,,0,2016-01-04,2021-12-13,acquired,True,KSU#0.0
+KVUE,0,common,KVUE,high,,0,2023-05-04,2023-12-29,,True,KVUE#0.0
+KWEB,0,fund,KWEB,high,,0,2016-01-04,2023-12-29,,False,KWEB#0.0
+L,0,common,L,high,,0,2016-01-04,2023-12-29,,True,L#0.0
+LABD,0,fund,LABD,high,,0,2016-01-04,2023-12-29,,False,LABD#0.0
+LABU,0,fund,LABU,high,,0,2016-01-04,2023-12-29,,False,LABU#0.0
+LAC,0,common,LAC_before_2023-10-04,medium,Old Lithium Americas renamed LAAC; new Lithium Americas spin-off took ticker LAC,0,2018-01-25,2023-10-03,other,True,LAC#0.0
+LAC,0,common,LAAC,medium,Old Lithium Americas renamed LAAC; new Lithium Americas spin-off took ticker LAC,1,2023-10-04,2023-12-29,,True,LAC#0.1
+LAD,0,common,LAD,high,,0,2016-01-04,2023-12-29,,True,LAD#0.0
+LAZR,0,common,LAZR,high,,0,2020-12-03,2023-12-29,,True,LAZR#0.0
+LB,0,common,BBWI,high,L Brands renamed BBWI,0,2016-01-04,2021-08-02,renamed,True,LB#0.0
+LBTYA,0,common,LBTYA,high,,0,2016-01-04,2023-12-29,,True,LBTYA#0.0
+LBTYK,0,common,LBTYK,high,,0,2016-01-04,2023-12-29,,True,LBTYK#0.0
+LC,0,common,LC,high,,0,2016-01-04,2023-12-29,,True,LC#0.0
+LCID,0,common,LCID,high,,0,2021-07-26,2023-12-29,,True,LCID#0.0
+LDOS,0,common,LDOS,high,,0,2016-01-04,2023-12-29,,True,LDOS#0.0
+LEA,0,common,LEA,high,,0,2016-01-04,2023-12-29,,True,LEA#0.0
+LEG,0,common,LEG,high,,0,2016-01-04,2023-12-29,,True,LEG#0.0
+LEN,0,common,LEN,high,,0,2016-01-04,2023-12-29,,True,LEN#0.0
+LGF,0,common,LGF.A,medium,Lionsgate reclassified into LGF.A and LGF.B,0,2016-01-04,2016-12-08,renamed,True,LGF#0.0
+LGND,0,common,LGND,high,,0,2016-01-04,2023-12-29,,True,LGND#0.0
+LH,0,common,LH,high,,0,2016-01-04,2023-12-29,,True,LH#0.0
+LHCG,0,common,LHCG,high,,0,2016-01-04,2023-02-21,acquired,True,LHCG#0.0
+LHO,0,common,LHO,high,,0,2016-01-04,2018-11-30,acquired,True,LHO#0.0
+LHX,0,common,LHX,high,,0,2019-07-01,2023-12-29,,True,LHX#0.0
+LI,0,adr,LI,high,,0,2020-07-30,2023-12-29,,True,LI#0.0
+LII,0,common,LII,high,,0,2016-01-04,2023-12-29,,True,LII#0.0
+LIN,0,common,LIN,high,,0,2018-10-31,2023-12-29,,True,LIN#0.0
+LIT,0,fund,LIT,high,,0,2016-01-04,2023-12-29,,False,LIT#0.0
+LITE,0,common,LITE,high,,0,2016-01-04,2023-12-29,,True,LITE#0.0
+LIVN,0,common,LIVN,high,,0,2016-01-04,2023-12-29,,True,LIVN#0.0
+LK,0,adr,LK,high,Luckin accounting fraud; delisted to OTC; override: Luckin kept trading OTC and recovered; exit at last close,0,2019-05-17,2020-04-06,other,True,LK#0.0
+LKQ,0,common,LKQ,high,,0,2016-01-04,2023-12-29,,True,LKQ#0.0
+LLL,0,common,LLL,high,Merged with Harris to form L3Harris,0,2016-01-04,2019-06-28,acquired,True,LLL#0.0
+LLTC,0,common,LLTC,high,,0,2016-01-04,2017-03-10,acquired,True,LLTC#0.0
+LLY,0,common,LLY,high,,0,2016-01-04,2023-12-29,,True,LLY#0.0
+LM,0,common,LM,high,,0,2016-01-04,2020-07-31,acquired,True,LM#0.0
+LMND,0,common,LMND,high,,0,2020-07-02,2023-12-29,,True,LMND#0.0
+LMT,0,common,LMT,high,,0,2016-01-04,2023-12-29,,True,LMT#0.0
+LNC,0,common,LNC,high,,0,2016-01-04,2023-12-29,,True,LNC#0.0
+LNG,0,common,LNG,high,,0,2016-01-04,2023-12-29,,True,LNG#0.0
+LNKD,0,common,LNKD,high,,0,2016-01-04,2016-12-07,acquired,True,LNKD#0.0
+LNT,0,common,LNT,high,,0,2016-01-04,2023-12-29,,True,LNT#0.0
+LNTH,0,common,LNTH,high,,0,2016-01-04,2023-12-29,,True,LNTH#0.0
+LOGI,0,common,LOGI,high,,0,2016-01-04,2023-12-29,,True,LOGI#0.0
+LOGM,0,common,LOGM,high,,0,2016-01-04,2020-08-28,acquired,True,LOGM#0.0
+LOW,0,common,LOW,high,,0,2016-01-04,2023-12-29,,True,LOW#0.0
+LOXO,0,common,LOXO,high,,0,2016-01-04,2019-02-14,acquired,True,LOXO#0.0
+LPI,0,common,VTLE,high,Laredo Petroleum renamed VTLE,0,2016-01-04,2023-01-06,renamed,True,LPI#0.0
+LPLA,0,common,LPLA,high,,0,2016-01-04,2023-12-29,,True,LPLA#0.0
+LPT,0,common,LPT,high,,0,2016-01-04,2020-02-03,acquired,True,LPT#0.0
+LPX,0,common,LPX,high,,0,2016-01-04,2023-12-29,,True,LPX#0.0
+LQD,0,fund,LQD,high,,0,2016-01-04,2023-12-29,,False,LQD#0.0
+LRCX,0,common,LRCX,high,,0,2016-01-04,2023-12-29,,True,LRCX#0.0
+LSCC,0,common,LSCC,high,,0,2016-01-04,2023-12-29,,True,LSCC#0.0
+LSI,0,common,LSI,high,Life Storage bought by Extra Space,0,2016-08-15,2023-07-19,acquired,True,LSI#0.0
+LSPD,0,common,LSPD,high,,0,2020-09-11,2023-12-29,,True,LSPD#0.0
+LTHM,0,common,LTHM,high,,0,2018-10-11,2023-12-29,,True,LTHM#0.0
+LUK,0,common,JEF,high,Leucadia renamed JEF,0,2016-01-04,2018-05-23,renamed,True,LUK#0.0
+LULU,0,common,LULU,high,,0,2016-01-04,2023-12-29,,True,LULU#0.0
+LUMN,0,common,LUMN,high,,0,2020-09-18,2023-12-29,,True,LUMN#0.0
+LUV,0,common,LUV,high,,0,2016-01-04,2023-12-29,,True,LUV#0.0
+LVGO,0,common,LVGO,high,,0,2019-07-25,2020-10-29,acquired,True,LVGO#0.0
+LVLT,0,common,LVLT,high,,0,2016-01-04,2017-10-31,acquired,True,LVLT#0.0
+LVS,0,common,LVS,high,,0,2016-01-04,2023-12-29,,True,LVS#0.0
+LW,0,common,LW,high,,0,2016-11-10,2023-12-29,,True,LW#0.0
+LYB,0,common,LYB,high,,0,2016-01-04,2023-12-29,,True,LYB#0.0
+LYFT,0,common,LYFT,high,,0,2019-03-29,2023-12-29,,True,LYFT#0.0
+LYV,0,common,LYV,high,,0,2016-01-04,2023-12-29,,True,LYV#0.0
+M,0,common,M,high,,0,2016-01-04,2023-12-29,,True,M#0.0
+MA,0,common,MA,high,,0,2016-01-04,2023-12-29,,True,MA#0.0
+MAA,0,common,MAA,high,,0,2016-01-04,2023-12-29,,True,MAA#0.0
+MAC,0,common,MAC,high,,0,2016-01-04,2023-12-29,,True,MAC#0.0
+MAN,0,common,MAN,high,,0,2016-01-04,2023-12-29,,True,MAN#0.0
+MANH,0,common,MANH,high,,0,2016-01-04,2023-12-29,,True,MANH#0.0
+MAR,0,common,MAR,high,,0,2016-01-04,2023-12-29,,True,MAR#0.0
+MARA,0,common,MARA,high,,0,2016-01-04,2023-12-29,,True,MARA#0.0
+MAS,0,common,MAS,high,,0,2016-01-04,2023-12-29,,True,MAS#0.0
+MASI,0,common,MASI,high,,0,2016-01-04,2023-12-29,,True,MASI#0.0
+MAT,0,common,MAT,high,,0,2016-01-04,2023-12-29,,True,MAT#0.0
+MBB,0,fund,MBB,high,,0,2016-01-04,2023-12-29,,False,MBB#0.0
+MBLY,0,common,MBLY,high,Original Mobileye bought by Intel,0,2016-01-04,2017-08-31,acquired,True,MBLY#0.0
+MBLY,1,common,MBLY,high,,0,2022-10-26,2023-12-29,,True,MBLY#1.0
+MCD,0,common,MCD,high,,0,2016-01-04,2023-12-29,,True,MCD#0.0
+MCHI,0,fund,MCHI,high,,0,2016-01-04,2023-12-29,,False,MCHI#0.0
+MCHP,0,common,MCHP,high,,0,2016-01-04,2023-12-29,,True,MCHP#0.0
+MCK,0,common,MCK,high,,0,2016-01-04,2023-12-29,,True,MCK#0.0
+MCO,0,common,MCO,high,,0,2016-01-04,2023-12-29,,True,MCO#0.0
+MD,0,common,MD,high,,0,2016-01-04,2023-12-29,,True,MD#0.0
+MDB,0,common,MDB,high,,0,2017-10-19,2023-12-29,,True,MDB#0.0
+MDCO,0,common,MDCO,high,,0,2016-01-04,2020-01-03,acquired,True,MDCO#0.0
+MDGL,0,common,MDGL,high,,0,2016-07-25,2023-12-29,,True,MDGL#0.0
+MDLA,0,common,MDLA,high,,0,2019-07-19,2021-10-28,acquired,True,MDLA#0.0
+MDLZ,0,common,MDLZ,high,,0,2016-01-04,2023-12-29,,True,MDLZ#0.0
+MDR,0,common,MDR,high,McDermott bankruptcy,0,2016-01-04,2020-01-17,failed,True,MDR#0.0
+MDSO,0,common,MDSO,high,,0,2016-01-04,2019-10-28,acquired,True,MDSO#0.0
+MDT,0,common,MDT,high,,0,2016-01-04,2023-12-29,,True,MDT#0.0
+MDVN,0,common,MDVN,high,,0,2016-01-04,2016-09-27,acquired,True,MDVN#0.0
+MDY,0,fund,MDY,high,,0,2016-01-04,2023-12-29,,False,MDY#0.0
+MELI,0,common,MELI,high,,0,2016-01-04,2023-12-29,,True,MELI#0.0
+MENT,0,common,MENT,high,,0,2016-01-04,2017-03-30,acquired,True,MENT#0.0
+MET,0,common,MET,high,,0,2016-01-04,2023-12-29,,True,MET#0.0
+META,1,common,META,high,,0,2022-06-09,2023-12-29,,True,META#1.0
+MGA,0,common,MGA,high,,0,2016-01-04,2023-12-29,,True,MGA#0.0
+MGK,0,fund,MGK,high,,0,2016-01-04,2023-12-29,,False,MGK#0.0
+MGM,0,common,MGM,high,,0,2016-01-04,2023-12-29,,True,MGM#0.0
+MGNI,0,common,MGNI,high,,0,2020-07-01,2023-12-29,,True,MGNI#0.0
+MHK,0,common,MHK,high,,0,2016-01-04,2023-12-29,,True,MHK#0.0
+MIC,0,common,MIC,medium,,0,2016-01-04,2022-07-20,acquired,True,MIC#0.0
+MIDD,0,common,MIDD,high,,0,2016-01-04,2023-12-29,,True,MIDD#0.0
+MIME,0,common,MIME,high,,0,2016-01-04,2022-05-18,acquired,True,MIME#0.0
+MINT,0,fund,MINT,high,,0,2016-01-04,2023-12-29,,False,MINT#0.0
+MJN,0,common,MJN,high,,0,2016-01-04,2017-06-14,acquired,True,MJN#0.0
+MKC,0,common,MKC,high,,0,2016-01-04,2023-12-29,,True,MKC#0.0
+MKSI,0,common,MKSI,high,,0,2016-01-04,2023-12-29,,True,MKSI#0.0
+MKTX,0,common,MKTX,high,,0,2016-01-04,2023-12-29,,True,MKTX#0.0
+MLCO,0,adr,MLCO,high,,0,2017-04-06,2023-12-29,,True,MLCO#0.0
+MLM,0,common,MLM,high,,0,2016-01-04,2023-12-29,,True,MLM#0.0
+MLNX,0,common,MLNX,high,,0,2016-01-04,2020-04-24,acquired,True,MLNX#0.0
+MMC,0,common,MMC,high,,0,2016-01-04,2023-12-29,,True,MMC#0.0
+MMM,0,common,MMM,high,,0,2016-01-04,2023-12-29,,True,MMM#0.0
+MMP,0,common,MMP,high,,0,2016-01-04,2023-09-22,acquired,True,MMP#0.0
+MNDT,0,common,MNDT,high,,0,2021-10-05,2022-09-09,acquired,True,MNDT#0.0
+MNDY,0,common,MNDY,high,,0,2021-06-10,2023-12-29,,True,MNDY#0.0
+MNK,0,common,MNK,high,Mallinckrodt bankruptcy,0,2016-01-04,2020-10-09,failed,True,MNK#0.0
+MNST,0,common,MNST,high,,0,2016-01-04,2023-12-29,,True,MNST#0.0
+MO,0,common,MO,high,,0,2016-01-04,2023-12-29,,True,MO#0.0
+MOAT,0,fund,MOAT,high,,0,2016-01-04,2023-12-29,,False,MOAT#0.0
+MOH,0,common,MOH,high,,0,2016-01-04,2023-12-29,,True,MOH#0.0
+MOMO,0,adr,MOMO,high,,0,2016-01-04,2023-12-29,,True,MOMO#0.0
+MON,0,common,MON,high,,0,2016-01-04,2018-06-06,acquired,True,MON#0.0
+MOS,0,common,MOS,high,,0,2016-01-04,2023-12-29,,True,MOS#0.0
+MP,0,common,MP,high,,0,2020-11-18,2023-12-29,,True,MP#0.0
+MPC,0,common,MPC,high,,0,2016-01-04,2023-12-29,,True,MPC#0.0
+MPEL,0,adr,MLCO,high,Melco Crown renamed MLCO,0,2016-01-04,2017-04-05,renamed,True,MPEL#0.0
+MPLX,0,common,MPLX,high,,0,2016-01-04,2023-12-29,,True,MPLX#0.0
+MPW,0,common,MPW,high,,0,2016-01-04,2023-12-29,,True,MPW#0.0
+MPWR,0,common,MPWR,high,,0,2016-01-04,2023-12-29,,True,MPWR#0.0
+MQ,0,common,MQ,high,,0,2021-06-09,2023-12-29,,True,MQ#0.0
+MRK,0,common,MRK,high,,0,2016-01-04,2023-12-29,,True,MRK#0.0
+MRNA,0,common,MRNA,high,,0,2018-12-07,2023-12-29,,True,MRNA#0.0
+MRO,0,common,MRO,high,,0,2016-01-04,2023-12-29,,True,MRO#0.0
+MRTX,0,common,MRTX,high,,0,2016-01-04,2023-12-29,,True,MRTX#0.0
+MRVL,0,common,MRVL,high,,0,2016-01-04,2023-12-29,,True,MRVL#0.0
+MS,0,common,MS,high,,0,2016-01-04,2023-12-29,,True,MS#0.0
+MSCC,0,common,MSCC,high,,0,2016-01-04,2018-05-25,acquired,True,MSCC#0.0
+MSCI,0,common,MSCI,high,,0,2016-01-04,2023-12-29,,True,MSCI#0.0
+MSFT,0,common,MSFT,high,,0,2016-01-04,2023-12-29,,True,MSFT#0.0
+MSG,0,common,MSGS,high,Old MSG renamed MSGS at entertainment spin-off,0,2016-01-04,2020-04-17,renamed,True,MSG#0.0
+MSI,0,common,MSI,high,,0,2016-01-04,2023-12-29,,True,MSI#0.0
+MSM,0,common,MSM,high,,0,2016-01-04,2023-12-29,,True,MSM#0.0
+MSTR,0,common,MSTR,high,,0,2016-01-04,2023-12-29,,True,MSTR#0.0
+MT,0,adr,MT,medium,NY registry shares of foreign company,0,2016-01-04,2023-12-29,,True,MT#0.0
+MTB,0,common,MTB,high,,0,2016-01-04,2023-12-29,,True,MTB#0.0
+MTCH,0,common,MTCH_before_2020-07-01,high,Old Match Group until mid 2020; then former IAC renamed Match Group,0,2016-01-04,2020-06-30,other,True,MTCH#0.0
+MTCH,0,common,MTCH,high,Old Match Group until mid 2020; then former IAC renamed Match Group,1,2020-07-01,2023-12-29,,True,MTCH#0.1
+MTD,0,common,MTD,high,,0,2016-01-04,2023-12-29,,True,MTD#0.0
+MTDR,0,common,MTDR,high,,0,2016-01-04,2023-12-29,,True,MTDR#0.0
+MTN,0,common,MTN,high,,0,2016-01-04,2023-12-29,,True,MTN#0.0
+MTTR,0,common,MTTR,high,,0,2021-07-23,2023-12-29,,True,MTTR#0.0
+MTUM,0,fund,MTUM,high,,0,2016-01-04,2023-12-29,,False,MTUM#0.0
+MTZ,0,common,MTZ,high,,0,2016-01-04,2023-12-29,,True,MTZ#0.0
+MU,0,common,MU,high,,0,2016-01-04,2023-12-29,,True,MU#0.0
+MUB,0,fund,MUB,high,,0,2016-01-04,2023-12-29,,False,MUB#0.0
+MULE,0,common,MULE,high,,0,2017-03-17,2018-05-01,acquired,True,MULE#0.0
+MUR,0,common,MUR,high,,0,2016-01-04,2023-12-29,,True,MUR#0.0
+MUSA,0,common,MUSA,high,,0,2016-01-04,2023-12-29,,True,MUSA#0.0
+MVIS,0,common,MVIS,high,,0,2016-01-04,2023-12-29,,True,MVIS#0.0
+MXIM,0,common,MXIM,high,,0,2016-01-04,2021-08-25,acquired,True,MXIM#0.0
+MYL,0,common,VTRS,medium,Mylan combined with Upjohn to form VTRS,0,2016-01-04,2020-11-16,renamed,True,MYL#0.0
+N,0,common,N,high,NetSuite bought by Oracle,0,2016-01-04,2016-11-04,acquired,True,N#0.0
+NATI,0,common,NATI,high,,0,2016-01-04,2023-10-10,acquired,True,NATI#0.0
+NAVI,0,common,NAVI,high,,0,2016-01-04,2023-12-29,,True,NAVI#0.0
+NBIX,0,common,NBIX,high,,0,2016-01-04,2023-12-29,,True,NBIX#0.0
+NBL,0,common,NBL,high,,0,2016-01-04,2020-10-02,acquired,True,NBL#0.0
+NBR,0,common,NBR,high,,0,2016-01-04,2023-12-29,,True,NBR#0.0
+NCLH,0,common,NCLH,high,,0,2016-01-04,2023-12-29,,True,NCLH#0.0
+NCR,0,common,VYX,high,NCR renamed VYX at Atleos spin-off,0,2016-01-04,2023-10-16,renamed,True,NCR#0.0
+NDAQ,0,common,NDAQ,high,,0,2016-01-04,2023-12-29,,True,NDAQ#0.0
+NE,0,common,NE,high,Old Noble bankruptcy; relisted later as NE,0,2016-01-04,2020-07-30,failed,True,NE#0.0
+NEAR,0,fund,NEAR,high,,0,2016-01-04,2023-12-29,,False,NEAR#0.0
+NEE,0,common,NEE,high,,0,2016-01-04,2023-12-29,,True,NEE#0.0
+NEM,0,common,NEM,high,,0,2016-01-04,2023-12-29,,True,NEM#0.0
+NEOG,0,common,NEOG,high,,0,2016-01-04,2023-12-29,,True,NEOG#0.0
+NET,0,common,NET,high,,0,2019-09-13,2023-12-29,,True,NET#0.0
+NEWR,0,common,NEWR,high,,0,2016-01-04,2023-11-07,acquired,True,NEWR#0.0
+NFLX,0,common,NFLX,high,,0,2016-01-04,2023-12-29,,True,NFLX#0.0
+NFX,0,common,NFX,high,Newfield bought by Encana,0,2016-01-04,2019-02-13,acquired,True,NFX#0.0
+NI,0,common,NI,high,,0,2016-01-04,2023-12-29,,True,NI#0.0
+NICE,0,adr,NICE,high,,0,2016-01-04,2023-12-29,,True,NICE#0.0
+NIO,1,adr,NIO,high,,0,2018-09-12,2023-12-29,,True,NIO#1.0
+NKE,0,common,NKE,high,,0,2016-01-04,2023-12-29,,True,NKE#0.0
+NKLA,0,common,NKLA,high,,0,2020-06-04,2023-12-29,,True,NKLA#0.0
+NKTR,0,common,NKTR,high,,0,2016-01-04,2023-12-29,,True,NKTR#0.0
+NLOK,0,common,GEN,high,NortonLifeLock renamed GEN,0,2019-11-05,2022-11-07,renamed,True,NLOK#0.0
+NLSN,0,common,NLSN,high,,0,2016-01-04,2022-10-11,acquired,True,NLSN#0.0
+NLY,0,common,NLY,high,,0,2016-01-04,2023-12-29,,True,NLY#0.0
+NNDM,0,adr,NNDM,high,,0,2016-03-07,2023-12-29,,True,NNDM#0.0
+NNN,0,common,NNN,high,,0,2016-01-04,2023-12-29,,True,NNN#0.0
+NNOX,0,common,NNOX,high,,0,2020-08-21,2023-12-29,,True,NNOX#0.0
+NOC,0,common,NOC,high,,0,2016-01-04,2023-12-29,,True,NOC#0.0
+NOK,0,adr,NOK,high,,0,2016-01-04,2023-12-29,,True,NOK#0.0
+NOV,0,common,NOV,high,,0,2016-01-04,2023-12-29,,True,NOV#0.0
+NOVA,0,common,NOVA,high,,0,2019-07-25,2023-12-29,,True,NOVA#0.0
+NOW,0,common,NOW,high,,0,2016-01-04,2023-12-29,,True,NOW#0.0
+NRG,0,common,NRG,high,,0,2016-01-04,2023-12-29,,True,NRG#0.0
+NRZ,0,common,RITM,high,New Residential renamed RITM,0,2016-01-04,2022-08-01,renamed,True,NRZ#0.0
+NSC,0,common,NSC,high,,0,2016-01-04,2023-12-29,,True,NSC#0.0
+NTAP,0,common,NTAP,high,,0,2016-01-04,2023-12-29,,True,NTAP#0.0
+NTES,0,adr,NTES,high,,0,2016-01-04,2023-12-29,,True,NTES#0.0
+NTLA,0,common,NTLA,high,,0,2016-05-06,2023-12-29,,True,NTLA#0.0
+NTNX,0,common,NTNX,high,,0,2016-09-30,2023-12-29,,True,NTNX#0.0
+NTR,0,common,NTR,high,,0,2018-01-02,2023-12-29,,True,NTR#0.0
+NTRA,0,common,NTRA,high,,0,2016-01-04,2023-12-29,,True,NTRA#0.0
+NTRS,0,common,NTRS,high,,0,2016-01-04,2023-12-29,,True,NTRS#0.0
+NU,0,common,NU,medium,Foreign issuer listing class A ordinary shares,0,2021-12-09,2023-12-29,,True,NU#0.0
+NUAN,0,common,NUAN,high,,0,2016-01-04,2022-03-03,acquired,True,NUAN#0.0
+NUE,0,common,NUE,high,,0,2016-01-04,2023-12-29,,True,NUE#0.0
+NUGT,0,fund,NUGT,high,,0,2016-01-04,2023-12-29,,False,NUGT#0.0
+NUVA,0,common,NUVA,high,,0,2016-01-04,2023-08-31,acquired,True,NUVA#0.0
+NVAX,0,common,NVAX,high,,0,2016-01-04,2023-12-29,,True,NVAX#0.0
+NVCR,0,common,NVCR,high,,0,2016-01-04,2023-12-29,,True,NVCR#0.0
+NVDA,0,common,NVDA,high,,0,2016-01-04,2023-12-29,,True,NVDA#0.0
+NVO,0,adr,NVO,high,,0,2016-01-04,2023-12-29,,True,NVO#0.0
+NVS,0,adr,NVS,high,,0,2016-01-04,2023-12-29,,True,NVS#0.0
+NVST,0,common,NVST,high,,0,2019-09-18,2023-12-29,,True,NVST#0.0
+NVT,0,common,NVT,high,,0,2018-05-01,2023-12-29,,True,NVT#0.0
+NVTA,0,common,NVTA,high,,0,2016-01-04,2023-12-29,,True,NVTA#0.0
+NWL,0,common,NWL,high,,0,2016-01-04,2023-12-29,,True,NWL#0.0
+NWSA,0,common,NWSA,high,,0,2016-01-04,2023-12-29,,True,NWSA#0.0
+NXPI,0,common,NXPI,high,,0,2016-01-04,2023-12-29,,True,NXPI#0.0
+NXST,0,common,NXST,high,,0,2016-01-04,2023-12-29,,True,NXST#0.0
+NYCB,0,common,NYCB,high,,0,2016-01-04,2023-12-29,,True,NYCB#0.0
+NYT,0,common,NYT,high,,0,2016-01-04,2023-12-29,,True,NYT#0.0
+O,0,common,O,high,,0,2016-01-04,2023-12-29,,True,O#0.0
+OA,0,common,OA,high,Orbital ATK bought by Northrop,0,2016-01-04,2018-06-06,acquired,True,OA#0.0
+OAS,0,common,CHRD,high,Oasis bankruptcy; emerged and later became CHRD,0,2016-01-04,2020-10-09,failed,True,OAS#0.0
+OC,0,common,OC,high,,0,2016-01-04,2023-12-29,,True,OC#0.0
+OCGN,0,common,OCGN,high,,0,2019-09-30,2023-12-29,,True,OCGN#0.0
+OCLR,0,common,OCLR,high,,0,2016-01-04,2018-12-07,acquired,True,OCLR#0.0
+ODFL,0,common,ODFL,high,,0,2016-01-04,2023-12-29,,True,ODFL#0.0
+OEF,0,fund,OEF,high,,0,2016-01-04,2023-12-29,,False,OEF#0.0
+OGE,0,common,OGE,high,,0,2016-01-04,2023-12-29,,True,OGE#0.0
+OGN,0,common,OGN,high,,0,2021-06-03,2023-12-29,,True,OGN#0.0
+OHI,0,common,OHI,high,,0,2016-01-04,2023-12-29,,True,OHI#0.0
+OIH,0,fund,OIH,high,,0,2016-01-04,2023-12-29,,False,OIH#0.0
+OII,0,common,OII,high,,0,2016-01-04,2023-12-29,,True,OII#0.0
+OKE,0,common,OKE,high,,0,2016-01-04,2023-12-29,,True,OKE#0.0
+OKS,0,common,OKS,high,,0,2016-01-04,2017-06-30,acquired,True,OKS#0.0
+OKTA,0,common,OKTA,high,,0,2017-04-07,2023-12-29,,True,OKTA#0.0
+OLED,0,common,OLED,high,,0,2016-01-04,2023-12-29,,True,OLED#0.0
+OLLI,0,common,OLLI,high,,0,2016-01-04,2023-12-29,,True,OLLI#0.0
+OLN,0,common,OLN,high,,0,2016-01-04,2023-12-29,,True,OLN#0.0
+OMC,0,common,OMC,high,,0,2016-01-04,2023-12-29,,True,OMC#0.0
+ON,0,common,ON,high,,0,2016-01-04,2023-12-29,,True,ON#0.0
+ONCE,0,common,ONCE,high,,0,2016-01-04,2019-12-16,acquired,True,ONCE#0.0
+ONON,0,common,ONON,high,,0,2021-09-15,2023-12-29,,True,ONON#0.0
+OPCH,0,common,OPCH,high,,0,2020-02-03,2023-12-29,,True,OPCH#0.0
+OPEN,0,common,OPEN,high,,0,2020-12-21,2023-12-29,,True,OPEN#0.0
+ORCL,0,common,ORCL,high,,0,2016-01-04,2023-12-29,,True,ORCL#0.0
+ORI,0,common,ORI,high,,0,2016-01-04,2023-12-29,,True,ORI#0.0
+ORLY,0,common,ORLY,high,,0,2016-01-04,2023-12-29,,True,ORLY#0.0
+OSH,0,common,OSH,high,,0,2020-08-06,2023-05-01,acquired,True,OSH#0.0
+OSK,0,common,OSK,high,,0,2016-01-04,2023-12-29,,True,OSK#0.0
+OSTK,0,common,BYON,high,Overstock renamed BYON,0,2016-01-04,2023-11-03,renamed,True,OSTK#0.0
+OTIS,0,common,OTIS,high,,0,2020-04-03,2023-12-29,,True,OTIS#0.0
+OVV,0,common,OVV,high,,0,2020-01-27,2023-12-29,,True,OVV#0.0
+OXY,0,common,OXY,high,,0,2016-01-04,2023-12-29,,True,OXY#0.0
+OZRK,0,common,OZK,high,Ticker changed to OZK,0,2016-01-04,2018-07-13,renamed,True,OZRK#0.0
+P,0,common,P,high,Pandora bought by SiriusXM,0,2016-01-04,2019-01-31,acquired,True,P#0.0
+PAA,0,common,PAA,high,,0,2016-01-04,2023-12-29,,True,PAA#0.0
+PAAS,0,common,PAAS,high,,0,2016-01-04,2023-12-29,,True,PAAS#0.0
+PACB,0,common,PACB,high,,0,2016-01-04,2023-12-29,,True,PACB#0.0
+PACW,0,common,PACW,high,Merged into Banc of California,0,2016-01-04,2023-11-30,acquired,True,PACW#0.0
+PAGS,0,common,PAGS,high,,0,2018-01-24,2023-12-29,,True,PAGS#0.0
+PANW,0,common,PANW,high,,0,2016-01-04,2023-12-29,,True,PANW#0.0
+PARA,0,common,PARA,high,,0,2022-02-17,2023-12-29,,True,PARA#0.0
+PATH,0,common,PATH,high,,0,2021-04-21,2023-12-29,,True,PATH#0.0
+PAYC,0,common,PAYC,high,,0,2016-01-04,2023-12-29,,True,PAYC#0.0
+PAYX,0,common,PAYX,high,,0,2016-01-04,2023-12-29,,True,PAYX#0.0
+PBCT,0,common,PBCT,high,,0,2016-01-04,2022-04-01,acquired,True,PBCT#0.0
+PBF,0,common,PBF,high,,0,2016-01-04,2023-12-29,,True,PBF#0.0
+PBR,0,adr,PBR,high,,0,2016-01-04,2023-12-29,,True,PBR#0.0
+PBW,0,fund,PBW,high,,0,2016-01-04,2023-12-29,,False,PBW#0.0
+PBYI,0,common,PBYI,high,,0,2016-01-04,2023-12-29,,True,PBYI#0.0
+PCAR,0,common,PCAR,high,,0,2016-01-04,2023-12-29,,True,PCAR#0.0
+PCG,0,common,PCG,high,,0,2016-01-04,2023-12-29,,True,PCG#0.0
+PCLN,0,common,BKNG,high,Priceline renamed BKNG,0,2016-01-04,2018-02-26,renamed,True,PCLN#0.0
+PCTY,0,common,PCTY,high,,0,2016-01-04,2023-12-29,,True,PCTY#0.0
+PDBC,0,fund,PDBC,high,,0,2016-01-04,2023-12-29,,False,PDBC#0.0
+PDCE,0,common,PDCE,high,,0,2016-01-04,2023-08-04,acquired,True,PDCE#0.0
+PDCO,0,common,PDCO,high,,0,2016-01-04,2023-12-29,,True,PDCO#0.0
+PDD,0,adr,PDD,high,,0,2018-07-26,2023-12-29,,True,PDD#0.0
+PE,0,common,PE,high,,0,2016-01-04,2021-01-12,acquired,True,PE#0.0
+PEAK,0,common,PEAK,high,,0,2019-11-05,2023-12-29,,True,PEAK#0.0
+PEG,0,common,PEG,high,,0,2016-01-04,2023-12-29,,True,PEG#0.0
+PEN,0,common,PEN,high,,0,2016-01-04,2023-12-29,,True,PEN#0.0
+PENN,0,common,PENN,high,,0,2016-01-04,2023-12-29,,True,PENN#0.0
+PEP,0,common,PEP,high,,0,2016-01-04,2023-12-29,,True,PEP#0.0
+PF,0,common,PF,high,,0,2016-01-04,2018-10-25,acquired,True,PF#0.0
+PFE,0,common,PFE,high,,0,2016-01-04,2023-12-29,,True,PFE#0.0
+PFF,0,fund,PFF,high,,0,2016-01-04,2023-12-29,,False,PFF#0.0
+PFG,0,common,PFG,high,,0,2016-01-04,2023-12-29,,True,PFG#0.0
+PFGC,0,common,PFGC,high,,0,2016-01-04,2023-12-29,,True,PFGC#0.0
+PFPT,0,common,PFPT,high,,0,2016-01-04,2021-08-30,acquired,True,PFPT#0.0
+PG,0,common,PG,high,,0,2016-01-04,2023-12-29,,True,PG#0.0
+PGR,0,common,PGR,high,,0,2016-01-04,2023-12-29,,True,PGR#0.0
+PGX,0,fund,PGX,high,,0,2016-01-04,2023-12-29,,False,PGX#0.0
+PH,0,common,PH,high,,0,2016-01-04,2023-12-29,,True,PH#0.0
+PHG,0,adr,PHG,high,,0,2016-01-04,2023-12-29,,True,PHG#0.0
+PHM,0,common,PHM,high,,0,2016-01-04,2023-12-29,,True,PHM#0.0
+PII,0,common,PII,high,,0,2016-01-04,2023-12-29,,True,PII#0.0
+PINS,0,common,PINS,high,,0,2019-04-18,2023-12-29,,True,PINS#0.0
+PK,0,common,PK,high,,0,2017-01-04,2023-12-29,,True,PK#0.0
+PKG,0,common,PKG,high,,0,2016-01-04,2023-12-29,,True,PKG#0.0
+PKI,0,common,RVTY,high,PerkinElmer renamed RVTY,0,2016-01-04,2023-05-15,renamed,True,PKI#0.0
+PLAN,0,common,PLAN,high,,0,2018-10-12,2022-06-21,acquired,True,PLAN#0.0
+PLAY,0,common,PLAY,high,,0,2016-01-04,2023-12-29,,True,PLAY#0.0
+PLBY,0,common,PLBY,high,,0,2021-02-11,2023-12-29,,True,PLBY#0.0
+PLCE,0,common,PLCE,high,,0,2016-01-04,2023-12-29,,True,PLCE#0.0
+PLD,0,common,PLD,high,,0,2016-01-04,2023-12-29,,True,PLD#0.0
+PLNT,0,common,PLNT,high,,0,2016-01-04,2023-12-29,,True,PLNT#0.0
+PLTR,0,common,PLTR,high,,0,2020-09-30,2023-12-29,,True,PLTR#0.0
+PLUG,0,common,PLUG,high,,0,2016-01-04,2023-12-29,,True,PLUG#0.0
+PM,0,common,PM,high,,0,2016-01-04,2023-12-29,,True,PM#0.0
+PNC,0,common,PNC,high,,0,2016-01-04,2023-12-29,,True,PNC#0.0
+PNR,0,common,PNR,high,,0,2016-01-04,2023-12-29,,True,PNR#0.0
+PNRA,0,common,PNRA,high,,0,2016-01-04,2017-07-17,acquired,True,PNRA#0.0
+PNW,0,common,PNW,high,,0,2016-01-04,2023-12-29,,True,PNW#0.0
+PODD,0,common,PODD,high,,0,2016-01-04,2023-12-29,,True,PODD#0.0
+POOL,0,common,POOL,high,,0,2016-01-04,2023-12-29,,True,POOL#0.0
+POST,0,common,POST,high,,0,2016-01-04,2023-12-29,,True,POST#0.0
+POT,0,common,NTR,high,PotashCorp merged with Agrium into NTR,0,2016-01-04,2017-12-29,renamed,True,POT#0.0
+PPD,0,common,PPD,high,,0,2020-02-06,2021-12-07,acquired,True,PPD#0.0
+PPG,0,common,PPG,high,,0,2016-01-04,2023-12-29,,True,PPG#0.0
+PPL,0,common,PPL,high,,0,2016-01-04,2023-12-29,,True,PPL#0.0
+PR,0,common,PR,high,,0,2022-09-02,2023-12-29,,True,PR#0.0
+PRAH,0,common,PRAH,high,,0,2016-01-04,2021-06-30,acquired,True,PRAH#0.0
+PRGO,0,common,PRGO,high,,0,2016-01-04,2023-12-29,,True,PRGO#0.0
+PRLB,0,common,PRLB,high,,0,2016-01-04,2023-12-29,,True,PRLB#0.0
+PRU,0,common,PRU,high,,0,2016-01-04,2023-12-29,,True,PRU#0.0
+PRXL,0,common,PRXL,high,,0,2016-01-04,2017-09-29,acquired,True,PRXL#0.0
+PS,0,common,PS,high,Pluralsight taken private,0,2018-05-17,2021-04-05,acquired,True,PS#0.0
+PSA,0,common,PSA,high,,0,2016-01-04,2023-12-29,,True,PSA#0.0
+PSQ,0,fund,PSQ,high,,0,2016-01-04,2023-12-29,,False,PSQ#0.0
+PSTG,0,common,PSTG,high,,0,2016-01-04,2023-12-29,,True,PSTG#0.0
+PSTH,0,other,PSTH,high,SPAC redeemed and wound up without merger,0,2020-09-11,2022-07-25,other,False,PSTH#0.0
+PSX,0,common,PSX,high,,0,2016-01-04,2023-12-29,,True,PSX#0.0
+PTC,0,common,PTC,high,,0,2016-01-04,2023-12-29,,True,PTC#0.0
+PTEN,0,common,PTEN,high,,0,2016-01-04,2023-12-29,,True,PTEN#0.0
+PTLA,0,common,PTLA,high,,0,2016-01-04,2020-07-01,acquired,True,PTLA#0.0
+PTON,0,common,PTON,high,,0,2019-09-26,2023-12-29,,True,PTON#0.0
+PVH,0,common,PVH,high,,0,2016-01-04,2023-12-29,,True,PVH#0.0
+PWR,0,common,PWR,high,,0,2016-01-04,2023-12-29,,True,PWR#0.0
+PX,0,common,LIN,high,Praxair merged into Linde; now LIN,0,2016-01-04,2018-10-30,renamed,True,PX#0.0
+PXD,0,common,PXD,high,,0,2016-01-04,2023-12-29,,True,PXD#0.0
+PYPL,0,common,PYPL,high,,0,2016-01-04,2023-12-29,,True,PYPL#0.0
+PZZA,0,common,PZZA,high,,0,2016-01-04,2023-12-29,,True,PZZA#0.0
+Q,0,common,IQV,high,QuintilesIMS changed ticker to IQV,0,2016-01-04,2017-11-14,renamed,True,Q#0.0
+QCOM,0,common,QCOM,high,,0,2016-01-04,2023-12-29,,True,QCOM#0.0
+QD,0,adr,QD,high,,0,2017-10-18,2023-12-29,,True,QD#0.0
+QDEL,0,common,QDEL,high,,0,2016-01-04,2023-12-29,,True,QDEL#0.0
+QEP,0,common,QEP,high,,0,2016-01-04,2021-03-16,acquired,True,QEP#0.0
+QFIN,0,adr,QFIN,high,,0,2018-12-14,2023-12-29,,True,QFIN#0.0
+QGEN,0,common,QGEN,high,,0,2016-01-04,2023-12-29,,True,QGEN#0.0
+QID,0,fund,QID,high,,0,2016-01-04,2023-12-29,,False,QID#0.0
+QIHU,0,adr,QIHU,high,,0,2016-01-04,2016-07-15,acquired,True,QIHU#0.0
+QLD,0,fund,QLD,high,,0,2016-01-04,2023-12-29,,False,QLD#0.0
+QLIK,0,common,QLIK,high,,0,2016-01-04,2016-08-19,acquired,True,QLIK#0.0
+QQQ,0,fund,QQQ,high,,0,2016-01-04,2023-12-29,,False,QQQ#0.0
+QQQM,0,fund,QQQM,high,,0,2020-10-13,2023-12-29,,False,QQQM#0.0
+QRVO,0,common,QRVO,high,,0,2016-01-04,2023-12-29,,True,QRVO#0.0
+QS,0,common,QS,high,,0,2020-11-27,2023-12-29,,True,QS#0.0
+QSR,0,common,QSR,high,,0,2016-01-04,2023-12-29,,True,QSR#0.0
+QTS,0,common,QTS,high,,0,2016-01-04,2021-08-31,acquired,True,QTS#0.0
+QUAL,0,fund,QUAL,high,,0,2016-01-04,2023-12-29,,False,QUAL#0.0
+QVCA,0,common,QRTEA,high,QVC Group tracking stock renamed QRTEA,0,2016-01-04,2018-03-09,renamed,True,QVCA#0.0
+QYLD,0,fund,QYLD,high,,0,2016-01-04,2023-12-29,,False,QYLD#0.0
+R,0,common,R,high,,0,2016-01-04,2023-12-29,,True,R#0.0
+RACE,0,common,RACE,high,,0,2016-01-04,2023-12-29,,True,RACE#0.0
+RAD,0,common,RAD,high,Rite Aid bankruptcy,0,2016-01-04,2023-10-13,failed,True,RAD#0.0
+RAI,0,common,RAI,high,,0,2016-01-04,2017-07-24,acquired,True,RAI#0.0
+RAX,0,common,RAX,high,,0,2016-01-04,2016-11-02,acquired,True,RAX#0.0
+RBA,0,common,RBA,high,,0,2016-01-04,2023-12-29,,True,RBA#0.0
+RBLX,0,common,RBLX,high,,0,2021-03-10,2023-12-29,,True,RBLX#0.0
+RCL,0,common,RCL,high,,0,2016-01-04,2023-12-29,,True,RCL#0.0
+RDC,0,common,RDC,high,Merged into Ensco,0,2016-01-04,2019-04-10,acquired,True,RDC#0.0
+RDFN,0,common,RDFN,high,,0,2017-07-28,2023-12-29,,True,RDFN#0.0
+RDUS,0,common,RDUS,high,,0,2016-01-04,2022-08-12,acquired,True,RDUS#0.0
+RE,0,common,EG,high,Everest Re renamed EG,0,2016-01-04,2023-07-07,renamed,True,RE#0.0
+REG,0,common,REG,high,,0,2016-01-04,2023-12-29,,True,REG#0.0
+REGI,0,common,REGI,high,,0,2016-01-04,2022-06-10,acquired,True,REGI#0.0
+REGN,0,common,REGN,high,,0,2016-01-04,2023-12-29,,True,REGN#0.0
+RETA,0,common,RETA,high,,0,2016-05-26,2023-09-25,acquired,True,RETA#0.0
+REXR,0,common,REXR,high,,0,2016-01-04,2023-12-29,,True,REXR#0.0
+RF,0,common,RF,high,,0,2016-01-04,2023-12-29,,True,RF#0.0
+RGA,0,common,RGA,high,,0,2016-01-04,2023-12-29,,True,RGA#0.0
+RGC,0,common,RGC,high,Regal Entertainment bought by Cineworld,0,2016-01-04,2018-02-28,acquired,True,RGC#0.0
+RGEN,0,common,RGEN,high,,0,2016-01-04,2023-12-29,,True,RGEN#0.0
+RGLD,0,common,RGLD,high,,0,2016-01-04,2023-12-29,,True,RGLD#0.0
+RH,0,common,RH,high,,0,2016-01-04,2023-12-29,,True,RH#0.0
+RHI,0,common,RHI,high,,0,2016-01-04,2023-12-29,,True,RHI#0.0
+RHT,0,common,RHT,high,,0,2016-01-04,2019-07-08,acquired,True,RHT#0.0
+RICE,0,common,RICE,high,,0,2016-01-04,2017-11-10,acquired,True,RICE#0.0
+RIDE,0,common,RIDE,high,Lordstown bankruptcy; override: Lordstown shareholders kept their equity; exit at last close,0,2020-10-26,2023-07-06,other,True,RIDE#0.0
+RIG,0,common,RIG,high,,0,2016-01-04,2023-12-29,,True,RIG#0.0
+RIO,0,adr,RIO,high,,0,2016-01-04,2023-12-29,,True,RIO#0.0
+RIOT,0,common,RIOT,high,,0,2017-10-19,2023-12-29,,True,RIOT#0.0
+RIVN,0,common,RIVN,high,,0,2021-11-10,2023-12-29,,True,RIVN#0.0
+RJF,0,common,RJF,high,,0,2016-01-04,2023-12-29,,True,RJF#0.0
+RKT,0,common,RKT,high,,0,2020-08-06,2023-12-29,,True,RKT#0.0
+RL,0,common,RL,high,,0,2016-01-04,2023-12-29,,True,RL#0.0
+RLGY,0,common,HOUS,high,Realogy renamed HOUS,0,2016-01-04,2022-06-08,renamed,True,RLGY#0.0
+RLX,0,adr,RLX,high,,0,2021-01-22,2023-12-29,,True,RLX#0.0
+RLYP,0,common,RLYP,high,,0,2016-01-04,2016-08-31,acquired,True,RLYP#0.0
+RMBS,0,common,RMBS,high,,0,2016-01-04,2023-12-29,,True,RMBS#0.0
+RMD,0,common,RMD,high,,0,2016-01-04,2023-12-29,,True,RMD#0.0
+RNG,0,common,RNG,high,,0,2016-01-04,2023-12-29,,True,RNG#0.0
+RNR,0,common,RNR,high,,0,2016-01-04,2023-12-29,,True,RNR#0.0
+ROG,0,common,ROG,high,,0,2016-01-04,2023-12-29,,True,ROG#0.0
+ROK,0,common,ROK,high,,0,2016-01-04,2023-12-29,,True,ROK#0.0
+ROKU,0,common,ROKU,high,,0,2017-09-28,2023-12-29,,True,ROKU#0.0
+ROL,0,common,ROL,high,,0,2016-01-04,2023-12-29,,True,ROL#0.0
+ROP,0,common,ROP,high,,0,2016-01-04,2023-12-29,,True,ROP#0.0
+ROST,0,common,ROST,high,,0,2016-01-04,2023-12-29,,True,ROST#0.0
+RP,0,common,RP,high,,0,2016-01-04,2021-04-21,acquired,True,RP#0.0
+RPM,0,common,RPM,high,,0,2016-01-04,2023-12-29,,True,RPM#0.0
+RPRX,1,common,RPRX,high,,0,2020-06-16,2023-12-29,,True,RPRX#1.0
+RRC,0,common,RRC,high,,0,2016-01-04,2023-12-29,,True,RRC#0.0
+RRX,0,common,RRX,high,,0,2021-10-05,2023-12-29,,True,RRX#0.0
+RS,0,common,RS,high,,0,2016-01-04,2023-12-29,,True,RS#0.0
+RSG,0,common,RSG,high,,0,2016-01-04,2023-12-29,,True,RSG#0.0
+RSP,0,fund,RSP,high,,0,2016-01-04,2023-12-29,,False,RSP#0.0
+RSPP,0,common,RSPP,high,,0,2016-01-04,2018-07-18,acquired,True,RSPP#0.0
+RSX,0,fund,RSX,high,Russia ETF halted and liquidated,0,2016-01-04,2022-03-04,other,False,RSX#0.0
+RTN,0,common,RTN,high,Raytheon merged into RTX,0,2016-01-04,2020-04-02,acquired,True,RTN#0.0
+RTX,0,common,RTX,high,,0,2020-04-03,2023-12-29,,True,RTX#0.0
+RUN,0,common,RUN,high,,0,2016-01-04,2023-12-29,,True,RUN#0.0
+RVTY,0,common,RVTY,high,,0,2023-05-16,2023-12-29,,True,RVTY#0.0
+RWM,0,fund,RWM,high,,0,2016-01-04,2023-12-29,,False,RWM#0.0
+RXDX,1,common,RXDX,high,Prometheus bought by Merck,0,2021-03-12,2023-06-15,acquired,True,RXDX#1.0
+RY,0,common,RY,high,,0,2016-01-04,2023-12-29,,True,RY#0.0
+S,0,common,S-SPRINT,high,Sprint merged into T-Mobile; id suffixed to avoid clash with SentinelOne,0,2016-01-04,2020-03-31,acquired,True,S#0.0
+S,1,common,S,high,,0,2021-06-30,2023-12-29,,True,S#1.0
+SABR,0,common,SABR,high,,0,2016-01-04,2023-12-29,,True,SABR#0.0
+SAFM,0,common,SAFM,high,,0,2016-01-04,2022-07-21,acquired,True,SAFM#0.0
+SAGE,0,common,SAGE,high,,0,2016-01-04,2023-12-29,,True,SAGE#0.0
+SAIA,0,common,SAIA,high,,0,2016-01-04,2023-12-29,,True,SAIA#0.0
+SAIL,0,common,SAIL,high,,0,2017-11-17,2022-08-15,acquired,True,SAIL#0.0
+SAM,0,common,SAM,high,,0,2016-01-04,2023-12-29,,True,SAM#0.0
+SAP,0,adr,SAP,high,,0,2016-01-04,2023-12-29,,True,SAP#0.0
+SARK,0,fund,SARK,high,,0,2021-11-09,2023-12-29,,False,SARK#0.0
+SAVA,0,common,SAVA,high,,0,2019-03-28,2023-12-29,,True,SAVA#0.0
+SAVE,0,common,SAVE,high,,0,2016-01-04,2023-12-29,,True,SAVE#0.0
+SBAC,0,common,SBAC,high,,0,2016-01-04,2023-12-29,,True,SBAC#0.0
+SBE,0,other,CHPT,high,Switchback SPAC merged with ChargePoint; now CHPT,0,2019-09-16,2021-02-26,renamed,False,SBE#0.0
+SBGI,0,common,SBGI,high,,0,2016-01-04,2023-12-29,,True,SBGI#0.0
+SBNY,0,common,SBNY,high,Signature Bank collapse,0,2016-01-04,2023-03-10,failed,True,SBNY#0.0
+SBRA,0,common,SBRA,high,,0,2016-01-04,2023-12-29,,True,SBRA#0.0
+SBUX,0,common,SBUX,high,,0,2016-01-04,2023-12-29,,True,SBUX#0.0
+SCCO,0,common,SCCO,high,,0,2016-01-04,2023-12-29,,True,SCCO#0.0
+SCG,0,common,SCG,high,,0,2016-01-04,2018-12-31,acquired,True,SCG#0.0
+SCHB,0,fund,SCHB,high,,0,2016-01-04,2023-12-29,,False,SCHB#0.0
+SCHD,0,fund,SCHD,high,,0,2016-01-04,2023-12-29,,False,SCHD#0.0
+SCHE,0,fund,SCHE,high,,0,2016-01-04,2023-12-29,,False,SCHE#0.0
+SCHF,0,fund,SCHF,high,,0,2016-01-04,2023-12-29,,False,SCHF#0.0
+SCHG,0,fund,SCHG,high,,0,2016-01-04,2023-12-29,,False,SCHG#0.0
+SCHO,0,fund,SCHO,high,,0,2016-01-04,2023-12-29,,False,SCHO#0.0
+SCHP,0,fund,SCHP,high,,0,2016-01-04,2023-12-29,,False,SCHP#0.0
+SCHR,0,fund,SCHR,high,,0,2016-01-04,2023-12-29,,False,SCHR#0.0
+SCHW,0,common,SCHW,high,,0,2016-01-04,2023-12-29,,True,SCHW#0.0
+SCHX,0,fund,SCHX,high,,0,2016-01-04,2023-12-29,,False,SCHX#0.0
+SCO,0,fund,SCO,high,,0,2016-01-04,2023-12-29,,False,SCO#0.0
+SCTY,0,common,SCTY,high,,0,2016-01-04,2016-11-18,acquired,True,SCTY#0.0
+SCZ,0,fund,SCZ,high,,0,2016-01-04,2023-12-29,,False,SCZ#0.0
+SDC,0,common,SDC,high,SmileDirectClub bankruptcy,0,2019-09-12,2023-10-03,failed,True,SDC#0.0
+SDGR,0,common,SDGR,high,,0,2020-02-06,2023-12-29,,True,SDGR#0.0
+SDOW,0,fund,SDOW,high,,0,2016-01-04,2023-12-29,,False,SDOW#0.0
+SDS,0,fund,SDS,high,,0,2016-01-04,2023-12-29,,False,SDS#0.0
+SDY,0,fund,SDY,high,,0,2016-01-04,2023-12-29,,False,SDY#0.0
+SE,0,common,SE-SPECTRA,high,Spectra Energy bought by Enbridge; id suffixed to avoid clash with Sea,0,2016-01-04,2017-02-24,acquired,True,SE#0.0
+SE,1,adr,SE,high,,0,2017-10-20,2023-12-29,,True,SE#1.0
+SEDG,0,common,SEDG,high,,0,2016-01-04,2023-12-29,,True,SEDG#0.0
+SEE,0,common,SEE,high,,0,2016-01-04,2023-12-29,,True,SEE#0.0
+SERV,0,common,TMX,high,ServiceMaster renamed TMX,0,2016-01-04,2020-10-02,renamed,True,SERV#0.0
+SFIX,0,common,SFIX,high,,0,2017-11-17,2023-12-29,,True,SFIX#0.0
+SFLY,0,common,SFLY,high,,0,2016-01-04,2019-09-24,acquired,True,SFLY#0.0
+SFM,0,common,SFM,high,,0,2016-01-04,2023-12-29,,True,SFM#0.0
+SGEN,0,common,SGEN,high,,0,2016-01-04,2023-12-13,acquired,True,SGEN#0.0
+SGFY,0,common,SGFY,high,,0,2021-02-11,2023-03-28,acquired,True,SGFY#0.0
+SGOV,0,fund,SGOV,high,,0,2020-05-28,2023-12-29,,False,SGOV#0.0
+SH,0,fund,SH,high,,0,2016-01-04,2023-12-29,,False,SH#0.0
+SHAK,0,common,SHAK,high,,0,2016-01-04,2023-12-29,,True,SHAK#0.0
+SHEL,0,adr,SHEL,high,,0,2022-02-01,2023-12-29,,True,SHEL#0.0
+SHLL,0,other,SHLL,high,SPAC Tortoise Acquisition; became HYLN after merger,0,2019-04-22,2020-10-01,renamed,False,SHLL#0.0
+SHOP,0,common,SHOP,high,,0,2016-01-04,2023-12-29,,True,SHOP#0.0
+SHPG,0,adr,SHPG,high,,0,2016-01-04,2019-01-04,acquired,True,SHPG#0.0
+SHV,0,fund,SHV,high,,0,2016-01-04,2023-12-29,,False,SHV#0.0
+SHW,0,common,SHW,high,,0,2016-01-04,2023-12-29,,True,SHW#0.0
+SHY,0,fund,SHY,high,,0,2016-01-04,2023-12-29,,False,SHY#0.0
+SHYG,0,fund,SHYG,high,,0,2016-01-04,2023-12-29,,False,SHYG#0.0
+SI,0,common,SI,high,Silvergate Capital wound down 2023,0,2019-11-07,2023-05-10,failed,True,SI#0.0
+SIG,0,common,SIG,high,,0,2016-01-04,2023-12-29,,True,SIG#0.0
+SIGA,0,common,SIGA,high,,0,2018-03-22,2023-12-29,,True,SIGA#0.0
+SINA,0,common,SINA,high,,0,2016-01-04,2021-03-22,acquired,True,SINA#0.0
+SIRI,0,common,SIRI,high,,0,2016-01-04,2023-12-29,,True,SIRI#0.0
+SIVB,0,common,SIVB,high,Silicon Valley Bank collapse,0,2016-01-04,2023-03-09,failed,True,SIVB#0.0
+SIX,0,common,SIX,high,Six Flags; today ticker reused by an ETF,0,2016-01-04,2023-12-29,,True,SIX#0.0
+SJM,0,common,SJM,high,,0,2016-01-04,2023-12-29,,True,SJM#0.0
+SJNK,0,fund,SJNK,high,,0,2016-01-04,2023-12-29,,False,SJNK#0.0
+SKLZ,0,common,SKLZ,high,,0,2020-12-17,2023-12-29,,True,SKLZ#0.0
+SKT,0,common,SKT,high,,0,2016-01-04,2023-12-29,,True,SKT#0.0
+SKX,0,common,SKX,high,,0,2016-01-04,2023-12-29,,True,SKX#0.0
+SLAB,0,common,SLAB,high,,0,2016-01-04,2023-12-29,,True,SLAB#0.0
+SLB,0,common,SLB,high,,0,2016-01-04,2023-12-29,,True,SLB#0.0
+SLCA,0,common,SLCA,high,,0,2016-01-04,2023-12-29,,True,SLCA#0.0
+SLG,0,common,SLG,high,,0,2016-01-04,2023-12-29,,True,SLG#0.0
+SLM,0,common,SLM,high,,0,2016-01-04,2023-12-29,,True,SLM#0.0
+SLV,0,fund,SLV,high,,0,2016-01-04,2023-12-29,,False,SLV#0.0
+SLW,0,common,WPM,high,Silver Wheaton renamed WPM,0,2016-01-04,2017-05-15,renamed,True,SLW#0.0
+SM,0,common,SM,high,,0,2016-01-04,2023-12-29,,True,SM#0.0
+SMAR,0,common,SMAR,high,,0,2018-04-27,2023-12-29,,True,SMAR#0.0
+SMCI,1,common,SMCI,high,,0,2020-01-14,2023-12-29,,True,SMCI#1.0
+SMG,0,common,SMG,high,,0,2016-01-04,2023-12-29,,True,SMG#0.0
+SMH,0,fund,SMH,high,,0,2016-01-04,2023-12-29,,False,SMH#0.0
+SNA,0,common,SNA,high,,0,2016-01-04,2023-12-29,,True,SNA#0.0
+SNAP,0,common,SNAP,high,,0,2017-03-02,2023-12-29,,True,SNAP#0.0
+SNDK,0,common,SNDK,high,,0,2016-01-04,2016-05-11,acquired,True,SNDK#0.0
+SNE,0,adr,SONY,high,Sony ticker changed to SONY,0,2016-01-04,2021-03-31,renamed,True,SNE#0.0
+SNI,0,common,SNI,high,,0,2016-01-04,2018-03-06,acquired,True,SNI#0.0
+SNOW,1,common,SNOW,high,,0,2020-09-16,2023-12-29,,True,SNOW#1.0
+SNPS,0,common,SNPS,high,,0,2016-01-04,2023-12-29,,True,SNPS#0.0
+SNV,0,common,SNV,high,,0,2016-01-04,2023-12-29,,True,SNV#0.0
+SNY,0,adr,SNY,high,,0,2016-01-04,2023-12-29,,True,SNY#0.0
+SO,0,common,SO,high,,0,2016-01-04,2023-12-29,,True,SO#0.0
+SOFI,0,common,SOFI,high,,0,2021-06-01,2023-12-29,,True,SOFI#0.0
+SOLO,0,common,SOLO,high,,0,2018-08-09,2023-12-29,,True,SOLO#0.0
+SONO,0,common,SONO,high,,0,2018-08-02,2023-12-29,,True,SONO#0.0
+SOXL,0,fund,SOXL,high,,0,2016-01-04,2023-12-29,,False,SOXL#0.0
+SOXS,0,fund,SOXS,high,,0,2016-01-04,2023-12-29,,False,SOXS#0.0
+SOXX,0,fund,SOXX,high,,0,2016-01-04,2023-12-29,,False,SOXX#0.0
+SPAB,0,fund,SPAB,high,,0,2017-10-16,2023-12-29,,False,SPAB#0.0
+SPAQ,0,other,SPAQ,high,SPAC Spartan Energy; became FSR after merger,0,2018-10-02,2020-10-29,renamed,False,SPAQ#0.0
+SPB,0,common,SPB,medium,2018-07 HRG Group merger took SPB ticker; same business,0,2016-01-04,2023-12-29,,True,SPB#0.0
+SPCE,0,common,SPCE,high,,0,2019-10-28,2023-12-29,,True,SPCE#0.0
+SPDN,0,fund,SPDN,high,,0,2016-06-08,2023-12-29,,False,SPDN#0.0
+SPDW,0,fund,SPDW,high,,0,2017-10-16,2023-12-29,,False,SPDW#0.0
+SPEM,0,fund,SPEM,high,,0,2017-10-16,2023-12-29,,False,SPEM#0.0
+SPG,0,common,SPG,high,,0,2016-01-04,2023-12-29,,True,SPG#0.0
+SPGI,0,common,SPGI,high,,0,2016-04-28,2023-12-29,,True,SPGI#0.0
+SPIB,0,fund,SPIB,high,,0,2017-10-16,2023-12-29,,False,SPIB#0.0
+SPLG,0,fund,SPLG,high,,0,2017-10-16,2023-12-29,,False,SPLG#0.0
+SPLK,0,common,SPLK,high,,0,2016-01-04,2023-12-29,,True,SPLK#0.0
+SPLS,0,common,SPLS,high,Staples taken private,0,2016-01-04,2017-09-12,acquired,True,SPLS#0.0
+SPLV,0,fund,SPLV,high,,0,2016-01-04,2023-12-29,,False,SPLV#0.0
+SPN,0,common,SPN,medium,Superior Energy delisted before 2019-2020 restructuring,0,2016-01-04,2019-09-26,failed,True,SPN#0.0
+SPOT,0,common,SPOT,high,,0,2018-04-03,2023-12-29,,True,SPOT#0.0
+SPR,0,common,SPR,high,,0,2016-01-04,2023-12-29,,True,SPR#0.0
+SPSB,0,fund,SPSB,high,,0,2017-10-16,2023-12-29,,False,SPSB#0.0
+SPTI,0,fund,SPTI,high,,0,2019-09-23,2023-12-29,,False,SPTI#0.0
+SPTL,0,fund,SPTL,high,,0,2017-10-16,2023-12-29,,False,SPTL#0.0
+SPTS,0,fund,SPTS,high,,0,2017-10-16,2023-12-29,,False,SPTS#0.0
+SPWR,0,common,SPWR,high,,0,2016-01-04,2023-12-29,,True,SPWR#0.0
+SPXL,0,fund,SPXL,high,,0,2016-01-04,2023-12-29,,False,SPXL#0.0
+SPXS,0,fund,SPXS,high,,0,2016-01-04,2023-12-29,,False,SPXS#0.0
+SPXU,0,fund,SPXU,high,,0,2016-01-04,2023-12-29,,False,SPXU#0.0
+SPY,0,fund,SPY,high,,0,2016-01-04,2023-12-29,,False,SPY#0.0
+SPYD,0,fund,SPYD,high,,0,2016-01-04,2023-12-29,,False,SPYD#0.0
+SPYG,0,fund,SPYG,high,,0,2016-01-04,2023-12-29,,False,SPYG#0.0
+SPYV,0,fund,SPYV,high,,0,2016-01-04,2023-12-29,,False,SPYV#0.0
+SQ,0,common,SQ,high,,0,2016-01-04,2023-12-29,,True,SQ#0.0
+SQM,0,adr,SQM,high,,0,2016-01-04,2023-12-29,,True,SQM#0.0
+SQQQ,0,fund,SQQQ,high,,0,2016-01-04,2023-12-29,,False,SQQQ#0.0
+SRC,0,common,SRC,high,,0,2016-01-04,2023-12-29,,True,SRC#0.0
+SRCL,0,common,SRCL,high,,0,2016-01-04,2023-12-29,,True,SRCL#0.0
+SRE,0,common,SRE,high,,0,2016-01-04,2023-12-29,,True,SRE#0.0
+SRLN,0,fund,SRLN,high,,0,2016-01-04,2023-12-29,,False,SRLN#0.0
+SRNE,0,common,SRNE,high,Sorrento Chapter 11,0,2016-01-04,2023-02-22,failed,True,SRNE#0.0
+SRPT,0,common,SRPT,high,,0,2016-01-04,2023-12-29,,True,SRPT#0.0
+SRTY,0,fund,SRTY,high,,0,2016-01-04,2023-12-29,,False,SRTY#0.0
+SSNC,0,common,SSNC,high,,0,2016-01-04,2023-12-29,,True,SSNC#0.0
+SSO,0,fund,SSO,high,,0,2016-01-04,2023-12-29,,False,SSO#0.0
+SSS,0,common,LSI,high,Sovran Self Storage renamed LSI,0,2016-01-04,2016-08-12,renamed,True,SSS#0.0
+ST,0,common,ST,high,,0,2016-01-04,2023-12-29,,True,ST#0.0
+STE,0,common,STE,high,,0,2016-01-04,2023-12-29,,True,STE#0.0
+STEM,1,common,STEM,high,,0,2021-04-29,2023-12-29,,True,STEM#1.0
+STI,0,common,STI,high,SunTrust merged into Truist,0,2016-01-04,2019-12-06,acquired,True,STI#0.0
+STIP,0,fund,STIP,high,,0,2016-01-04,2023-12-29,,False,STIP#0.0
+STJ,0,common,STJ,high,,0,2016-01-04,2017-01-04,acquired,True,STJ#0.0
+STL,0,common,STL,high,Sterling Bancorp merged into Webster,0,2016-01-04,2022-01-31,acquired,True,STL#0.0
+STLA,0,common,STLA,high,,0,2021-01-19,2023-12-29,,True,STLA#0.0
+STLD,0,common,STLD,high,,0,2016-01-04,2023-12-29,,True,STLD#0.0
+STM,0,common,STM,medium,NY registry shares,0,2016-01-04,2023-12-29,,True,STM#0.0
+STMP,0,common,STMP,high,,0,2016-01-04,2021-10-04,acquired,True,STMP#0.0
+STNE,0,common,STNE,high,,0,2018-10-25,2023-12-29,,True,STNE#0.0
+STNG,0,common,STNG,high,,0,2016-01-04,2023-12-29,,True,STNG#0.0
+STO,0,adr,EQNR,high,Statoil renamed EQNR,0,2016-01-04,2018-05-16,renamed,True,STO#0.0
+STOR,0,common,STOR,high,,0,2016-01-04,2023-02-02,acquired,True,STOR#0.0
+STPK,0,other,STPK,high,SPAC Star Peak; became STEM after merger,0,2020-10-08,2021-04-28,renamed,False,STPK#0.0
+STR,0,common,STR,high,Questar bought by Dominion,0,2016-01-04,2016-09-16,acquired,True,STR#0.0
+STT,0,common,STT,high,,0,2016-01-04,2023-12-29,,True,STT#0.0
+STWD,0,common,STWD,high,,0,2016-01-04,2023-12-29,,True,STWD#0.0
+STX,0,common,STX,high,,0,2016-01-04,2023-12-29,,True,STX#0.0
+STZ,0,common,STZ,high,,0,2016-01-04,2023-12-29,,True,STZ#0.0
+SU,0,common,SU,high,,0,2016-01-04,2023-12-29,,True,SU#0.0
+SUB,0,fund,SUB,high,,0,2016-01-04,2023-12-29,,False,SUB#0.0
+SUI,0,common,SUI,high,,0,2016-01-04,2023-12-29,,True,SUI#0.0
+SVIX,0,fund,SVIX,high,,0,2022-03-30,2023-12-29,,False,SVIX#0.0
+SVXY,0,fund,SVXY,high,,0,2016-01-04,2023-12-29,,False,SVXY#0.0
+SWAV,0,common,SWAV,high,,0,2019-03-07,2023-12-29,,True,SWAV#0.0
+SWCH,0,common,SWCH,high,,0,2017-10-06,2022-12-05,acquired,True,SWCH#0.0
+SWFT,0,common,KNX,medium,Merged with Knight; Swift legal survivor renamed KNX,0,2016-01-04,2017-09-08,renamed,True,SWFT#0.0
+SWHC,0,common,SWBI,high,Renamed AOBC then SWBI,0,2016-01-04,2016-12-30,renamed,True,SWHC#0.0
+SWK,0,common,SWK,high,,0,2016-01-04,2023-12-29,,True,SWK#0.0
+SWKS,0,common,SWKS,high,,0,2016-01-04,2023-12-29,,True,SWKS#0.0
+SWN,0,common,SWN,high,,0,2016-01-04,2023-12-29,,True,SWN#0.0
+SXL,0,common,ETP,medium,Sunoco Logistics took ETP name and ticker after merger,0,2016-01-04,2017-04-28,renamed,True,SXL#0.0
+SYF,0,common,SYF,high,,0,2016-01-04,2023-12-29,,True,SYF#0.0
+SYK,0,common,SYK,high,,0,2016-01-04,2023-12-29,,True,SYK#0.0
+SYMC,0,common,GEN,high,Renamed NLOK then GEN,0,2016-01-04,2019-11-04,renamed,True,SYMC#0.0
+SYNA,0,common,SYNA,high,,0,2016-01-04,2023-12-29,,True,SYNA#0.0
+SYNH,0,common,SYNH,high,,0,2018-01-08,2023-09-27,acquired,True,SYNH#0.0
+SYT,0,adr,SYT,high,,0,2016-01-04,2018-01-05,acquired,True,SYT#0.0
+SYY,0,common,SYY,high,,0,2016-01-04,2023-12-29,,True,SYY#0.0
+T,0,common,T,high,,0,2016-01-04,2023-12-29,,True,T#0.0
+TAL,1,adr,TAL,high,,0,2016-12-01,2023-12-29,,True,TAL#1.0
+TAN,0,fund,TAN,high,,0,2016-01-04,2023-12-29,,False,TAN#0.0
+TAP,0,common,TAP,high,,0,2016-01-04,2023-12-29,,True,TAP#0.0
+TBT,0,fund,TBT,high,,0,2016-01-04,2023-12-29,,False,TBT#0.0
+TCK,0,common,TECK,high,Teck ticker changed to TECK,0,2016-01-04,2016-12-02,renamed,True,TCK#0.0
+TCO,0,common,TCO,high,,0,2016-01-04,2020-12-28,acquired,True,TCO#0.0
+TCOM,0,adr,TCOM,high,,0,2019-11-05,2023-12-29,,True,TCOM#0.0
+TD,0,common,TD,high,,0,2016-01-04,2023-12-29,,True,TD#0.0
+TDC,0,common,TDC,high,,0,2016-01-04,2023-12-29,,True,TDC#0.0
+TDG,0,common,TDG,high,,0,2016-01-04,2023-12-29,,True,TDG#0.0
+TDOC,0,common,TDOC,high,,0,2016-01-04,2023-12-29,,True,TDOC#0.0
+TDY,0,common,TDY,high,,0,2016-01-04,2023-12-29,,True,TDY#0.0
+TE,0,common,TE,high,TECO Energy bought by Emera,0,2016-01-04,2016-06-30,acquired,True,TE#0.0
+TEAM,0,common,TEAM,high,,0,2016-01-04,2023-12-29,,True,TEAM#0.0
+TECD,0,common,TECD,high,,0,2016-01-04,2020-06-29,acquired,True,TECD#0.0
+TECH,0,common,TECH,high,,0,2016-01-04,2023-12-29,,True,TECH#0.0
+TECK,0,common,TECK,high,,0,2016-12-05,2023-12-29,,True,TECK#0.0
+TECL,0,fund,TECL,high,,0,2016-01-04,2023-12-29,,False,TECL#0.0
+TECS,0,fund,TECS,high,,0,2016-01-04,2023-12-29,,False,TECS#0.0
+TEL,0,common,TEL,high,,0,2016-01-04,2023-12-29,,True,TEL#0.0
+TER,0,common,TER,high,,0,2016-01-04,2023-12-29,,True,TER#0.0
+TEVA,0,adr,TEVA,medium,,0,2016-01-04,2023-12-29,,True,TEVA#0.0
+TEX,0,common,TEX,high,,0,2016-01-04,2023-12-29,,True,TEX#0.0
+TFC,0,common,TFC,high,,0,2019-12-09,2023-12-29,,True,TFC#0.0
+TFI,0,fund,TFI,high,,0,2016-01-04,2023-12-29,,False,TFI#0.0
+TFLO,0,fund,TFLO,high,,0,2016-01-04,2023-12-29,,False,TFLO#0.0
+TFX,0,common,TFX,high,,0,2016-01-04,2023-12-29,,True,TFX#0.0
+TGNA,0,common,TGNA,high,,0,2016-01-04,2023-12-29,,True,TGNA#0.0
+TGT,0,common,TGT,high,,0,2016-01-04,2023-12-29,,True,TGT#0.0
+TGTX,0,common,TGTX,high,,0,2016-01-04,2023-12-29,,True,TGTX#0.0
+THC,0,common,THC,high,,0,2016-01-04,2023-12-29,,True,THC#0.0
+THO,0,common,THO,high,,0,2016-01-04,2023-12-29,,True,THO#0.0
+THS,0,common,THS,high,,0,2016-01-04,2023-12-29,,True,THS#0.0
+TIF,0,common,TIF,high,,0,2016-01-04,2021-01-06,acquired,True,TIF#0.0
+TIGR,0,adr,TIGR,high,,0,2019-03-20,2023-12-29,,True,TIGR#0.0
+TIP,0,fund,TIP,high,,0,2016-01-04,2023-12-29,,False,TIP#0.0
+TJX,0,common,TJX,high,,0,2016-01-04,2023-12-29,,True,TJX#0.0
+TKO,0,common,TKO,high,,0,2023-09-12,2023-12-29,,True,TKO#0.0
+TLH,0,fund,TLH,high,,0,2016-01-04,2023-12-29,,False,TLH#0.0
+TLRY,0,common,TLRY,high,,0,2018-07-19,2023-12-29,,True,TLRY#0.0
+TLT,0,fund,TLT,high,,0,2016-01-04,2023-12-29,,False,TLT#0.0
+TM,0,adr,TM,high,,0,2016-01-04,2023-12-29,,True,TM#0.0
+TME,0,adr,TME,high,,0,2018-12-12,2023-12-29,,True,TME#0.0
+TMF,0,fund,TMF,high,,0,2016-01-04,2023-12-29,,False,TMF#0.0
+TMH,0,common,TMH,high,Team Health; today ticker reused by an ETF,0,2016-01-04,2017-02-03,acquired,True,TMH#0.0
+TMK,0,common,GL,high,Torchmark renamed GL,0,2016-01-04,2019-08-08,renamed,True,TMK#0.0
+TMO,0,common,TMO,high,,0,2016-01-04,2023-12-29,,True,TMO#0.0
+TMUS,0,common,TMUS,high,,0,2016-01-04,2023-12-29,,True,TMUS#0.0
+TMV,0,fund,TMV,high,,0,2016-01-04,2023-12-29,,False,TMV#0.0
+TNA,0,fund,TNA,high,,0,2016-01-04,2023-12-29,,False,TNA#0.0
+TNDM,0,common,TNDM,high,,0,2016-01-04,2023-12-29,,True,TNDM#0.0
+TOL,0,common,TOL,high,,0,2016-01-04,2023-12-29,,True,TOL#0.0
+TOST,0,common,TOST,high,,0,2021-09-22,2023-12-29,,True,TOST#0.0
+TOT,0,adr,TTE,high,Total renamed TTE,0,2016-01-04,2021-06-10,renamed,True,TOT#0.0
+TPR,0,common,TPR,high,,0,2017-10-31,2023-12-29,,True,TPR#0.0
+TPX,0,common,TPX,high,,0,2016-01-04,2023-12-29,,True,TPX#0.0
+TQQQ,0,fund,TQQQ,high,,0,2016-01-04,2023-12-29,,False,TQQQ#0.0
+TRCO,0,common,TRCO,high,,0,2016-01-04,2019-09-18,acquired,True,TRCO#0.0
+TREE,0,common,TREE,high,,0,2016-01-04,2023-12-29,,True,TREE#0.0
+TREX,0,common,TREX,high,,0,2016-01-04,2023-12-29,,True,TREX#0.0
+TRGP,0,common,TRGP,high,,0,2016-01-04,2023-12-29,,True,TRGP#0.0
+TRI,0,common,TRI,high,,0,2016-01-04,2023-12-29,,True,TRI#0.0
+TRIP,0,common,TRIP,high,,0,2016-01-04,2023-12-29,,True,TRIP#0.0
+TRMB,0,common,TRMB,high,,0,2016-01-04,2023-12-29,,True,TRMB#0.0
+TRN,0,common,TRN,high,,0,2016-01-04,2023-12-29,,True,TRN#0.0
+TROW,0,common,TROW,high,,0,2016-01-04,2023-12-29,,True,TROW#0.0
+TRP,0,common,TRP,high,,0,2016-01-04,2023-12-29,,True,TRP#0.0
+TRU,0,common,TRU,high,,0,2016-01-04,2023-12-29,,True,TRU#0.0
+TRV,0,common,TRV,high,,0,2016-01-04,2023-12-29,,True,TRV#0.0
+TS,0,adr,TS,high,,0,2016-01-04,2023-12-29,,True,TS#0.0
+TSCO,0,common,TSCO,high,,0,2016-01-04,2023-12-29,,True,TSCO#0.0
+TSE,0,common,TSE,high,,0,2016-01-04,2023-12-29,,True,TSE#0.0
+TSLA,0,common,TSLA,high,,0,2016-01-04,2023-12-29,,True,TSLA#0.0
+TSLL,0,fund,TSLL,high,,0,2022-08-09,2023-12-29,,False,TSLL#0.0
+TSLQ,0,fund,TSLQ,high,,0,2022-07-14,2023-12-29,,False,TSLQ#0.0
+TSM,0,adr,TSM,high,,0,2016-01-04,2023-12-29,,True,TSM#0.0
+TSN,0,common,TSN,high,,0,2016-01-04,2023-12-29,,True,TSN#0.0
+TSO,0,common,ANDV,high,Tesoro renamed ANDV,0,2016-01-04,2017-07-31,renamed,True,TSO#0.0
+TSRO,0,common,TSRO,high,,0,2016-01-04,2019-01-18,acquired,True,TSRO#0.0
+TSS,0,common,TSS,high,,0,2016-01-04,2019-09-17,acquired,True,TSS#0.0
+TT,0,common,TT,high,,0,2020-03-02,2023-12-29,,True,TT#0.0
+TTC,0,common,TTC,high,,0,2016-01-04,2023-12-29,,True,TTC#0.0
+TTD,0,common,TTD,high,,0,2016-09-21,2023-12-29,,True,TTD#0.0
+TTE,0,adr,TTE,high,,0,2021-06-11,2023-12-29,,True,TTE#0.0
+TTM,0,adr,TTM,high,Tata Motors ADR program ended,0,2016-01-04,2023-01-23,other,True,TTM#0.0
+TTWO,0,common,TTWO,high,,0,2016-01-04,2023-12-29,,True,TTWO#0.0
+TV,0,adr,TV,high,,0,2016-01-04,2023-12-29,,True,TV#0.0
+TVIX,0,fund,TVIX,high,ETN delisted by issuer,0,2016-01-04,2020-07-02,other,False,TVIX#0.0
+TW,1,common,TW,high,,0,2019-04-04,2023-12-29,,True,TW#1.0
+TWC,0,common,TWC,high,,0,2016-01-04,2016-05-17,acquired,True,TWC#0.0
+TWLO,0,common,TWLO,high,,0,2016-06-23,2023-12-29,,True,TWLO#0.0
+TWM,0,fund,TWM,high,,0,2016-01-04,2023-12-29,,False,TWM#0.0
+TWST,0,common,TWST,high,,0,2018-10-31,2023-12-29,,True,TWST#0.0
+TWTR,0,common,TWTR,high,,0,2016-01-04,2022-10-27,acquired,True,TWTR#0.0
+TWX,0,common,TWX,high,,0,2016-01-04,2018-06-14,acquired,True,TWX#0.0
+TXG,0,common,TXG,high,,0,2019-09-12,2023-12-29,,True,TXG#0.0
+TXN,0,common,TXN,high,,0,2016-01-04,2023-12-29,,True,TXN#0.0
+TXRH,0,common,TXRH,high,,0,2016-01-04,2023-12-29,,True,TXRH#0.0
+TXT,0,common,TXT,high,,0,2016-01-04,2023-12-29,,True,TXT#0.0
+TYC,0,common,JCI,medium,Merged with Johnson Controls; Tyco legal survivor renamed JCI,0,2016-01-04,2016-09-02,renamed,True,TYC#0.0
+TYL,0,common,TYL,high,,0,2016-01-04,2023-12-29,,True,TYL#0.0
+TZA,0,fund,TZA,high,,0,2016-01-04,2023-12-29,,False,TZA#0.0
+U,0,common,U,high,,0,2020-09-18,2023-12-29,,True,U#0.0
+UA,0,common,UAA,high,Under Armour; ticker moved from class A to class C 2016-12,0,2016-01-04,2023-12-29,,True,UA#0.0
+UAA,0,common,UAA,high,,0,2016-12-07,2023-12-29,,True,UAA#0.0
+UAL,0,common,UAL,high,,0,2016-01-04,2023-12-29,,True,UAL#0.0
+UBER,0,common,UBER,high,,0,2019-05-10,2023-12-29,,True,UBER#0.0
+UBNT,0,common,UI,high,Ubiquiti renamed UI,0,2016-01-04,2019-08-19,renamed,True,UBNT#0.0
+UBS,0,common,UBS,high,,0,2016-01-04,2023-12-29,,True,UBS#0.0
+UCO,0,fund,UCO,high,,0,2016-01-04,2023-12-29,,False,UCO#0.0
+UDOW,0,fund,UDOW,high,,0,2016-01-04,2023-12-29,,False,UDOW#0.0
+UDR,0,common,UDR,high,,0,2016-01-04,2023-12-29,,True,UDR#0.0
+UGAZ,0,fund,UGAZ,high,ETN delisted by issuer,0,2016-01-04,2020-07-10,other,False,UGAZ#0.0
+UGI,0,common,UGI,high,,0,2016-01-04,2023-12-29,,True,UGI#0.0
+UHS,0,common,UHS,high,,0,2016-01-04,2023-12-29,,True,UHS#0.0
+UL,0,adr,UL,high,,0,2016-01-04,2023-12-29,,True,UL#0.0
+ULTA,0,common,ULTA,high,,0,2016-01-04,2023-12-29,,True,ULTA#0.0
+ULTI,0,common,ULTI,high,,0,2016-01-04,2019-05-02,acquired,True,ULTI#0.0
+UMC,0,adr,UMC,high,,0,2016-01-04,2023-12-29,,True,UMC#0.0
+UN,0,adr,UL,medium,Unilever NV unified into UL,0,2016-01-04,2020-11-27,renamed,True,UN#0.0
+UNG,0,fund,UNG,high,,0,2016-01-04,2023-12-29,,False,UNG#0.0
+UNH,0,common,UNH,high,,0,2016-01-04,2023-12-29,,True,UNH#0.0
+UNIT,0,common,UNIT,high,,0,2017-02-27,2023-12-29,,True,UNIT#0.0
+UNM,0,common,UNM,high,,0,2016-01-04,2023-12-29,,True,UNM#0.0
+UNP,0,common,UNP,high,,0,2016-01-04,2023-12-29,,True,UNP#0.0
+UNVR,0,common,UNVR,high,,0,2016-01-04,2023-07-31,acquired,True,UNVR#0.0
+UPRO,0,fund,UPRO,high,,0,2016-01-04,2023-12-29,,False,UPRO#0.0
+UPS,0,common,UPS,high,,0,2016-01-04,2023-12-29,,True,UPS#0.0
+UPST,0,common,UPST,high,,0,2020-12-16,2023-12-29,,True,UPST#0.0
+UPWK,0,common,UPWK,high,,0,2018-10-03,2023-12-29,,True,UPWK#0.0
+URBN,0,common,URBN,high,,0,2016-01-04,2023-12-29,,True,URBN#0.0
+URI,0,common,URI,high,,0,2016-01-04,2023-12-29,,True,URI#0.0
+USB,0,common,USB,high,,0,2016-01-04,2023-12-29,,True,USB#0.0
+USFD,0,common,USFD,high,,0,2016-05-26,2023-12-29,,True,USFD#0.0
+USFR,3,fund,USFR,high,,0,2016-12-23,2023-12-29,,False,USFR#3.0
+USG,0,common,USG,high,,0,2016-01-04,2019-04-23,acquired,True,USG#0.0
+USHY,0,fund,USHY,high,,0,2017-10-26,2023-12-29,,False,USHY#0.0
+USMV,0,fund,USMV,high,,0,2016-01-04,2023-12-29,,False,USMV#0.0
+USO,0,fund,USO,high,,0,2016-01-04,2023-12-29,,False,USO#0.0
+UTHR,0,common,UTHR,high,,0,2016-01-04,2023-12-29,,True,UTHR#0.0
+UTX,0,common,RTX,high,United Technologies renamed RTX,0,2016-01-04,2020-04-02,renamed,True,UTX#0.0
+UUP,0,fund,UUP,high,,0,2016-01-04,2023-12-29,,False,UUP#0.0
+UVIX,0,fund,UVIX,high,,0,2022-03-30,2023-12-29,,False,UVIX#0.0
+UVXY,0,fund,UVXY,high,,0,2016-01-04,2023-12-29,,False,UVXY#0.0
+UWT,0,fund,UWT,high,ETN delisted by issuer,0,2016-12-09,2020-04-02,other,False,UWT#0.0
+UWTI,0,fund,UWTI,high,ETN delisted by issuer,0,2016-01-04,2016-12-08,other,False,UWTI#0.0
+V,0,common,V,high,,0,2016-01-04,2023-12-29,,True,V#0.0
+VAC,0,common,VAC,high,,0,2016-01-04,2023-12-29,,True,VAC#0.0
+VAL,0,common,VAL,high,Valspar; not the later Valaris VAL,0,2016-01-04,2017-05-31,acquired,True,VAL#0.0
+VALE,0,adr,VALE,high,,0,2016-01-04,2023-12-29,,True,VALE#0.0
+VAR,0,common,VAR,high,,0,2016-01-04,2021-04-14,acquired,True,VAR#0.0
+VB,0,fund,VB,high,,0,2016-01-04,2023-12-29,,False,VB#0.0
+VBR,0,fund,VBR,high,,0,2016-01-04,2023-12-29,,False,VBR#0.0
+VC,0,common,VC,high,,0,2016-01-04,2023-12-29,,True,VC#0.0
+VCIT,0,fund,VCIT,high,,0,2016-01-04,2023-12-29,,False,VCIT#0.0
+VCLT,0,fund,VCLT,high,,0,2016-01-04,2023-12-29,,False,VCLT#0.0
+VCSH,0,fund,VCSH,high,,0,2016-01-04,2023-12-29,,False,VCSH#0.0
+VDE,0,fund,VDE,high,,0,2016-01-04,2023-12-29,,False,VDE#0.0
+VEA,0,fund,VEA,high,,0,2016-01-04,2023-12-29,,False,VEA#0.0
+VEEV,0,common,VEEV,high,,0,2016-01-04,2023-12-29,,True,VEEV#0.0
+VER,0,common,VER,high,,0,2016-01-04,2021-10-29,acquired,True,VER#0.0
+VERU,0,common,VERU,high,,0,2017-08-07,2023-12-29,,True,VERU#0.0
+VEU,0,fund,VEU,high,,0,2016-01-04,2023-12-29,,False,VEU#0.0
+VFC,0,common,VFC,high,,0,2016-01-04,2023-12-29,,True,VFC#0.0
+VFH,0,fund,VFH,high,,0,2016-01-04,2023-12-29,,False,VFH#0.0
+VGIT,0,fund,VGIT,high,,0,2016-01-04,2023-12-29,,False,VGIT#0.0
+VGK,0,fund,VGK,high,,0,2016-01-04,2023-12-29,,False,VGK#0.0
+VGLT,0,fund,VGLT,high,,0,2016-01-04,2023-12-29,,False,VGLT#0.0
+VGSH,0,fund,VGSH,high,,0,2016-01-04,2023-12-29,,False,VGSH#0.0
+VGT,0,fund,VGT,high,,0,2016-01-04,2023-12-29,,False,VGT#0.0
+VIAB,0,common,VIAB,high,Viacom merged into CBS,0,2016-01-04,2019-12-04,acquired,True,VIAB#0.0
+VIAC,0,common,PARA,high,ViacomCBS renamed PARA,0,2019-12-05,2022-02-16,renamed,True,VIAC#0.0
+VICI,0,common,VICI,high,,0,2018-02-01,2023-12-29,,True,VICI#0.0
+VIG,0,fund,VIG,high,,0,2016-01-04,2023-12-29,,False,VIG#0.0
+VIPS,0,adr,VIPS,high,,0,2016-01-04,2023-12-29,,True,VIPS#0.0
+VIXY,0,fund,VIXY,high,,0,2016-01-04,2023-12-29,,False,VIXY#0.0
+VLDR,0,common,VLDR,high,Merged with Ouster,0,2020-09-30,2023-02-10,acquired,True,VLDR#0.0
+VLO,0,common,VLO,high,,0,2016-01-04,2023-12-29,,True,VLO#0.0
+VLTO,0,common,VLTO,high,,0,2023-10-02,2023-12-29,,True,VLTO#0.0
+VLUE,0,fund,VLUE,high,,0,2016-01-04,2023-12-29,,False,VLUE#0.0
+VMBS,0,fund,VMBS,high,,0,2016-01-04,2023-12-29,,False,VMBS#0.0
+VMC,0,common,VMC,high,,0,2016-01-04,2023-12-29,,True,VMC#0.0
+VMW,0,common,VMW,high,,0,2016-01-04,2023-11-21,acquired,True,VMW#0.0
+VNO,0,common,VNO,high,,0,2016-01-04,2023-12-29,,True,VNO#0.0
+VNQ,0,fund,VNQ,high,,0,2016-01-04,2023-12-29,,False,VNQ#0.0
+VNTV,0,common,WP,high,Vantiv renamed WP (Worldpay),0,2016-01-04,2018-01-12,renamed,True,VNTV#0.0
+VO,0,fund,VO,high,,0,2016-01-04,2023-12-29,,False,VO#0.0
+VOD,0,adr,VOD,high,,0,2016-01-04,2023-12-29,,True,VOD#0.0
+VOO,0,fund,VOO,high,,0,2016-01-04,2023-12-29,,False,VOO#0.0
+VOYA,0,common,VOYA,high,,0,2016-01-04,2023-12-29,,True,VOYA#0.0
+VPL,0,fund,VPL,high,,0,2016-01-04,2023-12-29,,False,VPL#0.0
+VRM,0,common,VRM,high,,0,2020-06-09,2023-12-29,,True,VRM#0.0
+VRSK,0,common,VRSK,high,,0,2016-01-04,2023-12-29,,True,VRSK#0.0
+VRSN,0,common,VRSN,high,,0,2016-01-04,2023-12-29,,True,VRSN#0.0
+VRT,0,common,VRT,high,,0,2020-02-10,2023-12-29,,True,VRT#0.0
+VRTX,0,common,VRTX,high,,0,2016-01-04,2023-12-29,,True,VRTX#0.0
+VRX,0,common,BHC,high,Valeant renamed BHC,0,2016-01-04,2018-07-13,renamed,True,VRX#0.0
+VSCO,0,common,VSCO,high,,0,2021-08-03,2023-12-29,,True,VSCO#0.0
+VSLR,0,common,VSLR,high,,0,2016-01-04,2020-10-07,acquired,True,VSLR#0.0
+VSM,0,common,VSM,high,,0,2016-10-03,2019-10-04,acquired,True,VSM#0.0
+VST,0,common,VST,high,,0,2017-05-10,2023-12-29,,True,VST#0.0
+VT,0,fund,VT,high,,0,2016-01-04,2023-12-29,,False,VT#0.0
+VTEB,0,fund,VTEB,high,,0,2016-01-04,2023-12-29,,False,VTEB#0.0
+VTI,0,fund,VTI,high,,0,2016-01-04,2023-12-29,,False,VTI#0.0
+VTIP,0,fund,VTIP,high,,0,2016-01-04,2023-12-29,,False,VTIP#0.0
+VTR,0,common,VTR,high,,0,2016-01-04,2023-12-29,,True,VTR#0.0
+VTRS,0,common,VTRS,high,,0,2020-11-17,2023-12-29,,True,VTRS#0.0
+VTV,0,fund,VTV,high,,0,2016-01-04,2023-12-29,,False,VTV#0.0
+VTWO,0,fund,VTWO,high,,0,2016-01-04,2023-12-29,,False,VTWO#0.0
+VUG,0,fund,VUG,high,,0,2016-01-04,2023-12-29,,False,VUG#0.0
+VUZI,0,common,VUZI,high,,0,2016-01-04,2023-12-29,,True,VUZI#0.0
+VV,0,fund,VV,high,,0,2016-01-04,2023-12-29,,False,VV#0.0
+VVC,0,common,VVC,high,,0,2016-01-04,2019-01-31,acquired,True,VVC#0.0
+VWO,0,fund,VWO,high,,0,2016-01-04,2023-12-29,,False,VWO#0.0
+VXF,0,fund,VXF,high,,0,2016-01-04,2023-12-29,,False,VXF#0.0
+VXRT,0,common,VXRT,high,,0,2018-02-14,2023-12-29,,True,VXRT#0.0
+VXUS,0,fund,VXUS,high,,0,2016-01-04,2023-12-29,,False,VXUS#0.0
+VXX,0,fund,VXX,high,Series A ETN matured,0,2016-01-04,2019-01-29,other,False,VXX#0.0
+VXX,1,fund,VXX,high,,0,2019-05-02,2023-12-29,,False,VXX#1.0
+VXXB,0,fund,VXXB,high,Series B ETN ticker changed to VXX,0,2018-01-18,2019-05-01,renamed,False,VXXB#0.0
+VYM,0,fund,VYM,high,,0,2016-01-04,2023-12-29,,False,VYM#0.0
+VZ,0,common,VZ,high,,0,2016-01-04,2023-12-29,,True,VZ#0.0
+W,0,common,W,high,,0,2016-01-04,2023-12-29,,True,W#0.0
+WAB,0,common,WAB,high,,0,2016-01-04,2023-12-29,,True,WAB#0.0
+WAL,0,common,WAL,high,,0,2016-01-04,2023-12-29,,True,WAL#0.0
+WAT,0,common,WAT,high,,0,2016-01-04,2023-12-29,,True,WAT#0.0
+WB,0,adr,WB,high,,0,2016-01-04,2023-12-29,,True,WB#0.0
+WBA,0,common,WBA,high,,0,2016-01-04,2023-12-29,,True,WBA#0.0
+WBC,0,common,WBC,high,,0,2016-01-04,2020-05-28,acquired,True,WBC#0.0
+WBD,0,common,WBD,high,,0,2022-04-11,2023-12-29,,True,WBD#0.0
+WBMD,0,common,WBMD,high,,0,2016-01-04,2017-09-15,acquired,True,WBMD#0.0
+WCC,0,common,WCC,high,,0,2016-01-04,2023-12-29,,True,WCC#0.0
+WCG,0,common,WCG,high,,0,2016-01-04,2020-01-23,acquired,True,WCG#0.0
+WCN,0,common,WCN,high,,0,2016-01-04,2023-12-29,,True,WCN#0.0
+WDAY,0,common,WDAY,high,,0,2016-01-04,2023-12-29,,True,WDAY#0.0
+WDC,0,common,WDC,high,,0,2016-01-04,2023-12-29,,True,WDC#0.0
+WEC,0,common,WEC,high,,0,2016-01-04,2023-12-29,,True,WEC#0.0
+WELL,0,common,WELL,high,,0,2018-02-28,2023-12-29,,True,WELL#0.0
+WEN,0,common,WEN,high,,0,2016-01-04,2023-12-29,,True,WEN#0.0
+WEX,0,common,WEX,high,,0,2016-01-04,2023-12-29,,True,WEX#0.0
+WFC,0,common,WFC,high,,0,2016-01-04,2023-12-29,,True,WFC#0.0
+WFM,0,common,WFM,high,,0,2016-01-04,2017-08-25,acquired,True,WFM#0.0
+WFRD,0,common,WFRD,high,,0,2021-06-02,2023-12-29,,True,WFRD#0.0
+WFT,0,common,WFRD,high,Weatherford bankruptcy; old shares cancelled,0,2016-01-04,2019-05-10,failed,True,WFT#0.0
+WHR,0,common,WHR,high,,0,2016-01-04,2023-12-29,,True,WHR#0.0
+WING,0,common,WING,high,,0,2016-01-04,2023-12-29,,True,WING#0.0
+WISH,0,common,WISH,high,,0,2020-12-16,2023-12-29,,True,WISH#0.0
+WIX,0,common,WIX,high,,0,2016-01-04,2023-12-29,,True,WIX#0.0
+WKHS,0,common,WKHS,high,,0,2016-01-07,2023-12-29,,True,WKHS#0.0
+WLK,0,common,WLK,high,,0,2016-01-04,2023-12-29,,True,WLK#0.0
+WLL,0,common,WLL,high,Merged with Oasis 2022; shares reissued in 2020 restructuring,0,2016-01-04,2022-06-30,acquired,True,WLL#0.0
+WLTW,0,common,WTW,high,Willis Towers Watson ticker changed to WTW,0,2016-01-05,2022-01-07,renamed,True,WLTW#0.0
+WM,0,common,WM,high,,0,2016-01-04,2023-12-29,,True,WM#0.0
+WMB,0,common,WMB,high,,0,2016-01-04,2023-12-29,,True,WMB#0.0
+WMGI,0,common,WMGI,high,,0,2016-01-04,2020-11-10,acquired,True,WMGI#0.0
+WMS,0,common,WMS,high,,0,2016-01-04,2023-12-29,,True,WMS#0.0
+WMT,0,common,WMT,high,,0,2016-01-04,2023-12-29,,True,WMT#0.0
+WNR,0,common,WNR,high,,0,2016-01-04,2017-06-01,acquired,True,WNR#0.0
+WOLF,0,common,WOLF,high,,0,2021-10-04,2023-12-29,,True,WOLF#0.0
+WOOF,0,common,WOOF,high,VCA Inc; not the later Petco WOOF,0,2016-01-04,2017-09-11,acquired,True,WOOF#0.0
+WORK,0,common,WORK,high,,0,2019-06-20,2021-07-20,acquired,True,WORK#0.0
+WP,0,common,WP,high,,0,2018-01-16,2019-07-30,acquired,True,WP#0.0
+WPC,0,common,WPC,high,,0,2016-01-04,2023-12-29,,True,WPC#0.0
+WPM,0,common,WPM,high,,0,2017-05-16,2023-12-29,,True,WPM#0.0
+WPX,0,common,WPX,high,,0,2016-01-04,2021-01-06,acquired,True,WPX#0.0
+WPZ,0,common,WPZ,high,,0,2016-01-04,2018-08-10,acquired,True,WPZ#0.0
+WR,0,common,WR,high,Westar merged into Evergy,0,2016-01-04,2018-06-04,acquired,True,WR#0.0
+WRB,0,common,WRB,high,,0,2016-01-04,2023-12-29,,True,WRB#0.0
+WRK,0,common,WRK,high,,0,2016-01-04,2023-12-29,,True,WRK#0.0
+WSC,0,common,WSC,medium,Began as SPAC shell ticker at merger,0,2017-11-30,2023-12-29,,True,WSC#0.0
+WSM,0,common,WSM,high,,0,2016-01-04,2023-12-29,,True,WSM#0.0
+WSO,0,common,WSO,high,,0,2016-01-04,2023-12-29,,True,WSO#0.0
+WST,0,common,WST,high,,0,2016-01-04,2023-12-29,,True,WST#0.0
+WTR,0,common,WTRG,high,Aqua America renamed WTRG,0,2016-01-04,2020-01-31,renamed,True,WTR#0.0
+WTW,0,common,WW,high,Weight Watchers ticker changed to WW,0,2016-01-04,2019-04-18,renamed,True,WTW#0.0
+WTW,1,common,WTW,high,Willis Towers Watson,0,2022-01-10,2023-12-29,,True,WTW#1.0
+WU,0,common,WU,high,,0,2016-01-04,2023-12-29,,True,WU#0.0
+WUBA,0,adr,WUBA,high,,0,2016-01-04,2020-09-17,acquired,True,WUBA#0.0
+WW,0,common,WW,high,,0,2019-04-22,2023-12-29,,True,WW#0.0
+WWAV,0,common,WWAV,high,,0,2016-01-04,2017-04-11,acquired,True,WWAV#0.0
+WWD,0,common,WWD,high,,0,2016-01-04,2023-12-29,,True,WWD#0.0
+WWE,0,common,TKO,medium,Combined with UFC into TKO,0,2016-01-04,2023-09-11,renamed,True,WWE#0.0
+WY,0,common,WY,high,,0,2016-01-04,2023-12-29,,True,WY#0.0
+WYN,0,common,TNL,high,Renamed WYND then TNL,0,2016-01-04,2018-05-31,renamed,True,WYN#0.0
+WYND,0,common,TNL,high,Renamed TNL,0,2018-06-01,2021-02-16,renamed,True,WYND#0.0
+WYNN,0,common,WYNN,high,,0,2016-01-04,2023-12-29,,True,WYNN#0.0
+X,0,common,X,high,,0,2016-01-04,2023-12-29,,True,X#0.0
+XBI,0,fund,XBI,high,,0,2016-01-04,2023-12-29,,False,XBI#0.0
+XEC,0,common,XEC,high,Merged with Cabot into CTRA,0,2016-01-04,2021-09-30,acquired,True,XEC#0.0
+XEL,0,common,XEL,high,,0,2016-01-04,2023-12-29,,True,XEL#0.0
+XHB,0,fund,XHB,high,,0,2016-01-04,2023-12-29,,False,XHB#0.0
+XIV,0,fund,XIV,high,ETN terminated 2018,0,2016-01-04,2018-02-15,other,False,XIV#0.0
+XL,0,common,XL,high,XL Group bought by AXA,0,2016-01-04,2018-09-11,acquired,True,XL#0.0
+XL,1,common,SPRU,high,XL Fleet renamed SPRU,0,2020-12-22,2022-11-11,renamed,True,XL#1.0
+XLB,0,fund,XLB,high,,0,2016-01-04,2023-12-29,,False,XLB#0.0
+XLC,0,fund,XLC,high,,0,2018-06-19,2023-12-29,,False,XLC#0.0
+XLE,0,fund,XLE,high,,0,2016-01-04,2023-12-29,,False,XLE#0.0
+XLF,0,fund,XLF,high,,0,2016-01-04,2023-12-29,,False,XLF#0.0
+XLI,0,fund,XLI,high,,0,2016-01-04,2023-12-29,,False,XLI#0.0
+XLK,0,fund,XLK,high,,0,2016-01-04,2023-12-29,,False,XLK#0.0
+XLNX,0,common,XLNX,high,,0,2016-01-04,2022-02-11,acquired,True,XLNX#0.0
+XLP,0,fund,XLP,high,,0,2016-01-04,2023-12-29,,False,XLP#0.0
+XLRE,0,fund,XLRE,high,,0,2016-01-04,2023-12-29,,False,XLRE#0.0
+XLU,0,fund,XLU,high,,0,2016-01-04,2023-12-29,,False,XLU#0.0
+XLV,0,fund,XLV,high,,0,2016-01-04,2023-12-29,,False,XLV#0.0
+XLY,0,fund,XLY,high,,0,2016-01-04,2023-12-29,,False,XLY#0.0
+XME,0,fund,XME,high,,0,2016-01-04,2023-12-29,,False,XME#0.0
+XNET,0,adr,XNET,high,,0,2016-01-04,2023-12-29,,True,XNET#0.0
+XOM,0,common,XOM,high,,0,2016-01-04,2023-12-29,,True,XOM#0.0
+XON,0,common,PGEN,high,Intrexon renamed PGEN,0,2016-01-04,2020-01-31,renamed,True,XON#0.0
+XOP,0,fund,XOP,high,,0,2016-01-04,2023-12-29,,False,XOP#0.0
+XP,0,common,XP,high,,0,2019-12-11,2023-12-29,,True,XP#0.0
+XPEV,0,adr,XPEV,high,,0,2020-08-27,2023-12-29,,True,XPEV#0.0
+XPO,0,common,XPO,high,,0,2016-01-04,2023-12-29,,True,XPO#0.0
+XRAY,0,common,XRAY,high,,0,2016-01-04,2023-12-29,,True,XRAY#0.0
+XRT,0,fund,XRT,high,,0,2016-01-04,2023-12-29,,False,XRT#0.0
+XRX,0,common,XRX,high,,0,2016-01-04,2023-12-29,,True,XRX#0.0
+XYL,0,common,XYL,high,,0,2016-01-04,2023-12-29,,True,XYL#0.0
+YANG,0,fund,YANG,high,,0,2016-01-04,2023-12-29,,False,YANG#0.0
+YELP,0,common,YELP,high,,0,2016-01-04,2023-12-29,,True,YELP#0.0
+YETI,0,common,YETI,high,,0,2018-10-25,2023-12-29,,True,YETI#0.0
+YHOO,0,common,AABA,high,Became Altaba (AABA) fund after selling operations,0,2016-01-04,2017-06-16,renamed,True,YHOO#0.0
+YINN,0,fund,YINN,high,,0,2016-01-04,2023-12-29,,False,YINN#0.0
+YNDX,0,common,YNDX,high,Trading halted 2022 after sanctions,0,2016-01-04,2022-02-25,other,True,YNDX#0.0
+YUM,0,common,YUM,high,,0,2016-01-04,2023-12-29,,True,YUM#0.0
+YUMC,0,common,YUMC,high,,0,2016-11-01,2023-12-29,,True,YUMC#0.0
+YY,0,adr,YY,high,,0,2016-01-04,2023-12-29,,True,YY#0.0
+Z,0,common,Z,high,,0,2016-01-04,2023-12-29,,True,Z#0.0
+ZAYO,0,common,ZAYO,high,,0,2016-01-04,2020-03-06,acquired,True,ZAYO#0.0
+ZBH,0,common,ZBH,high,,0,2016-01-04,2023-12-29,,True,ZBH#0.0
+ZBRA,0,common,ZBRA,high,,0,2016-01-04,2023-12-29,,True,ZBRA#0.0
+ZEN,0,common,ZEN,high,,0,2016-01-04,2022-11-21,acquired,True,ZEN#0.0
+ZG,0,common,Z,high,Zillow class A,0,2016-01-04,2023-12-29,,True,ZG#0.0
+ZI,0,common,ZI,high,,0,2020-06-04,2023-12-29,,True,ZI#0.0
+ZIM,0,common,ZIM,high,,0,2021-01-28,2023-12-29,,True,ZIM#0.0
+ZION,0,common,ZION,high,,0,2016-01-04,2023-12-29,,True,ZION#0.0
+ZM,0,common,ZM,high,,0,2019-04-18,2023-12-29,,True,ZM#0.0
+ZNGA,0,common,ZNGA,high,,0,2016-01-04,2022-05-20,acquired,True,ZNGA#0.0
+ZS,0,common,ZS,high,,0,2018-03-16,2023-12-29,,True,ZS#0.0
+ZTO,0,adr,ZTO,high,,0,2016-10-27,2023-12-29,,True,ZTO#0.0
+ZTS,0,common,ZTS,high,,0,2016-01-04,2023-12-29,,True,ZTS#0.0
+BFH,0,common,BFH,medium,added as join target of ADS#0.0,0,2022-04-04,2023-12-29,,True,BFH#0.0
+SITC,0,common,SITC,medium,added as join target of DDR#0.0,0,2018-10-12,2023-12-29,,True,SITC#0.0
+VAL,1,common,VAL,medium,added as join target of ESV#0.0; Valaris Chapter 11 2020; old equity cancelled,0,2019-07-31,2020-08-14,failed,True,VAL#1.0
+FBIN,0,common,FBIN,medium,added as join target of FBHS#0.0,0,2022-12-15,2023-12-29,,True,FBIN#0.0
+GOTU,0,adr,GOTU,medium,added as join target of GSX#0.0,0,2021-05-06,2023-12-29,,True,GOTU#0.0
+EHC,0,common,EHC,medium,added as join target of HLS#0.0,0,2018-01-02,2023-12-29,,True,EHC#0.0
+VTLE,0,common,VTLE,medium,added as join target of LPI#0.0,0,2023-01-09,2023-12-29,,True,VTLE#0.0
+JEF,0,common,JEF,medium,added as join target of LUK#0.0,0,2018-05-24,2023-12-29,,True,JEF#0.0
+MSGS,0,common,MSGS,medium,added as join target of MSG#0.0,0,2020-04-20,2023-12-29,,True,MSGS#0.0
+VYX,0,common,VYX,medium,added as join target of NCR#0.0,0,2023-10-17,2023-12-29,,True,VYX#0.0
+RITM,0,common,RITM,medium,added as join target of NRZ#0.0,0,2022-08-02,2023-12-29,,True,RITM#0.0
+BYON,0,common,BYON,medium,added as join target of OSTK#0.0,0,2023-11-06,2023-12-29,,True,BYON#0.0
+OZK,0,common,OZK,medium,added as join target of OZRK#0.0,0,2018-07-16,2023-12-29,,True,OZK#0.0
+HOUS,0,common,HOUS,medium,added as join target of RLGY#0.0,0,2022-06-09,2023-12-29,,True,HOUS#0.0
+TMX,0,common,TMX,medium,added as join target of SERV#0.0; Terminix acquired by Rentokil 2022,0,2020-10-05,2022-10-11,acquired,True,TMX#0.0
+SONY,0,adr,SONY,medium,added as join target of SNE#0.0,0,2021-04-01,2023-12-29,,True,SONY#0.0
+GL,0,common,GL,medium,added as join target of TMK#0.0,0,2019-08-09,2023-12-29,,True,GL#0.0
+UI,0,common,UI,medium,added as join target of UBNT#0.0,0,2019-08-20,2023-12-29,,True,UI#0.0
+WTRG,0,common,WTRG,medium,added as join target of WTR#0.0,0,2020-02-03,2023-12-29,,True,WTRG#0.0
+TNL,0,common,TNL,medium,added as join target of WYND#0.0,0,2021-02-17,2023-12-29,,True,TNL#0.0
+SPRU,0,common,SPRU,medium,added as join target of XL#1.0,0,2022-11-14,2023-12-29,,True,SPRU#0.0
+PGEN,0,common,PGEN,medium,added as join target of XON#0.0,0,2020-02-03,2023-12-29,,True,PGEN#0.0

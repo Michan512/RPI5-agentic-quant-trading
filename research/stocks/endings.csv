@@ -1,0 +1,351 @@
+security,symbol,end,ending,note,exit
+AA#0.0,AA,2016-10-31,other,before: old Alcoa Inc (renamed Arconic; later HWM); after: new Alcoa Corp,last_close
+AABA#0.0,AABA,2019-10-02,other,Altaba investment company (former Yahoo); delisted for liquidation,last_close
+AAN#0.0,AAN,2020-11-30,other,before: old Aaron's (became PRG Holdings); after: spun-off Aaron's Co,last_close
+ABCM#0.0,ABCM,2023-12-05,acquired,Abcam; acquired by Danaher,last_close
+ABMD#0.0,ABMD,2022-12-21,acquired,,last_close
+ACC#0.0,ACC,2022-08-09,acquired,,last_close
+ACIA#0.0,ACIA,2021-02-26,acquired,,last_close
+ADT#0.0,ADT,2016-04-29,acquired,ADT Corp taken private by Apollo,last_close
+AET#0.0,AET,2018-11-28,acquired,,last_close
+AGN#0.0,AGN,2020-05-08,acquired,,last_close
+AGU#0.0,AGU,2017-12-29,acquired,merged with Potash into Nutrien,last_close
+AIMC#0.0,AIMC,2023-03-24,acquired,,last_close
+AKRX#0.0,AKRX,2020-05-29,failed,Akorn bankruptcy,zero
+AKS#0.0,AKS,2020-03-12,acquired,,last_close
+ALR#0.0,ALR,2017-10-02,acquired,,last_close
+ALXN#0.0,ALXN,2021-07-20,acquired,,last_close
+AM#0.0,AM,2019-03-12,other,before: Antero Midstream Partners LP; after: Antero Midstream Corp (former AMGP),last_close
+AMSG#0.0,AMSG,2016-12-01,renamed,merged with Envision Healthcare; new ticker EVHC,last_close
+AMTD#0.0,AMTD,2020-10-05,acquired,TD Ameritrade acquired by Schwab,last_close
+ANAC#0.0,ANAC,2016-06-23,acquired,,last_close
+ANDV#0.0,ANDV,2018-09-28,acquired,Andeavor acquired by Marathon Petroleum,last_close
+APC#0.0,APC,2019-08-08,acquired,Anadarko acquired by Occidental,last_close
+APHA#0.0,APHA,2021-04-30,acquired,Aphria merged with Tilray (TLRY),last_close
+ARG#0.0,ARG,2016-05-20,acquired,,last_close
+ARIA#0.0,ARIA,2017-02-15,acquired,Ariad acquired by Takeda,last_close
+ARMH#0.0,ARMH,2016-09-02,acquired,ARM Holdings acquired by SoftBank,last_close
+ARNA#0.0,ARNA,2022-03-10,acquired,,last_close
+ARNC#0.0,ARNC,2020-03-31,other,before: Arconic Inc (became Howmet HWM); after: new Arconic Corp (bought by Apollo 2023),last_close
+ARNC#0.1,ARNC,2023-08-17,acquired,before: Arconic Inc (became Howmet HWM); after: new Arconic Corp (bought by Apollo 2023),last_close
+ARRS#0.0,ARRS,2019-04-03,acquired,,last_close
+ARRY#0.0,ARRY,2019-07-29,acquired,Array BioPharma acquired by Pfizer,last_close
+ATH#0.0,ATH,2021-12-31,acquired,Athene merged with Apollo,last_close
+ATHN#0.0,ATHN,2019-02-11,acquired,,last_close
+ATVI#0.0,ATVI,2023-10-12,acquired,,last_close
+AUY#0.0,AUY,2023-03-31,acquired,,last_close
+AVLR#0.0,AVLR,2022-10-18,acquired,,last_close
+BAM#0.0,BAM,2022-12-11,other,before: Brookfield Asset Management Inc (now BN); after: spun-off asset manager BAM,last_close
+BBBY#0.0,BBBY,2023-05-02,failed,Bed Bath & Beyond bankruptcy,zero
+BBIG#0.0,BBIG,2023-07-27,failed,Vinco Ventures collapse and delisting,zero
+BBL#0.0,BBL,2022-01-28,other,BHP Plc ADR ended on unification into BHP Group Ltd,last_close
+BCR#0.0,BCR,2017-12-28,acquired,,last_close
+BEAV#0.0,BEAV,2017-04-12,acquired,,last_close
+BFT#0.0,BFT,2021-03-30,renamed,SPAC Foley Trasimene II; became Paysafe PSFE,last_close
+BHVN#0.0,BHVN,2022-10-03,other,before: old Biohaven (bought by Pfizer); after: spun-off new Biohaven Ltd,last_close
+BITA#0.0,BITA,2020-11-04,acquired,Bitauto taken private,last_close
+BIVV#0.0,BIVV,2018-03-08,acquired,,last_close
+BKI#0.0,BKI,2023-09-01,acquired,,last_close
+BPL#0.0,BPL,2019-10-31,acquired,,last_close
+BRCD#0.0,BRCD,2017-11-16,acquired,,last_close
+BSFT#0.0,BSFT,2018-02-01,acquired,,last_close
+BTX#1.0,BTX,2022-10-14,renamed,Brooklyn ImmunoTherapeutics; renamed Eterna ERNA,last_close
+BWLD#0.0,BWLD,2018-02-02,acquired,,last_close
+BXLT#0.0,BXLT,2016-06-02,acquired,,last_close
+CA#0.0,CA,2018-11-02,acquired,,last_close
+CAA#0.0,CAA,2018-02-12,acquired,CalAtlantic merged into Lennar,last_close
+CAVM#0.0,CAVM,2018-07-05,acquired,,last_close
+CB#0.0,CB,2016-01-14,other,before: old Chubb Corp; after: ACE Ltd renamed Chubb Ltd,last_close
+CBI#0.0,CBI,2018-05-10,acquired,merged into McDermott,last_close
+CCIV#0.0,CCIV,2021-07-23,renamed,SPAC Churchill Capital IV; became Lucid LCID,last_close
+CDK#0.0,CDK,2022-07-05,acquired,,last_close
+CELG#0.0,CELG,2019-11-20,acquired,,last_close
+CERN#0.0,CERN,2022-06-07,acquired,,last_close
+CHK#0.0,CHK,2020-06-26,failed,Chesapeake bankruptcy 2020,zero
+CHNG#0.0,CHNG,2022-09-30,acquired,,last_close
+CIT#0.0,CIT,2022-01-03,acquired,,last_close
+CIU#0.0,CIU,2018-07-31,renamed,iShares intermediate credit ETF; renamed IGIB,last_close
+CLGX#0.0,CLGX,2021-06-03,acquired,,last_close
+CLNS#0.0,CLNS,2018-06-22,renamed,Colony NorthStar renamed CLNY; later DBRG,last_close
+CLR#0.0,CLR,2022-11-22,acquired,,last_close
+CLVS#0.0,CLVS,2022-12-20,failed,Clovis bankruptcy,zero
+COHR#0.0,COHR,2022-06-30,acquired,old Coherent Inc acquired by II-VI,last_close
+COL#0.0,COL,2018-11-26,acquired,,last_close
+CONE#0.0,CONE,2022-03-24,acquired,,last_close
+COR#0.0,COR,2021-12-27,acquired,CoreSite Realty acquired by American Tower,last_close
+COUP#0.0,COUP,2023-02-27,acquired,,last_close
+CPGX#0.0,CPGX,2016-06-30,acquired,,last_close
+CPHD#0.0,CPHD,2016-11-04,acquired,,last_close
+CPN#0.0,CPN,2018-03-08,acquired,,last_close
+CRC#0.0,CRC,2020-07-15,failed,California Resources bankruptcy 2020,zero
+CRZO#0.0,CRZO,2019-12-20,acquired,,last_close
+CS#0.0,CS,2023-06-09,other,Credit Suisse collapse; absorbed by UBS; override: Credit Suisse holders received UBS shares; exit at last close,last_close
+CSJ#0.0,CSJ,2018-07-31,renamed,iShares short credit ETF; renamed IGSB,last_close
+CSRA#0.0,CSRA,2018-04-03,acquired,CSRA Inc acquired by General Dynamics,last_close
+CTXS#0.0,CTXS,2022-09-29,acquired,,last_close
+CVC#0.0,CVC,2016-06-20,acquired,,last_close
+CXO#0.0,CXO,2021-01-15,acquired,,last_close
+CY#0.0,CY,2020-04-15,acquired,,last_close
+CZR#0.0,CZR,2020-07-20,other,before: old Caesars Entertainment Corp; after: Eldorado Resorts renamed Caesars,last_close
+DATA#0.0,DATA,2019-07-31,acquired,,last_close
+DD#0.0,DD,2017-08-31,acquired,old E.I. du Pont merged into DowDuPont,last_close
+DEN#0.0,DEN,2023-11-01,acquired,,last_close
+DFT#0.0,DFT,2017-09-13,acquired,,last_close
+DGAZ#0.0,DGAZ,2020-07-10,other,leveraged ETN delisted by issuer,last_close
+DIDI#0.0,DIDI,2022-06-10,other,delisted from NYSE to OTC,last_close
+DLPH#0.0,DLPH,2017-12-04,other,Before date Delphi Automotive (now APTV); from date spin-off Delphi Technologies; bought by BorgWarner 2020,last_close
+DLPH#0.1,DLPH,2020-10-01,acquired,Before date Delphi Automotive (now APTV); from date spin-off Delphi Technologies; bought by BorgWarner 2020,last_close
+DNB#0.0,DNB,2019-02-07,acquired,,last_close
+DNKN#0.0,DNKN,2020-12-14,acquired,,last_close
+DO#0.0,DO,2020-04-24,failed,Chapter 11 April 2020,zero
+DOW#0.0,DOW,2017-08-31,acquired,Old Dow Chemical; merged into DowDuPont 2017; id shared with 2019 Dow Inc spin-off,last_close
+DRE#0.0,DRE,2022-09-30,acquired,,last_close
+DST#0.0,DST,2018-04-16,acquired,,last_close
+DVMT#0.0,DVMT,2018-12-27,acquired,Dell tracking stock; exchanged into DELL class C or cash Dec 2018,last_close
+DWA#0.0,DWA,2016-08-22,acquired,,last_close
+DWT#0.0,DWT,2020-04-02,other,3x inverse crude ETN delisted 2020,last_close
+DWTI#0.0,DWTI,2016-12-08,other,3x inverse crude ETN closed Dec 2016,last_close
+DYN#0.0,DYN,2018-04-06,acquired,Dynegy bought by Vistra 2018; not Dyne Therapeutics; suffix avoids false join,last_close
+EGN#0.0,EGN,2018-11-29,acquired,,last_close
+ELLI#0.0,ELLI,2019-04-16,acquired,,last_close
+EMC#0.0,EMC,2016-09-06,acquired,EMC Corp bought by Dell Sept 2016,last_close
+ENDP#0.0,ENDP,2022-08-25,failed,Endo Chapter 11 Aug 2022,zero
+ENH#0.0,ENH,2017-03-28,acquired,,last_close
+ESL#0.0,ESL,2019-03-13,acquired,,last_close
+ESRX#0.0,ESRX,2018-12-20,acquired,,last_close
+ETFC#0.0,ETFC,2020-10-01,acquired,,last_close
+ETP#0.0,ETP,2017-04-30,other,Before date old Energy Transfer Partners; from date Sunoco Logistics took name and ticker; merged into ET 2018,last_close
+ETP#0.1,ETP,2018-10-18,acquired,Before date old Energy Transfer Partners; from date Sunoco Logistics took name and ticker; merged into ET 2018,last_close
+EV#0.0,EV,2021-02-26,acquired,,last_close
+EVHC#0.0,EVHC,2018-10-10,acquired,Merged with AmSurg Dec 2016 keeping name and ticker; taken private by KKR 2018,last_close
+FDC#0.0,FDC,2019-07-26,acquired,,last_close
+FIT#0.0,FIT,2021-01-13,acquired,,last_close
+FLIR#0.0,FLIR,2021-05-13,acquired,,last_close
+FNSR#0.0,FNSR,2019-09-23,acquired,,last_close
+FOX#0.0,FOX,2019-03-18,other,Before date 21st Century Fox class B (bought by Disney); from date new Fox Corp,last_close
+FOXA#0.0,FOXA,2019-03-18,other,Before date 21st Century Fox class A (bought by Disney); from date new Fox Corp,last_close
+FRC#0.0,FRC,2023-04-28,failed,Bank failure 2023,zero
+FTCH#0.0,FTCH,2023-12-15,failed,Farfetch collapse; assets sold to Coupang Dec 2023,zero
+FTR#0.0,FTR,2020-04-23,failed,Frontier Communications Chapter 11 April 2020,zero
+GAS#0.0,GAS,2016-06-30,acquired,AGL Resources bought by Southern Co,last_close
+GBT#0.0,GBT,2022-10-04,acquired,,last_close
+GG#0.0,GG,2019-04-17,acquired,Goldcorp bought by Newmont 2019,last_close
+GGP#0.0,GGP,2018-08-27,acquired,,last_close
+GOLD#0.0,GOLD,2019-01-01,other,Before date Randgold ADR; from date Barrick Gold took ticker GOLD,last_close
+GPOR#0.0,GPOR,2020-11-25,failed,Chapter 11 Nov 2020,zero
+GRA#0.0,GRA,2021-09-21,acquired,,last_close
+GRUB#0.0,GRUB,2021-06-14,other,Before date Grubhub; from date Just Eat Takeaway ADS used ticker GRUB until its delisting 2022,last_close
+GRUB#0.1,GRUB,2022-03-11,other,Before date Grubhub; from date Just Eat Takeaway ADS used ticker GRUB until its delisting 2022,last_close
+GWPH#0.0,GWPH,2021-05-04,acquired,,last_close
+GWR#0.0,GWR,2019-12-27,acquired,,last_close
+GXP#0.0,GXP,2018-06-04,acquired,Great Plains Energy merged with Westar into Evergy,last_close
+HAR#0.0,HAR,2017-03-10,acquired,,last_close
+HAWK#0.0,HAWK,2018-06-14,acquired,Blackhawk Network taken private 2018,last_close
+HDS#0.0,HDS,2020-12-23,acquired,,last_close
+HMNY#0.0,HMNY,2019-02-12,failed,Helios and Matheson (MoviePass) collapse,zero
+HOT#0.0,HOT,2016-09-22,acquired,,last_close
+HR#0.0,HR,2022-07-20,other,From date HTA is legal survivor of merger and took the Healthcare Realty name and ticker,last_close
+HRC#0.0,HRC,2021-12-10,acquired,,last_close
+HTZ#0.0,HTZ,2016-06-30,other,Before date old Hertz Holdings (became Herc HRI); from date new Hertz; Chapter 11 2020; override: old Hertz equity was paid out at emergence; exit at last close,last_close
+HTZ#0.1,HTZ,2020-10-29,other,Before date old Hertz Holdings (became Herc HRI); from date new Hertz; Chapter 11 2020; override: old Hertz equity was paid out at emergence; exit at last close,last_close
+HZNP#0.0,HZNP,2023-10-05,acquired,,last_close
+I#0.0,I,2020-05-18,failed,Intelsat Chapter 11 May 2020,zero
+IAA#0.0,IAA,2023-03-20,acquired,,last_close
+IAC#0.0,IAC,2020-06-30,other,Before date old IAC/InterActiveCorp (became MTCH); from date new IAC spin-off,last_close
+ICPT#0.0,ICPT,2023-11-07,acquired,,last_close
+IDTI#0.0,IDTI,2019-03-29,acquired,,last_close
+IM#0.0,IM,2016-12-05,acquired,,last_close
+IMMU#0.0,IMMU,2020-10-22,acquired,,last_close
+INFO#0.0,INFO,2022-02-25,acquired,IHS Markit merged into S&P Global 2022,last_close
+INXN#0.0,INXN,2020-03-12,acquired,,last_close
+IPHI#0.0,IPHI,2021-04-20,acquired,,last_close
+IPOE#0.0,IPOE,2021-05-28,renamed,SPAC; became SOFI June 2021,last_close
+IR#0.0,IR,2020-03-01,other,Before date Ingersoll-Rand plc (now TT); from date Gardner Denver as Ingersoll Rand,last_close
+ISEE#0.0,ISEE,2023-07-10,acquired,,last_close
+ISIL#0.0,ISIL,2017-02-23,acquired,,last_close
+ITC#0.0,ITC,2016-10-13,acquired,,last_close
+JCI#0.0,JCI,2016-09-05,other,Before date old Johnson Controls Inc; from date Tyco merger entity under JCI,last_close
+JCP#0.0,JCP,2020-05-18,failed,Chapter 11 May 2020,zero
+JOY#0.0,JOY,2017-04-05,acquired,,last_close
+JUNO#0.0,JUNO,2018-03-05,acquired,,last_close
+KATE#0.0,KATE,2017-07-11,acquired,,last_close
+KITE#0.0,KITE,2017-10-02,acquired,,last_close
+KL#0.0,KL,2022-02-08,acquired,Kirkland Lake merged into Agnico Eagle 2022,last_close
+KSU#0.0,KSU,2021-12-13,acquired,,last_close
+LAC#0.0,LAC,2023-10-03,other,Old Lithium Americas renamed LAAC; new Lithium Americas spin-off took ticker LAC,last_close
+LGF#0.0,LGF,2016-12-08,renamed,Lionsgate reclassified into LGF.A and LGF.B,last_close
+LHCG#0.0,LHCG,2023-02-21,acquired,,last_close
+LHO#0.0,LHO,2018-11-30,acquired,,last_close
+LK#0.0,LK,2020-04-06,other,Luckin accounting fraud; delisted to OTC; override: Luckin kept trading OTC and recovered; exit at last close,last_close
+LLL#0.0,LLL,2019-06-28,acquired,Merged with Harris to form L3Harris,last_close
+LLTC#0.0,LLTC,2017-03-10,acquired,,last_close
+LM#0.0,LM,2020-07-31,acquired,,last_close
+LNKD#0.0,LNKD,2016-12-07,acquired,,last_close
+LOGM#0.0,LOGM,2020-08-28,acquired,,last_close
+LOXO#0.0,LOXO,2019-02-14,acquired,,last_close
+LPT#0.0,LPT,2020-02-03,acquired,,last_close
+LSI#0.0,LSI,2023-07-19,acquired,Life Storage bought by Extra Space,last_close
+LVGO#0.0,LVGO,2020-10-29,acquired,,last_close
+LVLT#0.0,LVLT,2017-10-31,acquired,,last_close
+MBLY#0.0,MBLY,2017-08-31,acquired,Original Mobileye bought by Intel,last_close
+MDCO#0.0,MDCO,2020-01-03,acquired,,last_close
+MDLA#0.0,MDLA,2021-10-28,acquired,,last_close
+MDR#0.0,MDR,2020-01-17,failed,McDermott bankruptcy,zero
+MDSO#0.0,MDSO,2019-10-28,acquired,,last_close
+MDVN#0.0,MDVN,2016-09-27,acquired,,last_close
+MENT#0.0,MENT,2017-03-30,acquired,,last_close
+MIC#0.0,MIC,2022-07-20,acquired,,last_close
+MIME#0.0,MIME,2022-05-18,acquired,,last_close
+MJN#0.0,MJN,2017-06-14,acquired,,last_close
+MLNX#0.0,MLNX,2020-04-24,acquired,,last_close
+MMP#0.0,MMP,2023-09-22,acquired,,last_close
+MNDT#0.0,MNDT,2022-09-09,acquired,,last_close
+MNK#0.0,MNK,2020-10-09,failed,Mallinckrodt bankruptcy,zero
+MON#0.0,MON,2018-06-06,acquired,,last_close
+MSCC#0.0,MSCC,2018-05-25,acquired,,last_close
+MTCH#0.0,MTCH,2020-06-30,other,Old Match Group until mid 2020; then former IAC renamed Match Group,last_close
+MULE#0.0,MULE,2018-05-01,acquired,,last_close
+MXIM#0.0,MXIM,2021-08-25,acquired,,last_close
+N#0.0,N,2016-11-04,acquired,NetSuite bought by Oracle,last_close
+NATI#0.0,NATI,2023-10-10,acquired,,last_close
+NBL#0.0,NBL,2020-10-02,acquired,,last_close
+NE#0.0,NE,2020-07-30,failed,Old Noble bankruptcy; relisted later as NE,zero
+NEWR#0.0,NEWR,2023-11-07,acquired,,last_close
+NFX#0.0,NFX,2019-02-13,acquired,Newfield bought by Encana,last_close
+NLSN#0.0,NLSN,2022-10-11,acquired,,last_close
+NUAN#0.0,NUAN,2022-03-03,acquired,,last_close
+NUVA#0.0,NUVA,2023-08-31,acquired,,last_close
+OA#0.0,OA,2018-06-06,acquired,Orbital ATK bought by Northrop,last_close
+OAS#0.0,OAS,2020-10-09,failed,Oasis bankruptcy; emerged and later became CHRD,zero
+OCLR#0.0,OCLR,2018-12-07,acquired,,last_close
+OKS#0.0,OKS,2017-06-30,acquired,,last_close
+ONCE#0.0,ONCE,2019-12-16,acquired,,last_close
+OSH#0.0,OSH,2023-05-01,acquired,,last_close
+P#0.0,P,2019-01-31,acquired,Pandora bought by SiriusXM,last_close
+PACW#0.0,PACW,2023-11-30,acquired,Merged into Banc of California,last_close
+PBCT#0.0,PBCT,2022-04-01,acquired,,last_close
+PDCE#0.0,PDCE,2023-08-04,acquired,,last_close
+PE#0.0,PE,2021-01-12,acquired,,last_close
+PF#0.0,PF,2018-10-25,acquired,,last_close
+PFPT#0.0,PFPT,2021-08-30,acquired,,last_close
+PLAN#0.0,PLAN,2022-06-21,acquired,,last_close
+PNRA#0.0,PNRA,2017-07-17,acquired,,last_close
+PPD#0.0,PPD,2021-12-07,acquired,,last_close
+PRAH#0.0,PRAH,2021-06-30,acquired,,last_close
+PRXL#0.0,PRXL,2017-09-29,acquired,,last_close
+PS#0.0,PS,2021-04-05,acquired,Pluralsight taken private,last_close
+PSTH#0.0,PSTH,2022-07-25,other,SPAC redeemed and wound up without merger,last_close
+PTLA#0.0,PTLA,2020-07-01,acquired,,last_close
+QEP#0.0,QEP,2021-03-16,acquired,,last_close
+QIHU#0.0,QIHU,2016-07-15,acquired,,last_close
+QLIK#0.0,QLIK,2016-08-19,acquired,,last_close
+QTS#0.0,QTS,2021-08-31,acquired,,last_close
+QVCA#0.0,QVCA,2018-03-09,renamed,QVC Group tracking stock renamed QRTEA,last_close
+RAD#0.0,RAD,2023-10-13,failed,Rite Aid bankruptcy,zero
+RAI#0.0,RAI,2017-07-24,acquired,,last_close
+RAX#0.0,RAX,2016-11-02,acquired,,last_close
+RDC#0.0,RDC,2019-04-10,acquired,Merged into Ensco,last_close
+RDUS#0.0,RDUS,2022-08-12,acquired,,last_close
+REGI#0.0,REGI,2022-06-10,acquired,,last_close
+RETA#0.0,RETA,2023-09-25,acquired,,last_close
+RGC#0.0,RGC,2018-02-28,acquired,Regal Entertainment bought by Cineworld,last_close
+RHT#0.0,RHT,2019-07-08,acquired,,last_close
+RICE#0.0,RICE,2017-11-10,acquired,,last_close
+RIDE#0.0,RIDE,2023-07-06,other,Lordstown bankruptcy; override: Lordstown shareholders kept their equity; exit at last close,last_close
+RLYP#0.0,RLYP,2016-08-31,acquired,,last_close
+RP#0.0,RP,2021-04-21,acquired,,last_close
+RSPP#0.0,RSPP,2018-07-18,acquired,,last_close
+RSX#0.0,RSX,2022-03-04,other,Russia ETF halted and liquidated,last_close
+RTN#0.0,RTN,2020-04-02,acquired,Raytheon merged into RTX,last_close
+RXDX#1.0,RXDX,2023-06-15,acquired,Prometheus bought by Merck,last_close
+S#0.0,S,2020-03-31,acquired,Sprint merged into T-Mobile; id suffixed to avoid clash with SentinelOne,last_close
+SAFM#0.0,SAFM,2022-07-21,acquired,,last_close
+SAIL#0.0,SAIL,2022-08-15,acquired,,last_close
+SBNY#0.0,SBNY,2023-03-10,failed,Signature Bank collapse,zero
+SCG#0.0,SCG,2018-12-31,acquired,,last_close
+SCTY#0.0,SCTY,2016-11-18,acquired,,last_close
+SDC#0.0,SDC,2023-10-03,failed,SmileDirectClub bankruptcy,zero
+SE#0.0,SE,2017-02-24,acquired,Spectra Energy bought by Enbridge; id suffixed to avoid clash with Sea,last_close
+SFLY#0.0,SFLY,2019-09-24,acquired,,last_close
+SGEN#0.0,SGEN,2023-12-13,acquired,,last_close
+SGFY#0.0,SGFY,2023-03-28,acquired,,last_close
+SHLL#0.0,SHLL,2020-10-01,renamed,SPAC Tortoise Acquisition; became HYLN after merger,last_close
+SHPG#0.0,SHPG,2019-01-04,acquired,,last_close
+SI#0.0,SI,2023-05-10,failed,Silvergate Capital wound down 2023,zero
+SINA#0.0,SINA,2021-03-22,acquired,,last_close
+SIVB#0.0,SIVB,2023-03-09,failed,Silicon Valley Bank collapse,zero
+SNDK#0.0,SNDK,2016-05-11,acquired,,last_close
+SNI#0.0,SNI,2018-03-06,acquired,,last_close
+SPAQ#0.0,SPAQ,2020-10-29,renamed,SPAC Spartan Energy; became FSR after merger,last_close
+SPLS#0.0,SPLS,2017-09-12,acquired,Staples taken private,last_close
+SPN#0.0,SPN,2019-09-26,failed,Superior Energy delisted before 2019-2020 restructuring,zero
+SRNE#0.0,SRNE,2023-02-22,failed,Sorrento Chapter 11,zero
+STI#0.0,STI,2019-12-06,acquired,SunTrust merged into Truist,last_close
+STJ#0.0,STJ,2017-01-04,acquired,,last_close
+STL#0.0,STL,2022-01-31,acquired,Sterling Bancorp merged into Webster,last_close
+STMP#0.0,STMP,2021-10-04,acquired,,last_close
+STOR#0.0,STOR,2023-02-02,acquired,,last_close
+STPK#0.0,STPK,2021-04-28,renamed,SPAC Star Peak; became STEM after merger,last_close
+STR#0.0,STR,2016-09-16,acquired,Questar bought by Dominion,last_close
+SWCH#0.0,SWCH,2022-12-05,acquired,,last_close
+SWFT#0.0,SWFT,2017-09-08,renamed,Merged with Knight; Swift legal survivor renamed KNX,last_close
+SWHC#0.0,SWHC,2016-12-30,renamed,Renamed AOBC then SWBI,last_close
+SYNH#0.0,SYNH,2023-09-27,acquired,,last_close
+SYT#0.0,SYT,2018-01-05,acquired,,last_close
+TCO#0.0,TCO,2020-12-28,acquired,,last_close
+TE#0.0,TE,2016-06-30,acquired,TECO Energy bought by Emera,last_close
+TECD#0.0,TECD,2020-06-29,acquired,,last_close
+TIF#0.0,TIF,2021-01-06,acquired,,last_close
+TMH#0.0,TMH,2017-02-03,acquired,Team Health; today ticker reused by an ETF,last_close
+TRCO#0.0,TRCO,2019-09-18,acquired,,last_close
+TSRO#0.0,TSRO,2019-01-18,acquired,,last_close
+TSS#0.0,TSS,2019-09-17,acquired,,last_close
+TTM#0.0,TTM,2023-01-23,other,Tata Motors ADR program ended,last_close
+TVIX#0.0,TVIX,2020-07-02,other,ETN delisted by issuer,last_close
+TWC#0.0,TWC,2016-05-17,acquired,,last_close
+TWTR#0.0,TWTR,2022-10-27,acquired,,last_close
+TWX#0.0,TWX,2018-06-14,acquired,,last_close
+UGAZ#0.0,UGAZ,2020-07-10,other,ETN delisted by issuer,last_close
+ULTI#0.0,ULTI,2019-05-02,acquired,,last_close
+UN#0.0,UN,2020-11-27,renamed,Unilever NV unified into UL,last_close
+UNVR#0.0,UNVR,2023-07-31,acquired,,last_close
+USG#0.0,USG,2019-04-23,acquired,,last_close
+UWT#0.0,UWT,2020-04-02,other,ETN delisted by issuer,last_close
+UWTI#0.0,UWTI,2016-12-08,other,ETN delisted by issuer,last_close
+VAL#0.0,VAL,2017-05-31,acquired,Valspar; not the later Valaris VAL,last_close
+VAR#0.0,VAR,2021-04-14,acquired,,last_close
+VER#0.0,VER,2021-10-29,acquired,,last_close
+VIAB#0.0,VIAB,2019-12-04,acquired,Viacom merged into CBS,last_close
+VLDR#0.0,VLDR,2023-02-10,acquired,Merged with Ouster,last_close
+VMW#0.0,VMW,2023-11-21,acquired,,last_close
+VSLR#0.0,VSLR,2020-10-07,acquired,,last_close
+VSM#0.0,VSM,2019-10-04,acquired,,last_close
+VVC#0.0,VVC,2019-01-31,acquired,,last_close
+VXX#0.0,VXX,2019-01-29,other,Series A ETN matured,last_close
+VXXB#0.0,VXXB,2019-05-01,renamed,Series B ETN ticker changed to VXX,last_close
+WBC#0.0,WBC,2020-05-28,acquired,,last_close
+WBMD#0.0,WBMD,2017-09-15,acquired,,last_close
+WCG#0.0,WCG,2020-01-23,acquired,,last_close
+WFM#0.0,WFM,2017-08-25,acquired,,last_close
+WFT#0.0,WFT,2019-05-10,failed,Weatherford bankruptcy; old shares cancelled,zero
+WLL#0.0,WLL,2022-06-30,acquired,Merged with Oasis 2022; shares reissued in 2020 restructuring,last_close
+WMGI#0.0,WMGI,2020-11-10,acquired,,last_close
+WNR#0.0,WNR,2017-06-01,acquired,,last_close
+WOOF#0.0,WOOF,2017-09-11,acquired,VCA Inc; not the later Petco WOOF,last_close
+WORK#0.0,WORK,2021-07-20,acquired,,last_close
+WP#0.0,WP,2019-07-30,acquired,,last_close
+WPX#0.0,WPX,2021-01-06,acquired,,last_close
+WPZ#0.0,WPZ,2018-08-10,acquired,,last_close
+WR#0.0,WR,2018-06-04,acquired,Westar merged into Evergy,last_close
+WUBA#0.0,WUBA,2020-09-17,acquired,,last_close
+WWAV#0.0,WWAV,2017-04-11,acquired,,last_close
+XEC#0.0,XEC,2021-09-30,acquired,Merged with Cabot into CTRA,last_close
+XIV#0.0,XIV,2018-02-15,other,ETN terminated 2018,last_close
+XL#0.0,XL,2018-09-11,acquired,XL Group bought by AXA,last_close
+XLNX#0.0,XLNX,2022-02-11,acquired,,last_close
+YNDX#0.0,YNDX,2022-02-25,other,Trading halted 2022 after sanctions,last_close
+ZAYO#0.0,ZAYO,2020-03-06,acquired,,last_close
+ZEN#0.0,ZEN,2022-11-21,acquired,,last_close
+ZNGA#0.0,ZNGA,2022-05-20,acquired,,last_close
+VAL#1.0,VAL,2020-08-14,failed,added as join target of ESV#0.0; Valaris Chapter 11 2020; old equity cancelled,zero
+TMX#0.0,TMX,2022-10-11,acquired,added as join target of SERV#0.0; Terminix acquired by Rentokil 2022,last_close
