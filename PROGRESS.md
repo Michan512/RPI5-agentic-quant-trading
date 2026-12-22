@@ -26,6 +26,11 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 
 ## Next step
 
+**Stock selection (research/stocks/PLAN.md), 2026-12-22, waiting on the Pi.** Stage 1 committed (securities, joins, endings; 87 joins hand-reviewed in `research/stocks/join_review.csv`, 14 corporate-action joins take SPY's return that day). Trial B's design check passed (row 46). Engine + tests committed, **no portfolio return computed yet**. Next, in order:
+1. Owner: approve the Tailscale SSH check (run `ssh michan@100.119.249.68`, open the printed link).
+2. Pi: copy `deploy/fetch_total_return.py` (data client only, 2024 cap) and `research/stocks/state/tr_symbols.txt` (1,924 symbols) to `~/in_play_code/`, run `.venv/bin/python -m deploy.fetch_total_return --symbols tr_symbols.txt --out ~/stocks_tr`; copy `~/stocks_tr/tr/*.csv.gz` to `research/data/raw/stocks_tr/` with checksums.
+3. `python -m research.run_stocks checks` (coverage, ALL vs SPLIT), then `band` (turnover only), commit band.json, then `trials --log` once.
+
 **Day trading: rounds 1 and 2 done (2026-12-07), nothing passed** (`research/trials/intraday_round1.md`, trials 32-35; `research/trials/intraday_model.md`, trial 36). Open:
 1. ~~Gate 1 luck spread~~ **owner approved 2026-12-07:** intraday trials still count in n_trials (35) but are left out of the Sharpe spread (`gate1._trial_sharpes_daily`, test in `tests/test_gate1.py`). Luck bar 0.49 at 35 trials (was ~0.48 at 31; would have been 3.70). The 19 Dec session can submit to gate 1 as before.
 2. ~~Round 2, one ML model~~ **done, failed, logged as trial 36** (details in the history). Claude recommends stopping day trading at this cost level and not tuning the model to pass; the owner wants another model tried (2026-12-08).
@@ -65,6 +70,12 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-22 (session 18g): stock selection, stage 1 and engine
+- Plan `research/stocks/PLAN.md` (panel-agreed). Candidates ranked by dollar volume; 1,916 symbol-segments labelled (four Sonnet 5.6 labellers from their own knowledge, planner review; overrides for CS, LK, HTZ, RIDE: holders weren't wiped out). 1,959 securities, 1,645 eligible, ≥690 eligible names every month-end. 87 joins, 350 endings (28 at zero).
+- Trial B design check (Ken French, 1963-2005): big-cap momentum +14.5%/yr, low variance +11.0%, market +10.7%, both halves too: **B kept**, design row 46.
+- Engine (Sonnet 5.6 executor after an Opus review with 12 changes, all accepted): `research/stocks/{panel,features,portfolio,trials}.py`, `research/run_stocks.py`, `research/data/stocks.py`, `tests/test_stocks.py`. 398 tests OK. My stage-1 commit had broken `test_holdout_lock` (read_csv outside research/data); fixed by the readers in `research/data/stocks.py`.
+- Blocked: the Pi's Tailscale SSH needs the owner's browser check, so the dividend-adjusted bars aren't fetched yet.
 
 ### 2026-12-22 (session 18f): change of direction; sector momentum designed on 1927-2005 failed (trials 43-45)
 - Owner: "keep thinking and figure a way out ... change the direction ... machine learning model or whatever". Panel round 1 (Opus 5.6 + Gemini Carbon) rejected leveraged trend; Opus proposed SSO + Treasury stacking, Carbon sector rotation designed on Ken French data. Gemini then ran out of quota (Carbon, Neon and Helium share it); owner: "use opus as the second reviewer, keep going". Second Opus: 7 changes, all accepted; stacking dropped (2020-2023 passive prices ~8%/yr vs SPY 12%). Using pre-2006 data to *choose* a rule is read from the owner's message (an inference; it never enters results or gates).

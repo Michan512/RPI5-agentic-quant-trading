@@ -102,6 +102,9 @@ def collect(refresh: bool = False, panel=None, skip_slow: bool = False) -> tuple
         if t.get("extra", {}).get("kind") == "design":
             problems.append(f"{label}: design-set candidate (pre-2006 data, no 2007-2023 results); not part of PBO")
             continue
+        if t.get("extra", {}).get("kind") == "stocks_xs":
+            problems.append(f"{label}: stock-selection trial (separate universe, own engine); not part of PBO")
+            continue
         cached = (CACHE / f"{t['trial_id']:03d}_{t['code_version']['strategy_source_sha256']}.json").exists()
         if skip_slow and t["class"] in SLOW and not (cached and not refresh):
             problems.append(f"{label}: skipped (slow to rebuild; run without --skip-slow to include it)")

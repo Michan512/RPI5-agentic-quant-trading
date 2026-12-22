@@ -1,0 +1,88 @@
+from_security,to_security,ratio,mode,reviewed,note
+AAXN#0.0,AXON#1.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+ABC#0.0,COR#1.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+ABX#0.0,GOLD#0.1,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+ADS#0.0,BFH#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+ANTM#0.0,ELV#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+BBRY#0.0,BB#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+BBT#0.0,TFC#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+BHGE#0.0,BKR#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+BHI#0.0,BHGE#0.0,1.0,market,yes,$17.50 special dividend at the BHGE formation
+BLL#0.0,BALL#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+CBG#0.0,CBRE#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+CBS#0.0,VIAC#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+CCE#0.0,CCEP#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+COG#0.0,CTRA#1.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+COH#0.0,TPR#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+CREE#0.0,WOLF#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+CSC#0.0,DXC#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+CTL#0.0,LUMN#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+CTRP#0.0,TCOM#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+DDR#0.0,SITC#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+DISCK#0.0,WBD#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+DPS#0.0,KDP#0.0,1.0,market,yes,$103.75 special dividend at the KDP merger
+DWDP#0.0,DD#1.0,1.0,market,yes,Corteva spin-off (1 per 3) + 1:3 reverse split
+ECA#0.0,OVV#0.0,1.0,market,yes,1:5 consolidation + redomicile into Ovintiv
+ERI#0.0,CZR#0.1,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+ESV#0.0,VAL#1.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+ETE#0.0,ET#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+FB#0.0,META#1.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+FBHS#0.0,FBIN#0.0,1.0,market,yes,MasterBrand spin-off 1 per 2
+FCAU#0.0,STLA#0.0,1.0,market,yes,merger with PSA into Stellantis; special distribution
+FEYE#0.0,MNDT#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+FISV#0.0,FI#1.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+GSX#0.0,GOTU#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+HCN#0.0,WELL#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+HCP#0.0,PEAK#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+HFC#0.0,DINO#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+HLS#0.0,EHC#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+HRS#0.0,LHX#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+HTA#0.0,HR#0.1,1.0,market,yes,$4.82 special dividend at the HR merger
+IIVI#0.0,COHR#1.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+JEC#0.0,J#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+KORS#0.0,CPRI#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+LB#0.0,BBWI#0.0,1.0,market,yes,Victoria's Secret spin-off 1 per 3
+LPI#0.0,VTLE#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+LUK#0.0,JEF#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+MPEL#0.0,MLCO#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+MSG#0.0,MSGS#0.0,1.0,market,yes,MSG Entertainment spin-off 1:1
+MYL#0.0,VTRS#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+NCR#0.0,VYX#0.0,1.0,market,yes,NCR Atleos spin-off 1 per 2
+NLOK#0.0,GEN#1.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+NRZ#0.0,RITM#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+OSTK#0.0,BYON#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+OZRK#0.0,OZK#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+PCLN#0.0,BKNG#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+PKI#0.0,RVTY#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+POT#0.0,NTR#0.0,1.0,market,yes,merger into Nutrien at 0.4 NTR per POT; uncertain prints
+PX#0.0,LIN#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+Q#0.0,IQV#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+RE#0.0,EG#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+RLGY#0.0,HOUS#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+SBE#0.0,CHPT#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+SERV#0.0,TMX#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+SLW#0.0,WPM#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+SNE#0.0,SONY#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+SSS#0.0,LSI#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+STO#0.0,EQNR#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+SXL#0.0,ETP#0.1,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+SYMC#0.0,NLOK#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+TCK#0.0,TECK#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+TMK#0.0,GL#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+TOT#0.0,TTE#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+TSO#0.0,ANDV#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+TYC#0.0,JCI#0.1,1.0,market,yes,merger with Johnson Controls; 0.955 consolidation
+UBNT#0.0,UI#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+UTX#0.0,RTX#0.0,1.0,market,yes,Carrier (1:1) and Otis (1:2) spin-offs + Raytheon merger
+VIAC#0.0,PARA#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+VNTV#0.0,WP#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+VRX#0.0,BHC#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+WLTW#0.0,WTW#1.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+WTR#0.0,WTRG#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+WTW#0.0,WW#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+WWE#0.0,TKO#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+WYN#0.0,WYND#0.0,1.0,market,yes,Wyndham Hotels spin-off 1:1
+WYND#0.0,TNL#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+XL#1.0,SPRU#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+XON#0.0,PGEN#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices
+YHOO#0.0,AABA#0.0,1.0,raw,yes,plain rename or survivor merger 1:1; raw prices

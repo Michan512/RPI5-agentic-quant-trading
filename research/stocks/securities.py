@@ -27,6 +27,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from research.data.stocks import read_table
+
 HERE = Path(__file__).resolve().parent
 STATE = HERE / "state"
 LAST_DAY = pd.Timestamp("2023-12-29")
@@ -44,7 +46,7 @@ OVERRIDES = {
 
 
 def load_labels() -> pd.DataFrame:
-    lab = pd.read_csv(HERE / "labels.csv", dtype=str, keep_default_na=False)
+    lab = read_table(HERE / "labels.csv", dtype=str, keep_default_na=False)
     lab["seg"] = lab["seg"].astype(int)
     for (sym, seg), (ending, note) in OVERRIDES.items():
         m = (lab.symbol == sym) & (lab.seg == seg)
@@ -142,7 +144,7 @@ def endings(s: pd.DataFrame, joins: pd.DataFrame) -> pd.DataFrame:
 
 
 def eligible_counts(s: pd.DataFrame) -> pd.Series:
-    r = pd.read_csv(STATE / "ranking.csv.gz", parse_dates=["month_end"])
+    r = read_table(STATE / "ranking.csv.gz", parse_dates=["month_end"])
     m = r.merge(s[["symbol", "seg", "start", "end", "eligible", "company_id", "security"]], on=["symbol", "seg"])
     m = m[(m["month_end"] >= m["start"]) & (m["month_end"] <= m["end"]) & m["eligible"]]
     m = m.sort_values("dv63", ascending=False).drop_duplicates(["month_end", "company_id"])
