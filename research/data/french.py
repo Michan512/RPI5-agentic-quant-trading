@@ -24,8 +24,11 @@ FRENCH_DIR = RAW_DIR / "french"
 BASE_URL = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
 INDUSTRY_ZIP = "49_Industry_Portfolios_CSV.zip"
 FACTOR_ZIP = "F-F_Research_Data_Factors_CSV.zip"
+DAILY_FACTOR_ZIP = "F-F_Research_Data_Factors_daily_CSV.zip"
+DAILY_FACTORS_FILE = "factors_daily.csv"
 DESIGN_START = "1926-07"
 DESIGN_END = "2005-12"
+DAILY_DESIGN_END = "2005-12-31"
 CHECK_START = "1927-01"
 MIN_CORR = 0.99
 MAX_MEAN_GAP = 0.005
@@ -206,3 +209,76 @@ def timing_test(dest: Path = FRENCH_DIR) -> dict:
     market = market_returns(dest).reindex(growth.index)
     return {"corr_prev_month": float(growth.corr(market.shift(1))),
             "corr_same_month": float(growth.corr(market))}
+
+
+# --- daily factors (separate pair; FILES / download() / parse_blocks() stay unchanged) ---------
+
+def parse_daily_factors(text: str) -> pd.DataFrame:
+    """Parse Ken French daily factor CSV into decimal returns indexed by Timestamp.
+
+    Rows after DAILY_DESIGN_END are skipped while parsing and never stored; missing codes masked.
+    """
+    end_ts = pd.Timestamp(DAILY_DESIGN_END)
+    blocks: list[tuple[list[str], dict[pd.Timestamp, list[float]]]] = []
+    header: list[str] | None = None
+    rows: dict[pd.Timestamp, list[float]] = {}
+
+    def close_block() -> None:
+        nonlocal header, rows
+        if header is not None and rows:
+            blocks.append((header, rows))
+        header, rows = None, {}
+
+    for line in text.splitlines():
+        s = line.strip()
+        fields = [f.strip() for f in s.split(",")]
+        if header is not None and re.fullmatch(r"\d{8}", fields[0]):
+            ts = pd.to_datetime(fields[0], format="%Y%m%d")
+            if ts > end_ts:
+                continue
+            if len(fields) - 1 != len(header):
+                raise ValueError(f"row {fields[0]} has {len(fields) - 1} values, expected {len(header)}")
+            rows[ts] = [float(x) for x in fields[1:]]
+        elif s.startswith(","):
+            close_block()
+            header = fields[1:]
+        else:
+            close_block()
+    close_block()
+
+    found = [(cols, data) for cols, data in blocks if {"Mkt-RF", "RF"} <= set(cols)]
+    if not found:
+        raise ValueError(f"no daily factor block found in {DAILY_FACTOR_ZIP}")
+    cols, data = found[0]
+    frame = pd.DataFrame.from_dict(data, orient="index", columns=cols, dtype=float)
+    frame = frame.mask(frame.isin(MISSING)) / 100.0
+    frame.index = pd.DatetimeIndex(frame.index, name="date")
+    return frame.sort_index()
+
+
+def download_daily(dest: Path = FRENCH_DIR, fetch=_fetch, force: bool = False) -> Path:
+    """Fetch the daily factors zip into memory and save only the trimmed CSV."""
+    dest = Path(dest)
+    out_path = dest / DAILY_FACTORS_FILE
+    if out_path.exists() and not force:
+        return out_path
+    frame = parse_daily_factors(_zip_text(fetch(DAILY_FACTOR_ZIP)))
+    dest.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(out_path)
+    return out_path
+
+
+def daily_factors(dest: Path = FRENCH_DIR) -> pd.DataFrame:
+    """Load the trimmed daily Ken French factors CSV (asserts max date <= DAILY_DESIGN_END)."""
+    path = Path(dest) / DAILY_FACTORS_FILE
+    if not path.exists():
+        raise FileNotFoundError(f"{path} missing; run: python -m research.design_round2.recovery")
+    df = pd.read_csv(path, index_col="date", parse_dates=True)
+    df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
+    df.index.name = "date"
+    df = df.sort_index()
+    if len(df) == 0:
+        raise ValueError(f"{path} is empty")
+    end_ts = pd.Timestamp(DAILY_DESIGN_END)
+    assert df.index.max() <= end_ts, f"daily factors exceed {DAILY_DESIGN_END}: {df.index.max().date()}"
+    return df
