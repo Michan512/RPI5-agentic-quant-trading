@@ -320,3 +320,29 @@ class MarketJoinTest(unittest.TestCase):
         j = panel.column["B#0.0"]
         self.assertAlmostEqual(panel.r_cc[5, j], 99 / 104 - 1)
         self.assertAlmostEqual(panel.r_cc[6, j], 11 / 10 - 1)
+
+
+class OverrideTest(unittest.TestCase):
+    def test_override_replaces_one_day_only(self):
+        from research.stocks import panel as P
+        d = pd.bdate_range("2020-01-01", periods=4)
+        bars = pd.DataFrame({"symbol": "X", "date": d, "tr_open": [10, 10, 20, 21.0], "tr_close": [10, 10, 20, 22.0],
+                             "adj_close": [10, 10, 10.5, 11.55], "adj_open": [10, 10, 10.5, 11.0]})
+        ov = pd.DataFrame({"symbol": ["X"], "date": [d[2]], "reason": ["bad"]})
+        out = P.apply_overrides(bars, ov)
+        r = out["tr_close"].pct_change().to_numpy()
+        self.assertAlmostEqual(r[2], 0.05)
+        self.assertAlmostEqual(r[3], 0.10)
+        self.assertAlmostEqual(r[1], 0.0)
+        with self.assertRaises(ValueError):
+            P.apply_overrides(bars, pd.DataFrame({"symbol": ["X"], "date": [d[0]], "reason": ["first"]}))
+
+
+class OverrideRetTest(unittest.TestCase):
+    def test_explicit_return(self):
+        from research.stocks import panel as P
+        d = pd.bdate_range("2020-01-01", periods=3)
+        bars = pd.DataFrame({"symbol": "X", "date": d, "tr_open": [10, 10, 5.0], "tr_close": [10, 10, 5.0],
+                             "adj_close": [10, 10, 5.0], "adj_open": [10, 10, 5.0]})
+        out = P.apply_overrides(bars, pd.DataFrame({"symbol": ["X"], "date": [d[2]], "ret": ["0.01"], "reason": [""]}))
+        self.assertAlmostEqual(out["tr_close"].iloc[2] / out["tr_close"].iloc[1] - 1, 0.01)

@@ -1,0 +1,4 @@
+symbol,date,ret,reason
+BTI,2017-02-14,-0.008266,ADR ratio changed from 1:2 to 1:1 (both feeds unadjusted); return from raw prices x2
+AIV,2020-11-03,0.0,special dividend of about 16% of the price; ALL factor wrong (+51%); return set to about 0
+AMC,2023-08-23,,ALL +38% while the raw price fell 23% (reverse split and APE conversion mis-dated); split-adjusted return

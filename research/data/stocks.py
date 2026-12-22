@@ -21,6 +21,13 @@ def read_table(path: Path, **kwargs) -> pd.DataFrame:
     return pd.read_csv(path, **kwargs)
 
 
+def tr_manifest(root: Path | None = None) -> dict:
+    """file name -> sha256 of every total-return file (the data the band and the trials were run on)."""
+    import hashlib
+    root = TR_DIR if root is None else Path(root)
+    return {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(root.glob("*.csv.gz"))}
+
+
 def has_tr(root: Path | None = None) -> bool:
     root = TR_DIR if root is None else Path(root)
     return root.exists() and any(root.glob("*.csv.gz"))

@@ -24,6 +24,11 @@ from research.stocks.candidates import segments
 HERE = Path(__file__).resolve().parent
 JOIN_REVIEW = HERE / "join_review.csv"       # written by the planner after the hand check
 JOIN_CHECK = HERE / "join_check.csv"
+TR_OVERRIDES = HERE / "tr_overrides.csv"     # confirmed ALL errors: that day takes the split-adjusted return
+TR_MANIFEST = HERE / "tr_manifest.txt"
+BIG_MOVE = 0.40               # |r_all| on one day that gets listed for a hand check
+SPOT_CHECKS = (("GE", "2023-01-04", "GE HealthCare spin-off"), ("T", "2022-04-11", "Warner Bros. Discovery spin-off"),
+               ("IBM", "2021-11-04", "Kyndryl spin-off"))
 DATA_CHECK = HERE / "data_check.md"
 SOURCES = ("all", "split")
 SPY = "SPY"
@@ -75,6 +80,32 @@ def _in_play_rows(symbols: set[str]) -> pd.DataFrame:
     return segments(d).rename(columns={"open": "raw_open", "close": "raw_close"})
 
 
+def read_overrides(path: Path | None = None) -> pd.DataFrame:
+    path = TR_OVERRIDES if path is None else Path(path)
+    if not path.exists():
+        return pd.DataFrame(columns=["symbol", "date", "ret", "reason"])
+    return read_table(path, keep_default_na=False, dtype={"symbol": str, "ret": str}, parse_dates=["date"])
+
+
+def apply_overrides(bars: pd.DataFrame, overrides: pd.DataFrame) -> pd.DataFrame:
+    """On each override day the total-return close-to-close move is replaced by `ret` if given, else by the
+    split-adjusted one: the
+    symbol's tr_open/tr_close from that day on are scaled, so no other day's return changes."""
+    bars = bars.sort_values(["symbol", "date"], kind="mergesort").reset_index(drop=True)
+    for o in overrides.itertuples(index=False):
+        rows = bars.index[bars["symbol"] == o.symbol]
+        at = rows[bars.loc[rows, "date"] == o.date]
+        if len(at) != 1 or at[0] == rows[0]:
+            raise ValueError(f"override {o.symbol} {o.date.date()}: no bar, or the first bar")
+        i, p = at[0], at[0] - 1
+        ret = str(getattr(o, "ret", "")).strip()
+        want = 1 + float(ret) if ret else bars.at[i, "adj_close"] / bars.at[p, "adj_close"]
+        f = want / (bars.at[i, "tr_close"] / bars.at[p, "tr_close"])
+        later = rows[bars.loc[rows, "date"] >= o.date]
+        bars.loc[later, ["tr_open", "tr_close"]] *= f
+    return bars
+
+
 def _valid(bars: pd.DataFrame) -> pd.DataFrame:
     return bars.loc[bars["tr_close"] > 0, BAR_COLUMNS].reset_index(drop=True)
 
@@ -86,7 +117,8 @@ def _load(source: str, securities: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataF
     symbols = set(securities["symbol"]) | {SPY}
     base = _in_play_rows(symbols)
     if source == "all":
-        bars = _valid(base.merge(load_tr(symbols=symbols), on=["symbol", "date"], how="inner"))
+        bars = _valid(apply_overrides(base.merge(load_tr(symbols=symbols), on=["symbol", "date"], how="inner"),
+                                      read_overrides()))
         cov = coverage(base, bars, securities)
         spy_tr = True
     else:
@@ -345,6 +377,22 @@ def all_vs_split_check(path: Path | None = DATA_CHECK) -> pd.DataFrame:
     out["yield_per_year"] = out.pop("mean") * 252
     out["delisted"] = out["security"].isin(ended)
     out["delisted_near_zero"] = out["delisted"] & (out["yield_per_year"].abs() < NEAR_ZERO_YIELD)
+    m["r_all"] = g["tr_close"].pct_change()
+    m["r_split"] = g["adj_close"].pct_change()
+    eligible = set(securities.loc[securities["eligible"].astype(bool), "security"])
+    moves = m.loc[(m["r_all"].abs() > BIG_MOVE) & m["security"].isin(eligible), ["security", "date", "r_all", "r_split"]]
+    spot = []
+    for sym, day, what in SPOT_CHECKS:
+        x = m.loc[(m["symbol"] == sym) & (m["date"] == pd.Timestamp(day))]
+        spot.append((sym, day, what, float(x["r_all"].iloc[0]) if len(x) else np.nan,
+                     float(x["r_split"].iloc[0]) if len(x) else np.nan))
+    s_base = base.loc[base["symbol"] == SPY, "date"]
+    s_tr = tr.loc[tr["symbol"] == SPY, "date"]
+    spy_missing = sorted(set(s_base) - set(s_tr))
+    spy_extra = sorted(set(s_tr) - set(s_base))
+    spy_yield = float(out.loc[out["security"].str.startswith(SPY + "#"), "yield_per_year"].iloc[0])
+    out.attrs.update(spy_missing=len(spy_missing), spy_extra=len(spy_extra), spy_yield=spy_yield,
+                     big_moves=len(moves), spot=spot)
     if path is not None:
         big = m.loc[m["diff"].abs() > BIG_GAP, ["security", "date", "diff"]]
         failures = coverage_failures(cov)
@@ -357,6 +405,19 @@ def all_vs_split_check(path: Path | None = DATA_CHECK) -> pd.DataFrame:
         bad = set(failures["security"])
         L += [f"| {r.security} | {r.days} | {r.missing} | {'yes' if r.security in bad else ''} | {r.missing_dates} |"
               for r in cov.loc[cov["missing"] > 0].itertuples(index=False)]
+        L += ["", "## SPY (the calendar and the benchmark)", "",
+              f"In_play days without an ALL bar: {len(spy_missing)} {[str(d.date()) for d in spy_missing[:5]]}; "
+              f"ALL days not in in_play: {len(spy_extra)}. Dividend-like yield: {spy_yield:+.2%}/yr.", "",
+              "## Spot checks of same-ticker spin-offs", "", "| Symbol | Date | Event | r_all | r_split |",
+              "|---|---|---|---:|---:|"]
+        L += [f"| {a} | {b} | {c} | {d:+.1%} | {e:+.1%} |" for a, b, c, d, e in spot]
+        L += ["", f"## Eligible security-days with |r_all| over {BIG_MOVE:.0%} ({len(moves)}), for a hand check", "",
+              "| Security | Date | r_all | r_split |", "|---|---|---:|---:|"]
+        L += [f"| {r.security} | {r.date.date()} | {r.r_all:+.1%} | {r.r_split:+.1%} |"
+              for r in moves.sort_values("date").itertuples(index=False)]
+        ov = read_overrides()
+        L += ["", f"## Overrides in use ({len(ov)}, research/stocks/tr_overrides.csv)", ""]
+        L += [f"- {r.symbol} {r.date.date()}: {r.reason}" for r in ov.itertuples(index=False)]
         L += ["", f"## Days with |r_all - r_split| over {BIG_GAP:.0%} ({len(big)})", "",
               "| Security | Date | Difference |", "|---|---|---:|"]
         L += [f"| {r.security} | {r.date.date()} | {r.diff:+.1%} |" for r in big.itertuples(index=False)]
