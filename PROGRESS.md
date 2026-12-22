@@ -26,6 +26,8 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 
 ## Next step
 
+**Design round (2026-12-22): both designs failed on pre-2006 data (design rows 49-52), no 2007-2023 run spent.** Research meeting (Neon + two Opus colleagues) -> `research/design_round/PLAN.md`: D1 return stacking missed the market by 0.002%/yr over 1981-2005 (otherwise passed, much smaller falls); D2 neural tilt lost to plain momentum and its linear twin. Lessons in `research/trials/daily_review.md`. Reserve idea: leverage only in recoveries (split vote).
+
 **Stock selection failed (trials 47 B, 48 A; 2026-12-22).** B: research +12.0% vs SPY +14.5%, validation +8.7% vs +12.0% (smaller falls, too little return). A (XGBoost): research −4.1%, validation +14.8% but worst fall −40.7% vs −33.8% and turnover 427-522%; IC −0.024. Report `research/stocks/results.md`, lessons in `research/trials/daily_review.md`. Per the plan, no variants on 2016-2023. Owner to choose the next direction (see the 18h history entry).
 
 **Day trading: rounds 1 and 2 done (2026-12-07), nothing passed** (`research/trials/intraday_round1.md`, trials 32-35; `research/trials/intraday_model.md`, trial 36). Open:
@@ -67,6 +69,11 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-22 (session 18i): research meeting, two designs, both failed at design (rows 49-52)
+- Owner: keep researching, get ideas from other agents, neural networks allowed. Round 1: 3 ideas each from Neon (it reviewed the brief instead), two Opus colleagues and the planner; round 2: swap and rank. MISTAKES #22: the first brief pointed the Opus colleagues at a file naming holdout outcomes (reworded later so the agent prompt guard test passes).
+- Plan reviewed twice (Neon + an Opus reviewer; 7+13, then 4+4 changes, all accepted), committed 90da23d before data.
+- D1 (Helium executor) and D2 (Sonnet executor, numpy MLP) built; both failed their kill tests (see Next step). A combined test + log run was killed by low memory; re-run one at a time.
 
 ### 2026-12-22 (session 18h): stock selection run once: both trials failed (47-48)
 - Pi fetch of dividend-adjusted bars (1,924 symbols, 39 files, checksums OK; data client only). Run plan reviewed by an Opus reviewer (Neon out of quota): 5 changes accepted (override table for confirmed ALL errors, big-move and spin-off spot checks, separate SPY check, data manifest tied to band.json, universe-size guard).

@@ -149,3 +149,19 @@ Lessons:
   validation CAGR (+14.8%) came from 2020 (+50.8%) with a deeper worst fall than SPY: not skill.
 - With the timing (trials 2-31, 39, 42), sector (43-45) and stock-selection (46-48) results, the evidence is consistent: on free
   daily data, simple rules don't beat buy-and-hold SPY after costs. Their real gain was smaller falls, not more return.
+
+## Research meeting and design round (design rows 49-52, 2026-12-22)
+
+Three colleagues (Gemini 4 Neon, two Claude Opus 5.6) and the planner proposed 13 ideas, swapped and ranked them; two designs
+were fixed in `research/design_round/PLAN.md` (two review rounds) and run on pre-2006 data only. **Neither passed its kill tests,
+so no 2007-2023 run was spent.**
+
+- **D1 return stacking** (50% synthetic SSO + 25% trend gold + 25% trend 10y Treasury, 1973-2005): V2 (with a 200-day brake)
+  beat the market in 1973-89, 1990-2005 and 1975-2005, cut the worst fall from −45% to −27% and lifted Sharpe 0.75 -> 0.92,
+  but over 1981-2005 it made 12.459%/yr vs the market's 12.461%: fail (test 1). Gold added +6.2%/yr over bills in 1973-2005 but
+  only +0.3% from 1981: the 1970s carried it. Report `research/design_round/stacking_design.md`.
+- **D2 neural style/sector tilt** (numpy MLP, 20 seeds, vs a ridge twin and plain 12-month momentum; 60% market + 40% top 4 of
+  13): 1990-2005 NN +12.37%, twin +12.54%, plain momentum +12.96%, market +10.67%. The network added nothing over a linear model
+  or over momentum, and neither beat the random-portfolio 95th percentile. Report `research/design_round/nn_tilt_design.md`.
+- Lessons: leverage through a 2x ETF costs ~1.6%/yr over bills, which eats most of what a diversifying sleeve earns outside the
+  1970s; a small network on 13 monthly assets has too little independent data to beat a simple sort (its IC was no higher).
