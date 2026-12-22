@@ -95,6 +95,7 @@ def _holds_stocks(src: str) -> bool:
 
 
 NO_STOCKS = "single stocks are off limits (owner rule 2026-11-30): use ETFs only (SECTOR_ETFS, etf(role), etfs(...))"
+NO_LEVERAGED = "leveraged ETFs are off limits for agent strategies (owner, 2026-12-22)"
 
 
 def _ran_stocks(result: dict) -> bool:
@@ -102,6 +103,16 @@ def _ran_stocks(result: dict) -> bool:
     reaches stocks without naming STOCKS, e.g. through data.symbols())."""
     from research.strategies.matched_mix import stock_share
     return any(stock_share(w or {}) > 0 for w in (result.get("avg_weights") or {}).values())
+
+
+def _ran_leveraged(result: dict) -> bool:
+    """Whether a sandbox research run held any leveraged ETF in either period."""
+    from shared.universe import is_leveraged_etf
+    return any(
+        is_leveraged_etf(t) and float(wt) > 0
+        for w in (result.get("avg_weights") or {}).values()
+        for t, wt in (w or {}).items()
+    )
 
 
 class Session:
@@ -173,6 +184,8 @@ class Session:
                     problems = [f"{result.get('stage')}: {result.get('error')}"]
                 elif not config.ALLOW_SINGLE_STOCKS and _ran_stocks(result):
                     problems = [NO_STOCKS]      # results are not shown and not logged: not a trial
+                elif _ran_leveraged(result):
+                    problems = [NO_LEVERAGED]   # always on: results are not shown and not logged
             if not problems:
                 break
             if attempt == self.budget.fix_attempts:

@@ -21,7 +21,7 @@ from abc import ABC, abstractmethod
 import pandas as pd
 
 from shared import limits
-from shared.universe import TRADABLE, is_sector_etf, is_stock
+from shared.universe import TRADABLE, is_leveraged_etf, is_sector_etf, is_stock
 
 
 class PriceView:
@@ -86,6 +86,8 @@ def validate_weights(weights: pd.Series) -> pd.Series:
             cap = limits.MAX_WEIGHT_STOCK
         elif is_sector_etf(t):
             cap = limits.MAX_WEIGHT_SECTOR_ETF
+        elif is_leveraged_etf(t):
+            cap = limits.MAX_WEIGHT_LEVERAGED_ETF
         else:
             cap = limits.MAX_WEIGHT_ETF
         if x > cap + tol:

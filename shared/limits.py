@@ -18,5 +18,13 @@ MAX_WEIGHT_ETF = 1.0
 # (owner decision 2026-11-26).
 MAX_WEIGHT_SECTOR_ETF = 0.25
 
+# Leveraged ETFs (shared/universe.LEVERAGED_ETFS): research-only exception.
+# Owner approval (2026-12-22): "Can I add SSO as a tradable ETF capped at 50% of the
+# account, and accept up to 1.5x stock exposure for this research trial? Paper or live
+# use would still wait until the risk rules let exposure be cut during a halt."
+# Reply: "discuss with another opus 5.6 high and gemini 4 carbon high, once agreement is
+# being made just implement and test".
+MAX_WEIGHT_LEVERAGED_ETF = 0.50
+
 # Floating-point tolerance used when checking the limits.
 TOLERANCE = 1e-9

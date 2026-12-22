@@ -22,7 +22,13 @@ from research.data.loader import RAW_DIR
 from research.engine.backtest import run_backtest
 from research.strategies.buy_hold import BuyHold
 from shared.strategy import PriceView, Strategy
-from shared.universe import ALL_SYMBOLS, etf, ref
+from shared.universe import ALL_SYMBOLS, etf, leveraged_etf, ref
+
+PANEL_VERSION = 2
+SYNTHETIC_2X_FEE = 0.009                        # 0.9%/yr expense ratio (ProShares SSO)
+CROSS_CHECK_2X_PERIOD = (pd.Timestamp("2006-07-03"), pd.Timestamp("2023-12-31"))
+MAX_2X_GAP = 0.005                              # 0.5 %/yr
+MIN_2X_CORR = 0.99
 
 DEEP_DIR = RAW_DIR / "deep"                     # gitignored with the rest of data/raw
 WARMUP_START = pd.Timestamp("1960-01-04")
@@ -130,10 +136,16 @@ def build_panel(deep_dir: Path = DEEP_DIR) -> dict[str, pd.DataFrame]:
     tbill_growth = (1.0 + irx_prev / 100.0) ** (1.0 / 252.0)
     short_bond = 100.0 * tbill_growth.fillna(1.0).cumprod()
 
+    rf = tbill_growth - 1.0
+    sso_ret = 2.0 * daily_ret.fillna(0.0) - rf.fillna(0.0) - SYNTHETIC_2X_FEE / 252.0
+    sso_ret.iloc[0] = 0.0
+    broad_2x = 100.0 * (1.0 + sso_ret).cumprod()
+
     close = pd.DataFrame(np.nan, index=index, columns=list(ALL_SYMBOLS), dtype=float)
     close.index.name = "date"
     close[etf("broad_index")] = broad_index
     close[etf("short_bond")] = short_bond
+    close[leveraged_etf("broad_index_2x")] = broad_2x
     close[ref("yield_3m")] = irx.ffill(limit=5)
     close[ref("yield_10y")] = tnx.ffill(limit=5)
     close[ref("vix")] = vix.ffill(limit=5)
@@ -188,6 +200,44 @@ def cross_check(deep_dir: Path = DEEP_DIR) -> dict:
     }
 
 
+def synthetic_2x_cross_check(panel_visible: dict[str, pd.DataFrame]) -> dict:
+    """Compare synthetic 2x SPY (2*r_SPY - rf - 0.9%/252) against real SSO over 2006-07-03..2023-12-31."""
+    close = panel_visible["close"]
+    spy_col = etf("broad_index")
+    sso_col = leveraged_etf("broad_index_2x")
+    irx_col = ref("yield_3m")
+
+    # Compute returns and previous-day ^IRX on the full visible history before slicing the window.
+    spy_ret = close[spy_col].pct_change(fill_method=None)
+    sso_ret_real = close[sso_col].pct_change(fill_method=None)
+    irx_prev = close[irx_col].ffill().shift(1)
+    rf = (1.0 + irx_prev / 100.0) ** (1.0 / 252.0) - 1.0
+    sso_ret_syn = 2.0 * spy_ret - rf - SYNTHETIC_2X_FEE / 252.0
+
+    start, end = CROSS_CHECK_2X_PERIOD
+    mask = (close.index >= start) & (close.index <= end)
+    df = pd.DataFrame({
+        "syn": sso_ret_syn.loc[mask],
+        "real": sso_ret_real.loc[mask],
+    }).dropna()
+    if len(df) < 2:
+        raise ValueError("insufficient overlapping SPY/SSO/^IRX data for 2x cross-check")
+
+    syn_eq = 100.0 * (1.0 + df["syn"]).cumprod()
+    real_eq = 100.0 * (1.0 + df["real"]).cumprod()
+    synthetic_cagr = _cagr(syn_eq)
+    real_cagr = _cagr(real_eq)
+    gap = synthetic_cagr - real_cagr
+    corr = float(df["syn"].corr(df["real"]))
+    return {
+        "synthetic_cagr": synthetic_cagr,
+        "real_cagr": real_cagr,
+        "gap": gap,
+        "corr": corr,
+        "ok": bool(abs(gap) <= MAX_2X_GAP and corr >= MIN_2X_CORR),
+    }
+
+
 def files_sha1(deep_dir: Path = DEEP_DIR) -> str:
     """SHA-1 over the deep-history CSV files in deterministic filename order."""
     deep_dir = Path(deep_dir)
@@ -208,7 +258,7 @@ def snapshot(deep_dir: Path = DEEP_DIR, out_dir: Path = SNAPSHOT_DIR) -> Path:
     stamp, pkl = out_dir / "version.json", out_dir / "panel.pkl"
     if pkl.exists() and stamp.exists():
         meta = json.loads(stamp.read_text(encoding="utf-8"))
-        if meta.get("files_sha1") == sha1:
+        if meta.get("files_sha1") == sha1 and meta.get("panel_version") == PANEL_VERSION:
             return out_dir
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -216,7 +266,14 @@ def snapshot(deep_dir: Path = DEEP_DIR, out_dir: Path = SNAPSHOT_DIR) -> Path:
     with pkl.open("wb") as f:
         pickle.dump(panel, f, protocol=4)
     stamp.write_text(
-        json.dumps({"files_sha1": sha1, "cross_check": cross_check(deep_dir)}, indent=2),
+        json.dumps(
+            {
+                "files_sha1": sha1,
+                "panel_version": PANEL_VERSION,
+                "cross_check": cross_check(deep_dir),
+            },
+            indent=2,
+        ),
         encoding="utf-8",
     )
     return out_dir

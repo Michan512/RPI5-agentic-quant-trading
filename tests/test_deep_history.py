@@ -18,7 +18,7 @@ from research.data import deep_history
 from research.strategies.trend import Trend
 from research.trials import log as trial_log
 from shared.strategy import PriceView, Strategy
-from shared.universe import ETFS, etf, ref
+from shared.universe import ETFS, etf, leveraged_etf, ref
 from tests.test_agent import fake_run_job, free_ledger, metrics, proposal
 
 import inspect
@@ -78,10 +78,19 @@ class TestDeepHistory(unittest.TestCase):
         tbill = close.loc["1962-01-01":"2005-12-31", etf("short_bond")]
         self.assertAlmostEqual(_cagr(tbill), 0.05, delta=0.001)
 
-        listed = {etf("broad_index"), etf("short_bond")}
+        listed = {etf("broad_index"), etf("short_bond"), leveraged_etf("broad_index_2x")}
         for ticker in ETFS:
             if ticker not in listed:
                 self.assertTrue(close[ticker].isna().all(), ticker)
+
+        sso_col = leveraged_etf("broad_index_2x")
+        self.assertAlmostEqual(close[sso_col].iloc[0], 100.0)
+        r_broad = close[etf("broad_index")].pct_change(fill_method=None)
+        rf = close[etf("short_bond")].pct_change(fill_method=None)
+        r_sso = close[sso_col].pct_change(fill_method=None)
+        expected_sso = 2.0 * r_broad - rf - deep_history.SYNTHETIC_2X_FEE / 252.0
+        sl = slice("1962-01-01", "1987-12-31")
+        pd.testing.assert_series_equal(r_sso.loc[sl], expected_sso.loc[sl], check_names=False, atol=1e-12)
 
         vix = close[ref("vix")]
         self.assertTrue(vix.loc[vix.index < "1990-01-01"].isna().all())
@@ -97,6 +106,57 @@ class TestDeepHistory(unittest.TestCase):
             _write_synthetic_deep(d, tr_extra_annual=0.01)
             cc_bad = deep_history.cross_check(d)
             self.assertFalse(cc_bad["ok"])
+
+    def test_snapshot_rebuilds_on_panel_version_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "raw"
+            out = Path(tmp) / "snap"
+            d.mkdir()
+            _write_synthetic_deep(d)
+            deep_history.snapshot(d, out)
+            ver_path = out / "version.json"
+            meta = json.loads(ver_path.read_text(encoding="utf-8"))
+            self.assertEqual(meta["panel_version"], deep_history.PANEL_VERSION)
+
+            with mock.patch.object(deep_history, "build_panel", wraps=deep_history.build_panel) as bp:
+                deep_history.snapshot(d, out)
+                bp.assert_not_called()
+
+            meta["panel_version"] = deep_history.PANEL_VERSION - 1
+            ver_path.write_text(json.dumps(meta), encoding="utf-8")
+            with mock.patch.object(deep_history, "build_panel", wraps=deep_history.build_panel) as bp:
+                deep_history.snapshot(d, out)
+                bp.assert_called_once()
+            meta_after = json.loads(ver_path.read_text(encoding="utf-8"))
+            self.assertEqual(meta_after["panel_version"], deep_history.PANEL_VERSION)
+
+    def test_synthetic_2x_cross_check_pass_and_fail(self):
+        dates = pd.bdate_range("2006-06-01", "2023-12-31")
+        rng = np.random.default_rng(7)
+        spy_ret = pd.Series(rng.normal(0.0004, 0.01, len(dates)), index=dates)
+        spy_ret.iloc[0] = 0.0
+        irx = pd.Series(3.0, index=dates)
+        rf = (1.0 + irx.shift(1) / 100.0) ** (1.0 / 252.0) - 1.0
+        sso_ret = (2.0 * spy_ret - rf - deep_history.SYNTHETIC_2X_FEE / 252.0).fillna(0.0)
+
+        def make_panel(sso_r):
+            close = pd.DataFrame({
+                etf("broad_index"): 100.0 * (1.0 + spy_ret).cumprod(),
+                leveraged_etf("broad_index_2x"): 100.0 * (1.0 + sso_r).cumprod(),
+                ref("yield_3m"): irx,
+            }, index=dates)
+            return {"close": close}
+
+        ok_cc = deep_history.synthetic_2x_cross_check(make_panel(sso_ret))
+        self.assertTrue(ok_cc["ok"], ok_cc)
+        self.assertAlmostEqual(ok_cc["gap"], 0.0, delta=1e-9)
+        self.assertAlmostEqual(ok_cc["corr"], 1.0, delta=1e-9)
+
+        bad_gap = deep_history.synthetic_2x_cross_check(make_panel(sso_ret + 0.02 / 252.0))
+        self.assertFalse(bad_gap["ok"], bad_gap)
+
+        bad_corr = deep_history.synthetic_2x_cross_check(make_panel(-sso_ret))
+        self.assertFalse(bad_corr["ok"], bad_corr)
 
     def test_drawdown_episodes(self):
         idx = pd.bdate_range("2020-01-01", periods=7)

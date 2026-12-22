@@ -66,6 +66,13 @@ Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (op
 
 ## History
 
+### 2026-12-22 (session 18e): trial 42, vol-managed SPY with up to 1.5x via SSO, failed
+- Owner: discuss part A with Opus 5.6 (high) and Gemini 4 Carbon (high), then implement and test once they agree; this answered the question about SSO under a 50% cap and 1.5x exposure, and is quoted in `shared/limits.py`. Round 1: both CHANGES (15 points, all accepted except monthly rebalancing, replaced by Carbon's weekly 0.25 band); round 2: both AGREE. Plan `research/trials/vol_managed_lev_plan.md` committed before data.
+- Built by Gemini Helium, reviewed: SSO added as `LEVERAGED_ETF_ROLES`/`leveraged_etf()`, not in `ETF_ROLES`; `MAX_WEIGHT_LEVERAGED_ETF = 0.50`; agents blocked (static check + unlogged send-back, with tests); deep history has a synthetic 2x series (`PANEL_VERSION = 2`) and `synthetic_2x_cross_check`. 344 tests OK; benchmark and ETF-round figures unchanged. SSO fetched alone (2006-06-21 on). The split-jump scan read the whole SSO file, 2024+ included; it printed only the five largest moves (all 2006-2020).
+- **Result: FAIL (trial 42).** Validation +8.7%/yr vs SPY +12.1% (2020: +3.1% vs +18.5%, it stayed low through the rebound); research +9.7% vs +8.7%, but only +0.3%/yr over its own 1x version at three times the turnover. 2x cross-check failed (+0.73%/yr gap), so the deep result is unverified (it ties buy-and-hold anyway). Lessons in `research/trials/daily_review.md`.
+- Not for paper or live (list in the report). SSO stays in the universe for research; the next `live-v*` release would make the Pi need an SSO price (its update fetches new symbols first).
+- Global tooling: `~/.claude/scripts/gemini_exec.py` takes `--model` (used for Carbon).
+
 ### 2026-12-22 (session 18d): daily strategies reviewed; agent brief updated
 - Owner: back to daily strategies; analyse why trials 1-31 failed and improve. Review `research/trials/daily_review.md` (Gemini 4 Neon: CHANGES, 8 of 8 accepted). Main findings: stock rules rode the hindsight universe; 23 ETF timing rules had a median excess of 0.0%/yr in research and −5.4%/yr in validation (3 of 23 beat SPY in both, by ≤1.3 points), cut falls mostly in 2008, and couldn't turn a better Sharpe into a higher return without leverage. Deep history 1962-2005 shows a small real risk-adjusted edge for the best ones.
 - Done: the agent's SPY-timing brief (`knowledge.FOCUS_TEXT`) now carries the lessons (no more exit reshaping; bonds failed in 2022; holding bonds/cash lags in rising markets; only harness-computed comparisons), with nothing about the holdout.

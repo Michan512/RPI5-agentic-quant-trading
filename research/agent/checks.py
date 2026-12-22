@@ -29,6 +29,8 @@ SHARED_SUBMODULES = {"strategy", "universe", "limits", "positions"}
 BANNED_NAMES = {"open", "eval", "exec", "compile", "__import__", "getattr", "setattr", "delattr",
                 "globals", "locals", "vars", "input", "breakpoint", "help", "exit", "quit", "print",
                 "memoryview", "type", "__builtins__", "dir"}
+BANNED_LEVERAGED_NAMES = {"leveraged_etf", "is_leveraged_etf", "LEVERAGED_ETF_ROLES", "LEVERAGED_ETFS"}
+LEVERAGED_MSG = "leveraged ETFs are off limits for agent strategies (owner, 2026-12-22)"
 BANNED_ATTR_PREFIXES = ("read_", "to_csv", "to_pickle", "to_parquet", "to_excel", "to_json", "to_hdf",
                         "to_sql", "to_feather", "to_clipboard", "to_html", "to_latex", "to_markdown",
                         "to_stata", "to_xml", "to_orc")
@@ -88,15 +90,22 @@ def check_source(src: str) -> CheckResult:
                     p.append(f"line {node.lineno}: import {a.name} is not allowed "
                              f"(allowed: {', '.join(sorted(ALLOWED_IMPORTS))})")
         elif isinstance(node, ast.ImportFrom):
+            for a in node.names:
+                if a.name in BANNED_LEVERAGED_NAMES:
+                    p.append(f"line {node.lineno}: {LEVERAGED_MSG}")
             if node.module == "shared" and not node.level and {a.name for a in node.names} <= SHARED_SUBMODULES:
                 continue
             if node.level or (node.module or "") not in ALLOWED_IMPORTS:
                 p.append(f"line {node.lineno}: from {node.module} import ... is not allowed")
         elif isinstance(node, ast.Name) and node.id in BANNED_NAMES:
             p.append(f"line {node.lineno}: {node.id} is not allowed")
+        elif isinstance(node, ast.Name) and node.id in BANNED_LEVERAGED_NAMES:
+            p.append(f"line {node.lineno}: {LEVERAGED_MSG}")
         elif isinstance(node, ast.Attribute):
             a = node.attr
-            if a.startswith("__") and a != "__init__":
+            if a in BANNED_LEVERAGED_NAMES:
+                p.append(f"line {node.lineno}: {LEVERAGED_MSG}")
+            elif a.startswith("__") and a != "__init__":
                 p.append(f"line {node.lineno}: dunder attribute .{a} is not allowed")
             elif a.startswith("_") and not (isinstance(node.value, ast.Name) and node.value.id == "self"):
                 p.append(f"line {node.lineno}: private attribute .{a} is not allowed")

@@ -263,6 +263,49 @@ class EtfOnly(unittest.TestCase):
         self.assertEqual((o.attempts, len(logged)), (1, 1))
 
 
+class NoLeveraged(unittest.TestCase):
+    """Owner 2026-12-22: leveraged ETFs are off limits for agent strategies (always on)."""
+    RES = {"research": metrics(0.12, -0.3), "validation": metrics(0.15, -0.2)}
+    NAMES = ("leveraged_etf", "is_leveraged_etf", "LEVERAGED_ETF_ROLES", "LEVERAGED_ETFS")
+
+    def test_static_checks_reject_leveraged_names(self):
+        from research.agent.checks import LEVERAGED_MSG
+        for name in self.NAMES:
+            cases = {
+                "import": GOOD.replace("from shared.universe import", f"from shared.universe import {name},"),
+                "name": GOOD.replace('        index = etf("broad_index")', f'        _x = {name}\n        index = etf("broad_index")'),
+                "attr": GOOD.replace('        index = etf("broad_index")', f'        _x = universe.{name}\n        index = etf("broad_index")'),
+            }
+            for kind, src in cases.items():
+                with self.subTest(name=name, kind=kind):
+                    res = check_source(src)
+                    self.assertFalse(res.ok)
+                    self.assertTrue(any(LEVERAGED_MSG in prob for prob in res.problems), res.problems)
+
+    def test_holding_leveraged_is_sent_back_unlogged(self):
+        from research.agent.session import NO_LEVERAGED
+        base = fake_run_job({"vol_target_test": self.RES})
+        runs = []
+
+        def run_job(mode, src, data_dir, extra=None, **kw):
+            r = base(mode, src, data_dir, extra)
+            r["avg_weights"] = {"research": {"SSO": 0.2, "SPY": 0.8} if not runs else {"SPY": 0.7}}
+            runs.append(1)
+            return r
+
+        logged = []
+        client = ScriptedClient(RESEARCHER, free_ledger(), [proposal(GOOD), proposal(GOOD), "lesson"])
+        s = Session(client, SessionBudget(iterations=1, fix_attempts=1), data_dir=Path("."),
+                    run_job=run_job, log_trial=lambda **kw: logged.append(kw) or 7)
+        with mock.patch.object(Session, "_report"):
+            (o,) = s.run()
+        self.assertEqual(len(runs), 2)
+        fix = client.calls[1][1].split("YOUR PREVIOUS ANSWER")[1]
+        self.assertIn(NO_LEVERAGED, fix)
+        self.assertNotIn("CAGR", fix)                              # no results shown from the leveraged run
+        self.assertEqual(len(logged), 1)                           # only the clean run is a trial
+
+
 class ResearchFocus(unittest.TestCase):
     """Owner 2026-12-02: sessions research SPY timing (config.RESEARCH_FOCUS)."""
 

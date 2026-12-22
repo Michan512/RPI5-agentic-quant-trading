@@ -57,7 +57,14 @@ SECTOR_ETFS: tuple[str, ...] = (
     "XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "XLI", "XLB", "XLU",
 )
 
-ETFS: tuple[str, ...] = tuple(ETF_ROLES.values()) + SECTOR_ETFS
+# Leveraged ETFs: research-only exception (owner-approved 2026-12-22).
+# Not in ETF_ROLES so agent briefs and broad-ETF helpers do not expose them.
+LEVERAGED_ETF_ROLES: dict[str, str] = {
+    "broad_index_2x": "SSO",    # 2x S&P 500, ProShares, trading since June 2006; owner-approved 2026-12-22 for research only
+}
+LEVERAGED_ETFS: tuple[str, ...] = tuple(LEVERAGED_ETF_ROLES.values())
+
+ETFS: tuple[str, ...] = tuple(ETF_ROLES.values()) + SECTOR_ETFS + LEVERAGED_ETFS
 
 # Tradable = stocks + ETFs.
 TRADABLE: tuple[str, ...] = STOCKS + ETFS
@@ -106,6 +113,15 @@ def is_stock(ticker: str) -> bool:
 
 def is_sector_etf(ticker: str) -> bool:
     return ticker in SECTOR_ETFS
+
+
+def leveraged_etf(role: str) -> str:
+    """Return the ticker for a leveraged ETF role, e.g. leveraged_etf('broad_index_2x') -> 'SSO'."""
+    return LEVERAGED_ETF_ROLES[role]
+
+
+def is_leveraged_etf(ticker: str) -> bool:
+    return ticker in LEVERAGED_ETFS
 
 
 def etfs(*roles: str) -> list[str]:

@@ -73,3 +73,32 @@ One pre-registered rule, `spy_vol_managed_lev`:
 ## Verification
 Run the trial through the normal screen (research + validation), log it whatever happens, write its deep-history result into the
 report, and compare it with vol_target_15 (trial 8, the same rule capped at 1x) to see what the leverage added.
+
+## Result of part A (2026-12-22): trial 42 `spy_vol_managed_lev` FAILED
+
+Panel: Claude Opus 5.6 (high) and Gemini 4 Carbon (high); round 1 both CHANGES, round 2 both AGREE. Plan committed before data
+(`vol_managed_lev_plan.md`); code by Gemini Helium, reviewed; 344 tests pass; adding SSO changed no earlier figure. Report:
+`vol_managed_lev.md`.
+
+| | Rule | SPY | Cap 1.0x control | Constant-E control |
+|---|---:|---:|---:|---:|
+| Research 2007-2019 CAGR / worst fall | +9.7% / −37.4% | +8.7% / −55.2% | +9.4% / −36.7% | +9.3% / −61.7% |
+| Validation 2020-2023 | +8.7% / −25.8% | +12.1% / −33.7% | +8.8% / −23.3% | +12.2% / −34.5% |
+| Deep 1962-2005 (unverified) | +10.2% / −47.0% | +10.2% / −47.4% | +9.6% / −44.9% | +10.7% / −55.6% |
+
+**What it shows (research period for the digging; validation as yes/no):**
+- Leverage added almost nothing. In research the rule beat its own 1x version by only 0.3%/yr, with three times the turnover
+  (278% vs 88%, near the 300% cap) and a lower Sharpe (0.64 vs 0.71). It spent 44% of the time at 1.5x.
+- Calm-then-crash years cost it, as feared: 2015 −9.2 points vs SPY (1.5x into August), 2011 −4.1. Calm bull years paid
+  (2017 +10.9, 2010 +4.0, 2013 +3.9). Net: about a wash.
+- Validation: the timing itself cost about 3.5%/yr. The constant-exposure control (1.03x) matched SPY; the rule made 8.7%.
+  The loss is 2020 (−15.5 points): it cut to 0.25x by 20 March, correctly, but volatility stayed high, so it was back to
+  only 0.5x by late May and missed the rebound. Lesson 31's "V-shaped crash" problem again, from the volatility side.
+- The 2x cross-check failed (the formula ran 0.73%/yr above real SSO, limit 0.5%; correlation 0.995), so the deep result is
+  unverified; even taken as is, it ties buy-and-hold with a lower Sharpe.
+- This matches published out-of-sample work that found volatility-managed portfolios rarely beat holding the market once
+  they can't use hindsight (Cederburg et al., 2020).
+
+**Overall lesson for daily rules:** on SPY, any rule that cuts exposure after a fall and adds it back only after things calm
+down misses V-shaped rebounds. Leverage in calm times doesn't pay for that. Trend, stop, credit, VIX and volatility
+signals all share this lag. Since 2026-12-22 the agent brief says not to reshape exit signals.
