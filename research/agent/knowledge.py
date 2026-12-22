@@ -115,6 +115,13 @@ live (a full exit takes about 4 days), and costs on every trade. Past timing rul
 vol_target_15) cut the worst falls but lagged buy-and-hold in validation: the bar is to beat plain
 buy-and-hold after costs, not just to fall less. These ideas will likely count as one idea family
 (at most 2 holdout attempts a quarter), so propose only timing rules you actually believe in.
+LESSONS FROM 21 PAST TIMING TRIALS (2026-12-22): most were variants of one idea, a trend or stop exit, and
+reshaping that exit signal is exhausted: do not propose another. They avoided 2008 but not the fast 2020 crash
+and rebound, and the validation years hold no slow bear market. In 2022 bonds fell with stocks, so moving into
+bonds did not protect. Holding bonds or cash part of the time drags return below buy-and-hold in long rising
+markets, which is why most of them lagged it. A rule must stay fully in stocks while markets rise. The harness
+compares each rule only with buy-and-hold, the logged benchmarks and the 1962-2005 deep history; it runs no
+custom control, so claim nothing that needs one.
 """,
 }
 

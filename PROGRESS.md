@@ -66,6 +66,11 @@ Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (op
 
 ## History
 
+### 2026-12-22 (session 18d): daily strategies reviewed; agent brief updated
+- Owner: back to daily strategies; analyse why trials 1-31 failed and improve. Review `research/trials/daily_review.md` (Gemini 4 Neon: CHANGES, 8 of 8 accepted). Main findings: stock rules rode the hindsight universe; 23 ETF timing rules had a median excess of 0.0%/yr in research and −5.4%/yr in validation (3 of 23 beat SPY in both, by ≤1.3 points), cut falls mostly in 2008, and couldn't turn a better Sharpe into a higher return without leverage. Deep history 1962-2005 shows a small real risk-adjusted edge for the best ones.
+- Done: the agent's SPY-timing brief (`knowledge.FOCUS_TEXT`) now carries the lessons (no more exit reshaping; bonds failed in 2022; holding bonds/cash lags in rising markets; only harness-computed comparisons), with nothing about the holdout.
+- **Waiting for the owner:** part A, a vol-managed SPY rule with up to 1.5x exposure through SSO (needs SSO under a new 50% cap in `shared/limits.py`, 1.5x accepted, deep-history 2x series built and cross-checked; not safe live until halts allow risk-reducing orders); and whether a deep-history pre-gate check should exist.
+
 ### 2026-12-22 (session 18c): round 5 (long and short) failed (trial 41)
 - Owner: day trading includes short selling; plan a short round. Plan `research/intraday/IN_PLAY_R5_PLAN.md`, reviewed by Gemini 4 Neon twice (6 + 3 changes, all accepted), committed before data; spec reviewed (8 changes, all accepted); code by Gemini Helium, reviewed, tests + holdout lock OK. 2,222 extra 09:52 quotes fetched on the Pi (28 min), checksums identical.
 - Shorting facts checked: Alpaca shorts only easy-to-borrow stocks ($0 borrow fee), needs $2,000 equity and a margin account; Rule 201; FINRA replaced the $25k day-trader rule from 2026-06-04 but brokers may switch later (Alpaca's status unknown: **check before any paper trading**).
