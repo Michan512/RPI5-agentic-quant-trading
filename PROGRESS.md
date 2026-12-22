@@ -26,6 +26,8 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 
 ## Next step
 
+**Night 2026-12-22/23: D3 recovery leverage FAILED at design (row 53); data meeting (Gemini Neon + Carbon) -> D4 "Clean SPY" proxy PASSED all 7 design kill tests (row 54).** D4 = cap-weighted US large caps minus weak profitability, fast asset growth and heavy net issuance (Ken French 1963-2005: 11.4%/yr vs market 10.7%, smaller falls). Not tradable yet: the stock test needs pre-2016 survivorship-free stock prices + point-in-time fundamentals. **Owner decisions needed:** (1) does your university give WRDS access (CRSP + Compustat)? research backtests only, live stays on free SEC EDGAR + Alpaca; (2) if not, OK to buy a one-off data download (not a subscription)? (3) OK to put your contact email in the SEC EDGAR User-Agent (SEC requires one) for free fundamentals? Then: freeze a stock-level plan (buffer, lot-age/CGT rules, EDGAR vs Compustat parity audit) before reading any stock data, and run once on 2007-2019 / 2020-2023. Details: `research/design_round3/`, lessons in `research/trials/daily_review.md`.
+
 **Design round (2026-12-22): both designs failed on pre-2006 data (design rows 49-52), no 2007-2023 run spent.** Research meeting (Neon + two Opus colleagues) -> `research/design_round/PLAN.md`: D1 return stacking missed the market by 0.002%/yr over 1981-2005 (otherwise passed, much smaller falls); D2 neural tilt lost to plain momentum and its linear twin. Lessons in `research/trials/daily_review.md`. Reserve idea: leverage only in recoveries (split vote).
 
 **Stock selection failed (trials 47 B, 48 A; 2026-12-22).** B: research +12.0% vs SPY +14.5%, validation +8.7% vs +12.0% (smaller falls, too little return). A (XGBoost): research −4.1%, validation +14.8% but worst fall −40.7% vs −33.8% and turnover 427-522%; IC −0.024. Report `research/stocks/results.md`, lessons in `research/trials/daily_review.md`. Per the plan, no variants on 2016-2023. Owner to choose the next direction (see the 18h history entry).
@@ -69,6 +71,11 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-23 (session 18j, owner asleep, full control): D3 failed, data meeting, D4 passed design
+- Owner: "go with 1 and 2 ... gemini should be available now so use that, also think about ... what type of data and what type of investment is most suitable". D3 plan Neon-reviewed twice (6 + 3 changes, all accepted), built by Helium, failed kill tests 1-3 (row 53). One unit test tolerance relaxed (weekly null vs daily simulator differ by ~5e-6 CAGR; explained in the test).
+- Data meeting with Gemini Neon + Carbon (clean folder, self-contained brief; Carbon and Neon timed out once each under concurrent load and were retried). Both ranked "Clean SPY" first and said wait for pre-2016 data.
+- D4 plan Neon-reviewed twice (7 + 3 changes, all accepted), built by Helium (planner fixed NI block/column aliases "Value Weighted Returns -- Monthly", "< 0", "ZERO" and one test fixture), passed all kill tests (row 54). 447 tests pass.
 
 ### 2026-12-22 (session 18i): research meeting, two designs, both failed at design (rows 49-52)
 - Owner: keep researching, get ideas from other agents, neural networks allowed. Round 1: 3 ideas each from Neon (it reviewed the brief instead), two Opus colleagues and the planner; round 2: swap and rank. MISTAKES #22: the first brief pointed the Opus colleagues at a file naming holdout outcomes (reworded later so the agent prompt guard test passes).

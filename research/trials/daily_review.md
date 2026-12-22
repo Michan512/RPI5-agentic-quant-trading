@@ -165,3 +165,23 @@ so no 2007-2023 run was spent.**
   or over momentum, and neither beat the random-portfolio 95th percentile. Report `research/design_round/nn_tilt_design.md`.
 - Lessons: leverage through a 2x ETF costs ~1.6%/yr over bills, which eats most of what a diversifying sleeve earns outside the
   1970s; a small network on 13 monthly assets has too little independent data to beat a simple sort (its IC was no higher).
+
+## Night of 2026-12-22/23: recovery leverage (D3, failed) and a data meeting -> "Clean SPY" proxy (D4, passed design)
+
+- **D3, leverage only in recoveries** (`research/design_round2/`, design row 53): 1.5x (50% SSO) only after a >= 20% fall from the
+  2-year high once back above the 200-day average; Ken French daily 1927-2005 + S&P 1962-2005. Failed kill tests 1-3: lost to the
+  market 1927-1949 (4.9% vs 5.4%; the 1930s bear-market rallies), slightly deeper worst falls (e.g. -52.0% vs -49.2% 1980-2005),
+  Sharpe below plain trend leverage. After 1950 it added ~1%/yr, but the plan was fixed and nothing is tuned.
+- **Data meeting** (Gemini Neon + Carbon, clean context; `research/design_round3/MEETING.md`): the right data is slow, point-in-time
+  fundamentals (profitability, asset growth, net share issuance; later insider buying); the right investment is cap-weighted US
+  large caps, annual rebalancing, > 12-month holds (Australian CGT discount). Drop leverage. The binding constraint is data:
+  survivorship-free stock prices here start in 2016, so the next stock trial waits for pre-2016 data.
+- **D4 "Clean SPY" proxy** (design row 54): 1/3 each of large-cap high-profitability, large-cap low-asset-growth and low-net-issuance
+  Ken French portfolios, cap-weighted, June resets, 1963-2005. **Passed all 7 kill tests**: 11.43%/yr vs market 10.67% and large-cap
+  universe 10.53%, ahead in all three sub-periods, worst fall -42.5% vs -46.5% (1992-2005: -30% vs -45%), above all 1,000 random
+  exclusions, junk mirror -1.6%/yr, every sleeve beats its own universe, survives 3x costs. Caveat: these anomalies were found on
+  roughly this data, so this is necessary, not sufficient; only a stock-level 2007-2023 test can show they survived publication.
+- Lesson: after 50+ price-only failures, the first design that passes uses information prices don't contain. Effort should now
+  go into data (pre-2016 stock prices + point-in-time fundamentals), not more rules on prices.
+- Side note: `research/data/french_style.py` (D2) weighted its IWM proxy with `cap.shift(1)`, a one-month double lag (French rows
+  already hold beginning-of-month caps, confirmed again by D4's timing assertion). D2 failed on other grounds; not re-run.
