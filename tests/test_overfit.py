@@ -1,4 +1,5 @@
 import unittest
+from unittest import mock
 
 import numpy as np
 import pandas as pd
@@ -61,6 +62,19 @@ class CSCV(unittest.TestCase):
         gappy.iloc[5, 0] = np.nan
         with self.assertRaises(ValueError):
             O.cscv(gappy, n_blocks=8)
+
+
+class SkippedKinds(unittest.TestCase):
+    def test_design_rows_are_not_part_of_pbo(self):
+        from research import run_overfit as RO
+
+        trial = {"trial_id": 1, "strategy": "sector_design_R1", "class": "research.sector_design.R1",
+                 "results": {}, "code_version": {"strategy_source_sha256": "x"}, "extra": {"kind": "design"}}
+        panel = {"close": pd.DataFrame({"SPY": [1.0, 1.1]}, index=pd.bdate_range("2010-01-04", periods=2))}
+        with mock.patch.object(RO, "read_trials", return_value=[trial]):
+            got, _, problems = RO.collect(panel=panel)
+        self.assertEqual(got, {})
+        self.assertIn("design-set candidate", problems[0])
 
 
 if __name__ == "__main__":

@@ -430,6 +430,22 @@ class LuckLine(unittest.TestCase):
             self.assertIn("unavailable: RuntimeError: docker down", Session._luck_line())
 
 
+class DesignRows(unittest.TestCase):
+    def test_design_candidates_are_tagged_in_the_history(self):
+        from research.agent import knowledge
+
+        trial = {"trial_id": 7, "strategy": "sector_design_R1", "author": "human", "results": {},
+                 "idea": "x", "extra": {"kind": "design"}}
+        bench = {p: {n: metrics(0.1) for n in knowledge.BENCH_NAMES} for p in ("research", "validation")}
+        with mock.patch.object(knowledge, "read_trials", return_value=[trial]), \
+             mock.patch.object(knowledge, "benchmarks", return_value=bench), \
+             mock.patch.object(knowledge, "_deep_benchmarks", return_value=None), \
+             mock.patch.object(knowledge, "capped_families", return_value=[]):
+            text = knowledge.research_state()
+        self.assertIn("#7 sector_design_R1 (human) [design-set candidate, pre-2006 data; "
+                      "no 2007-2023 results]", text)
+
+
 class TempState(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

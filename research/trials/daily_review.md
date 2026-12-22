@@ -102,3 +102,27 @@ Panel: Claude Opus 5.6 (high) and Gemini 4 Carbon (high); round 1 both CHANGES, 
 **Overall lesson for daily rules:** on SPY, any rule that cuts exposure after a fall and adds it back only after things calm
 down misses V-shaped rebounds. Leverage in calm times doesn't pay for that. Trend, stop, credit, VIX and volatility
 signals all share this lag. Since 2026-12-22 the agent brief says not to reshape exit signals.
+
+## Change of direction (2026-12-22): designed on pre-2006 data, trial 45 FAILED
+
+Owner: "keep thinking and figure a way out ... change the direction if you want". Panel: Claude Opus 5.6 and Gemini Carbon
+(round 1), then two independent Opus 5.6 reviewers after Gemini's quota ran out (owner: "use opus as the second reviewer").
+Leveraged trend was rejected (its 2007-2023 failure was predictable from trend_sma200); stacking SSO with Treasuries was
+dropped (passive 2020-2023 prices already showed ~8%/yr vs SPY 12%). The surviving arm: industry momentum, always 100% in
+4 of the 9 sector ETFs, **designed on Ken French data 1927-2005** that no trial had touched (plan `sector_rotation_plan.md`,
+design `sector_design.md`, trial `sector_rotation.md`). Design rows are trials 43-44 (`kind: design`).
+
+| | Rule (R1, 12-1 momentum, top 4) | Equal-weight 9 sectors | Market / SPY |
+|---|---:|---:|---:|
+| Design 1927-2005 | +12.6%/yr, −74.6%, Sharpe 0.75 | – | +10.0%, −83.7%, 0.60 |
+| Research 2007-2019 | +8.1%, −48.4% | +8.8%, −53.5% | +8.7%, −55.2% |
+| Validation 2020-2023 | +11.4%, −33.5% | +11.5%, −36.7% | +12.1%, −33.7% |
+
+**Lesson:** an edge of +2.6%/yr that held in both halves of 1927-2005 was gone in 2007-2019 (−0.7%/yr against simply holding
+the 9 sectors). Industry momentum is known to have weakened after 2000; with only 9 broad sectors there is little spread to
+rank. The 2022 result (+4.4% vs SPY −18.2%) shows the rotation can help in a slow, sector-led bear market, but not enough to
+lift the whole period. Equal-weight sectors themselves track SPY closely, so sector ETFs give little room to beat it.
+
+**Where this leaves daily rules (both Opus reviewers' stopping rule, agreed before results):** the one candidate designed on
+untouched data failed on 2007-2023, so more SPY/ETF rules tested on 2007-2023 would add little evidence. Honest options are in
+PROGRESS.md.

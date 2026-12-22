@@ -253,7 +253,9 @@ def research_state(max_trials: int = 60) -> str:
     for t in trials[-max_trials:]:
         r = t.get("results", {})
         res = "; ".join(f"{p} {_fmt(r[p])}" for p in PERIODS if p in r)
-        tag = " [day trading on 1-minute bars, 2016-2023]" if (t.get("extra") or {}).get("kind") == "intraday" else ""
+        kind = (t.get("extra") or {}).get("kind")
+        tag = {"intraday": " [day trading on 1-minute bars, 2016-2023]",
+               "design": " [design-set candidate, pre-2006 data; no 2007-2023 results]"}.get(kind, "")
         lines.append(f"#{t['trial_id']} {t['strategy']} ({t.get('author', 'human')}){tag}: {res}")
         deep_line = (t.get("extra") or {}).get("deep_line")
         if deep_line:

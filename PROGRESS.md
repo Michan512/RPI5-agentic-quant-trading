@@ -66,6 +66,13 @@ Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (op
 
 ## History
 
+### 2026-12-22 (session 18f): change of direction; sector momentum designed on 1927-2005 failed (trials 43-45)
+- Owner: "keep thinking and figure a way out ... change the direction ... machine learning model or whatever". Panel round 1 (Opus 5.6 + Gemini Carbon) rejected leveraged trend; Opus proposed SSO + Treasury stacking, Carbon sector rotation designed on Ken French data. Gemini then ran out of quota (Carbon, Neon and Helium share it); owner: "use opus as the second reviewer, keep going". Second Opus: 7 changes, all accepted; stacking dropped (2020-2023 passive prices ~8%/yr vs SPY 12%). Using pre-2006 data to *choose* a rule is read from the owner's message (an inference; it never enters results or gates).
+- Plan `research/trials/sector_rotation_plan.md` committed before data. Code by Sonnet 5.6 (Helium out of quota), reviewed; R2 given its own class (`SectorRotationBuffer`) so PBO rebuilds it right. Ken French files saved trimmed to 1926-07..2005-12 (`research/data/raw/french/`, gitignored). Checks passed: sector mix vs market corr 0.9996, gap +0.03%/yr.
+- Design 1927-2005: R1 +12.6%/yr vs market +10.0%, both halves, shallower worst fall; selected (trials 43-44, `kind: design`, no results).
+- **Trial 45 sector_rotation_mom FAILED**: research +8.1% vs SPY +8.7%, validation +11.4% vs +12.1%; equal-weight sectors made +8.8% / +11.5%. The pre-2006 momentum edge didn't survive. Lessons in `research/trials/daily_review.md`.
+- Agent history tags design rows; `run_overfit` skips them.
+
 ### 2026-12-22 (session 18e): trial 42, vol-managed SPY with up to 1.5x via SSO, failed
 - Owner: discuss part A with Opus 5.6 (high) and Gemini 4 Carbon (high), then implement and test once they agree; this answered the question about SSO under a 50% cap and 1.5x exposure, and is quoted in `shared/limits.py`. Round 1: both CHANGES (15 points, all accepted except monthly rebalancing, replaced by Carbon's weekly 0.25 band); round 2: both AGREE. Plan `research/trials/vol_managed_lev_plan.md` committed before data.
 - Built by Gemini Helium, reviewed: SSO added as `LEVERAGED_ETF_ROLES`/`leveraged_etf()`, not in `ETF_ROLES`; `MAX_WEIGHT_LEVERAGED_ETF = 0.50`; agents blocked (static check + unlogged send-back, with tests); deep history has a synthetic 2x series (`PANEL_VERSION = 2`) and `synthetic_2x_cross_check`. 344 tests OK; benchmark and ETF-round figures unchanged. SSO fetched alone (2006-06-21 on). The split-jump scan read the whole SSO file, 2024+ included; it printed only the five largest moves (all 2006-2020).
