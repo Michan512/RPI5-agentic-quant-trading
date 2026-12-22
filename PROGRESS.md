@@ -26,10 +26,7 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 
 ## Next step
 
-**Stock selection (research/stocks/PLAN.md), 2026-12-22, waiting on the Pi.** Stage 1 committed (securities, joins, endings; 87 joins hand-reviewed in `research/stocks/join_review.csv`, 14 corporate-action joins take SPY's return that day). Trial B's design check passed (row 46). Engine + tests committed, **no portfolio return computed yet**. Next, in order:
-1. Owner: approve the Tailscale SSH check (run `ssh michan@100.119.249.68`, open the printed link).
-2. Pi: copy `deploy/fetch_total_return.py` (data client only, 2024 cap) and `research/stocks/state/tr_symbols.txt` (1,924 symbols) to `~/in_play_code/`, run `.venv/bin/python -m deploy.fetch_total_return --symbols tr_symbols.txt --out ~/stocks_tr`; copy `~/stocks_tr/tr/*.csv.gz` to `research/data/raw/stocks_tr/` with checksums.
-3. `python -m research.run_stocks checks` (coverage, ALL vs SPLIT), then `band` (turnover only), commit band.json, then `trials --log` once.
+**Stock selection failed (trials 47 B, 48 A; 2026-12-22).** B: research +12.0% vs SPY +14.5%, validation +8.7% vs +12.0% (smaller falls, too little return). A (XGBoost): research −4.1%, validation +14.8% but worst fall −40.7% vs −33.8% and turnover 427-522%; IC −0.024. Report `research/stocks/results.md`, lessons in `research/trials/daily_review.md`. Per the plan, no variants on 2016-2023. Owner to choose the next direction (see the 18h history entry).
 
 **Day trading: rounds 1 and 2 done (2026-12-07), nothing passed** (`research/trials/intraday_round1.md`, trials 32-35; `research/trials/intraday_model.md`, trial 36). Open:
 1. ~~Gate 1 luck spread~~ **owner approved 2026-12-07:** intraday trials still count in n_trials (35) but are left out of the Sharpe spread (`gate1._trial_sharpes_daily`, test in `tests/test_gate1.py`). Luck bar 0.49 at 35 trials (was ~0.48 at 31; would have been 3.70). The 19 Dec session can submit to gate 1 as before.
@@ -70,6 +67,12 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-22 (session 18h): stock selection run once: both trials failed (47-48)
+- Pi fetch of dividend-adjusted bars (1,924 symbols, 39 files, checksums OK; data client only). Run plan reviewed by an Opus reviewer (Neon out of quota): 5 changes accepted (override table for confirmed ALL errors, big-move and spin-off spot checks, separate SPY check, data manifest tied to band.json, universe-size guard).
+- Checks: coverage complete, SPY calendar exact (+1.63%/yr dividends), GE/T spin-offs adjusted; 3 overrides (BTI ADR ratio, AIV special dividend, AMC 2023-08-23). Band 150 (turnover 174%; 50/75/100 gave 394/293/244%). Universe 500 at every date. Committed a9c3e6d before the run.
+- Results: B +12.0%/+8.7% vs SPY +14.5%/+12.0%, A −4.1%/+14.8% (fails worst fall and turnover). Equal weight of the same 500 also lagged SPY. Lessons in daily_review.md.
+- Options for the owner: (1) accept SPY buy-and-hold as the core and use the system for risk control (e.g. vol_target_15 / sector_low_vol cut falls), (2) forward paper-test trial B's rule on a second paper account (smaller falls, not more return), (3) stop new research until 2024+ data can be used through gate 1.
 
 ### 2026-12-22 (session 18g): stock selection, stage 1 and engine
 - Plan `research/stocks/PLAN.md` (panel-agreed). Candidates ranked by dollar volume; 1,916 symbol-segments labelled (four Sonnet 5.6 labellers from their own knowledge, planner review; overrides for CS, LK, HTZ, RIDE: holders weren't wiped out). 1,959 securities, 1,645 eligible, ≥690 eligible names every month-end. 87 joins, 350 endings (28 at zero).

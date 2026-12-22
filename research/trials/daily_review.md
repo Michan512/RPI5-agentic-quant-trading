@@ -126,3 +126,26 @@ lift the whole period. Equal-weight sectors themselves track SPY closely, so sec
 **Where this leaves daily rules (both Opus reviewers' stopping rule, agreed before results):** the one candidate designed on
 untouched data failed on 2007-2023, so more SPY/ETF rules tested on 2007-2023 would add little evidence. Honest options are in
 PROGRESS.md.
+
+## Stock selection on a survivorship-free universe (trials 46-48, 2026-12-22)
+
+Plan `research/stocks/PLAN.md` (fixed before data, panel-agreed). Top 500 US stocks by dollar volume each month, delisted
+included (1,959 hand-labelled securities, 87 reviewed joins, 350 endings), dividend-adjusted Alpaca bars, top 25 equal weight
+with a hold band of 150 (fixed by turnover only), next-open fills, 6 bp per side. Report: `research/stocks/results.md`.
+
+| Trial | Research CAGR (SPY, equal weight) | Validation CAGR (SPY, EW) | IC | Result |
+|---|---|---|---|---|
+| 46 design: big-cap momentum + low variance, Ken French 1963-2005 | +14.5% / +11.0% vs market +10.7% | | | B kept |
+| 47 B: momentum + 52-week high + low vol | +12.0% (+14.5%, +11.7%) | +8.7% (+12.0%, +10.8%) | +0.025 (t 0.9) | FAIL |
+| 48 A: walk-forward XGBoost on 7 price features | −4.1% (+9.2%, +7.1%), 522% turnover | +14.8% (+12.0%, +10.8%), worst fall −40.7% vs −33.8%, 427% turnover | −0.024 (t −1.7) | FAIL |
+
+Lessons:
+- **The universe itself lost to SPY.** Equal weight over the same 500 names trailed SPY by ~3 points a year in research and ~1 in
+  validation: 2017-2023 was a mega-cap market, so any rule that spreads money across the top 500 starts behind.
+- **B did what the factor literature says, but the edge was small and the period hostile.** It cut drawdowns (2018 −2.0% vs
+  −5.0%, 2022 −5.9% vs −18.2%) and beat equal weight in research, but missed the 2019 and 2023 rallies. Its IC (+0.025) is
+  in line with published momentum/low-vol ICs, which is too weak to beat a cap-weighted index over 7 years after costs.
+- **The ML model learned noise.** Price-only features with ~6 years of labels gave a negative IC and 400-500% turnover. Its
+  validation CAGR (+14.8%) came from 2020 (+50.8%) with a deeper worst fall than SPY: not skill.
+- With the timing (trials 2-31, 39, 42), sector (43-45) and stock-selection (46-48) results, the evidence is consistent: on free
+  daily data, simple rules don't beat buy-and-hold SPY after costs. Their real gain was smaller falls, not more return.
