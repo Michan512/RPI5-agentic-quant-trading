@@ -130,6 +130,31 @@ The first $5,000 is invested over two trading days, not one: the 30% turnover ca
 | Status snapshot (JSON, used by the pimon Trading page) | `.venv/bin/python -m live.status --pretty` |
 | Back up the ledger (also your tax record) | `sqlite3 live/state/ledger.db ".backup '/media/usb/ledger-$(date +%F).db'"` |
 
+## Day-trading account
+
+The intraday QQQ rule (`live/intraday/`) runs on a **second** Alpaca paper account with its own keys and ledger (`live/state/intraday.db`).
+
+1. In the Alpaca dashboard, create a second paper account with **$5,000** and generate API keys for it.
+2. Add these two lines to `.env` on the Pi (must differ from `ALPACA_API_KEY`):
+   ```
+   ALPACA_INTRADAY_API_KEY=<second paper key id>
+   ALPACA_INTRADAY_SECRET_KEY=<second paper secret>
+   ```
+   Optional: `INTRADAY_HEALTHCHECK_URL=https://hc-ping.com/<uuid>` for an end-of-day ping.
+3. Verify the connection (read-only):
+   ```bash
+   .venv/bin/python -m live.intraday.run --check
+   ```
+4. Enable the timer (only turned on when `ALPACA_INTRADAY_API_KEY` is non-empty in `.env`):
+   ```bash
+   bash deploy/install_pi.sh --enable
+   ```
+5. Controls:
+   - Stop trading: `.venv/bin/python -m live.kill` (shares the kill switch with the daily engine).
+   - Resume after a drawdown pause: `.venv/bin/python -m live.intraday.run --resume`
+   - Status JSON: `.venv/bin/python -m live.intraday.run --status`
+   - Report: `.venv/bin/python -m live.intraday.report`
+
 ## The 4-week exit checklist (proposal, end of Stage E)
 
 - [ ] 4 weeks of unattended runs: no missed heartbeats that weren't explained.

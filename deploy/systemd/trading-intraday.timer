@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the intraday QQQ engine during US regular market hours (New York time)
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 09:35,40,45,50,55:00 America/New_York
+OnCalendar=Mon..Fri *-*-* 10..15:00/5:00 America/New_York
+OnCalendar=Mon..Fri *-*-* 15:56,57,58,59:00 America/New_York
+Persistent=false
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

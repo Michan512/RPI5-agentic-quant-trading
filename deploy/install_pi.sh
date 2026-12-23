@@ -9,7 +9,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 USER_NAME="$(id -un)"
 PY="$REPO/.venv/bin/python"
 # Tests that matter on the Pi (the research-only tests need xgboost and aren't run here).
-PI_TESTS="tests.test_strategy_interface tests.test_engine tests.test_live_failures tests.test_live_risk tests.test_live_ledger_calendar tests.test_live_parity tests.test_live_ops"
+PI_TESTS="tests.test_strategy_interface tests.test_engine tests.test_live_failures tests.test_live_risk tests.test_live_ledger_calendar tests.test_live_parity tests.test_live_ops tests.test_intraday_live"
 
 cd "$REPO"
 echo "== repo: $REPO  user: $USER_NAME"
@@ -42,6 +42,11 @@ sudo systemctl daemon-reload
 
 if [ "${1:-}" = "--enable" ]; then
   sudo systemctl enable --now trading-daily.timer trading-weekly.timer trading-update.timer
+  if [ -f .env ] && grep -qE '^ALPACA_INTRADAY_API_KEY=.+' .env; then
+    sudo systemctl enable --now trading-intraday.timer
+  else
+    echo "== skipping trading-intraday.timer (ALPACA_INTRADAY_API_KEY not set in .env)"
+  fi
   echo "== timers ON:"
   systemctl list-timers 'trading-*' --no-pager
 else

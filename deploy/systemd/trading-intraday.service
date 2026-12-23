@@ -1,0 +1,12 @@
+[Unit]
+Description=Intraday QQQ noise-area paper-trading tick
+Wants=network-online.target
+After=network-online.target time-sync.target
+
+[Service]
+Type=oneshot
+User=@USER@
+WorkingDirectory=@REPO@
+ExecStart=@REPO@/.venv/bin/python -m live.intraday.run --broker alpaca
+TimeoutStartSec=50s
+Nice=5
