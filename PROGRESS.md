@@ -26,6 +26,8 @@ Source of truth: `Pi 5 LLM Trading System — Proposal.pdf`.
 
 ## Next step
 
+**Now (2026-12-23): don't buy stock data at this account size (Opus + Gemini Neon; `research/design_round3/DATA_OPTIONS.md`).** Waiting for the owner's OK on a free check: freeze kill rules, then run the unchanged D4 rule once on Ken French 2007-2019 / 2020-2023 (never 2024+). Fail -> drop the idea; pass -> shelve until the account is about $50k+. No WRDS. The owner's answers replace the three questions in the next paragraph.
+
 **Night 2026-12-22/23: D3 recovery leverage FAILED at design (row 53); data meeting (Gemini Neon + Carbon) -> D4 "Clean SPY" proxy PASSED all 7 design kill tests (row 54).** D4 = cap-weighted US large caps minus weak profitability, fast asset growth and heavy net issuance (Ken French 1963-2005: 11.4%/yr vs market 10.7%, smaller falls). Not tradable yet: the stock test needs pre-2016 survivorship-free stock prices + point-in-time fundamentals. **Owner decisions needed:** (1) does your university give WRDS access (CRSP + Compustat)? research backtests only, live stays on free SEC EDGAR + Alpaca; (2) if not, OK to buy a one-off data download (not a subscription)? (3) OK to put your contact email in the SEC EDGAR User-Agent (SEC requires one) for free fundamentals? Then: freeze a stock-level plan (buffer, lot-age/CGT rules, EDGAR vs Compustat parity audit) before reading any stock data, and run once on 2007-2019 / 2020-2023. Details: `research/design_round3/`, lessons in `research/trials/daily_review.md`.
 
 **Design round (2026-12-22): both designs failed on pre-2006 data (design rows 49-52), no 2007-2023 run spent.** Research meeting (Neon + two Opus colleagues) -> `research/design_round/PLAN.md`: D1 return stacking missed the market by 0.002%/yr over 1981-2005 (otherwise passed, much smaller falls); D2 neural tilt lost to plain momentum and its linear twin. Lessons in `research/trials/daily_review.md`. Reserve idea: leverage only in recoveries (split vote).
@@ -71,6 +73,12 @@ Kept from the proposal: the LLM writes and improves the trading *rules*, and the
 Still owner-only: live broker cash account + W-8BEN; tax agent; Telegram bot (optional, email alerts work).
 
 ## History
+
+### 2026-12-23 (session 19): status check
+- **The scheduled research session of Sat 19 Dec never ran.** It started at 9:32 and was killed within seconds (task result 0xC000013A, the same code as 5 Dec); the log holds only the date header, so no trials, no drill round and no spend. Cause unknown: Windows' event log only goes back to 20 Dec. That code can mean the console window was closed. Nobody was alerted, because the laptop has no alert settings.
+- Pi check (read-only): live-v7, paper, running normally, timers on, last run 2026-12-22 completed. SPY 6.75 sh, equity $4,932 (-1.4%). Shadow books: 16 of 17 trading days (the known 2026-12-09 miss).
+- **Owner decisions:** no WRDS, compare paid data (done: `research/design_round3/DATA_OPTIONS.md`, nothing bought); SEC contact email OK (sec.gov only; the owner sets `SEC_EDGAR_CONTACT` themselves, not needed until EDGAR is used); **research sessions paused**: the Windows task "Quant research session" is disabled (undo: `Enable-ScheduledTask -TaskName 'Quant research session'`).
+- Finding: SEC structured fundamentals start in 2009, so EDGAR can't cover the 2007-2019 test; it stays the live source.
 
 ### 2026-12-23 (session 18j, owner asleep, full control): D3 failed, data meeting, D4 passed design
 - Owner: "go with 1 and 2 ... gemini should be available now so use that, also think about ... what type of data and what type of investment is most suitable". D3 plan Neon-reviewed twice (6 + 3 changes, all accepted), built by Helium, failed kill tests 1-3 (row 53). One unit test tolerance relaxed (weekly null vs daily simulator differ by ~5e-6 CAGR; explained in the test).
